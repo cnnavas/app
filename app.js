@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "63";
+var VERSIO_APP = "64";
 (function () {
   "use strict";
 
@@ -109,8 +109,19 @@ var VERSIO_APP = "63";
       tsObj100: "Pròxim test: surt el 1r 50 en {p}, com al teu millor test, i aguanta el ritme al 2n 50.",
       tsObjMillor: "Pròxim test: repeteix aquesta sortida ({p}) i intenta apretar una mica més la 2a meitat.",
       tsObjCic: "Al final, intenta no passar de {c} cicles per 25.",
+      tsClausTit: "Claus per al pròxim test",
+      tsRepartits: "Els parcials d'aquest test són de 100 m repartits en dos: no s'analitzen.",
+      tsK_sortidaRapida: "👏 Bona feina: has passat el 1r 50 {v} s més ràpid que al teu millor test. Ara el repte és fer-ho de manera més eficient, per tenir forces per als parcials següents.",
+      tsK_sortidaBona: "👏 Has sortit {v} s més ràpid que al teu millor test i ho has sabut aguantar.",
+      tsK_control: "🎛️ Més control: entre el teu 50 més ràpid i el més lent (sense comptar el primer, que porta la sortida) hi ha {v} s. Busca que tots els parcials s'assemblin.",
+      tsK_mantenir: "🏃 Mantenir la velocitat: del 2n al penúltim 50 vas perdent temps de mica en mica (+{v} s). Treballa aguantar el ritme quan arriba el cansament.",
+      tsK_mantenir100: "🏃 Mantenir la velocitat: el 2n 50 t'ha caigut {v} s més del que és normal en tu.",
+      tsK_final: "🔋 L'últim 50 ({u}) és {v} s més ràpid que la mitjana dels anteriors: t'has guardat massa. La prova és la suma de tots els parcials i un bon final no recupera el que has perdut abans.",
+      tsK_bracades: "🐬 Reduir braçades: a l'inici fas {ini} cicles per 25 i al final {fi}. Allarga el lliscament (amplitud de braçada) i aprofita el subaquàtic (UW), el més ràpid de tots, a cada viratge.",
+      tsK_velocitat: "🚀 Generar velocitat: al final mantens els cicles però vas més lent, és a dir, bracejes més a poc a poc. Treballa mantenir el ritme de braços els últims metres.",
+      tsK_eficiencia: "⚡ Eficiència: has començat amb {c} cicles per 25 (al teu millor test, {cb}). Busca la velocitat amb més lliscament, no només bracejant més.",
       tsP_complet: "💪 Test complet: has donat el que tenies i el temps ho demostra.",
-      tsP_foc: "🔥 Has sortit a foc: el principi massa ràpid t'ha passat factura al final.",
+      tsP_foc: "🔥 Has sortit a foc: has començat més ràpid que mai, però el ritme no s'ha pogut aguantar. Mira les claus per al pròxim test.",
       tsP_conservar: "🐢 Has sortit a conservar: el cor i les sensacions diuen que podies donar més. Al pròxim, atreveix-te!",
       tsP_noDia: "🌧️ Avui no era el teu dia: hi has posat l'esforç però el temps no ha sortit. Passa a tothom, el pròxim anirà millor!",
       tsA_rpeFc: "🔎 Tècnics: RPE alt però FC baixa per a aquest nedador. Possible fatiga acumulada o error del pulsòmetre.",
@@ -1440,6 +1451,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function fmtDif(d) { d = Number(d); return (d > 0 ? "+" : (d < 0 ? "−" : "±")) + Math.abs(d).toFixed(2).replace(".", ",") + " s"; }
   function fmtN(x, dec) { return Number(x).toFixed(dec).replace(".", ","); }
   function fmtPc(x) { return (x > 0 ? "+" : (x < 0 ? "−" : "")) + fmtN(Math.abs(x) * 100, 1) + " %"; }
+  function txtClau(c) {
+    return t("tsK_" + c.k).replace("{v}", c.v != null ? fmtN(c.v, 2) : "").replace("{u}", c.u != null ? fmtN(c.u, 2) : "")
+      .replace("{ini}", c.ini != null ? fmtN(c.ini, c.ini % 1 ? 1 : 0) : "").replace("{fi}", c.fi != null ? fmtN(c.fi, c.fi % 1 ? 1 : 0) : "")
+      .replace("{c}", c.c != null ? fmtN(c.c, c.c % 1 ? 1 : 0) : "").replace("{cb}", c.cb != null ? fmtN(c.cb, c.cb % 1 ? 1 : 0) : "");
+  }
   // v62 · Anàlisi d'un test (només el nadador i l'equip tècnic)
   function detallTest(det, x, g) {
     var lin = function (cls, txt) { det.appendChild(el("div", { class: cls, text: txt })); };
@@ -1454,7 +1470,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       det.appendChild(el("div", { class: "ts-parc" }, x.parc.map(function (p, i) { return el("span", { class: "ts-p" }, [el("small", { class: "gris", text: ((i + 1) * 50) + " m" }), el("strong", { text: fmtN(p, 2) })]); })));
       if (x.meitats != null) lin("ts-l gris", t("tsMeitats").replace("{d}", fmtDif(x.meitats)));
     }
-    if (x.fort) lin("ts-av", t(x.parc && x.parc.length === 2 ? "tsFort100" : "tsFortLl").replace("{p}", fmtN(x.fort * 100, 1)));
+    if (x.repartits) lin("gris ts-mini", t("tsRepartits"));
     // Freqüència, amplitud i SWOLF
     var c = x.cicles;
     if (c) {
@@ -1467,8 +1483,6 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         gr.appendChild(el("span", { text: r[0] })); gr.appendChild(el("strong", { text: r[1] })); gr.appendChild(el("strong", { text: r[2] })); gr.appendChild(el("span", { class: "gris", text: r[3] }));
       });
       det.appendChild(gr);
-      lin("ts-diag " + (/^(mante|pujaFreq|guanyaAmp)$/.test(c.diag) ? "ts-bo" : "ts-av"), t("tsD_" + c.diag));
-      lin("ts-l", "💡 " + t("tsC_" + c.diag));
       lin("gris ts-mini", t("tsSwolf"));
     }
     // Cor i esforç
@@ -1486,6 +1500,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       lin("gris ts-mini", t("tsRecupTxt"));
     } else if (x.fc1) lin("ts-l", "❤️ " + t("tsFc1") + " " + x.fc1);
     if (x.perfil) lin("ts-perfil", t("tsP_" + x.perfil));
+    if (x.claus) { det.appendChild(el("div", { class: "ts-tit", text: "🔑 " + t("tsClausTit") })); x.claus.forEach(function (c) { lin("ts-clau", txtClau(c)); }); }
     (x.alertes || []).forEach(function (a) { lin("ts-obs", t("tsA_" + a)); });
     if (x.obs) lin("ts-obs", "📝 " + x.obs);
     if (!x.parc && !c && !cor.length && !x.perfil) lin("gris ts-mini", t("tsSenseDades"));
@@ -1563,16 +1578,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
             });
             cx.appendChild(gr);
           }
+          if (u && u.perfil) cx.appendChild(el("div", { class: "ts-perfil", text: t("tsP_" + u.perfil) }));
           (R.bo || []).forEach(function (x) { cx.appendChild(el("div", { class: "ts-l ts-bo", text: "✅ " + t("tsR_" + x.k).replace("{v}", x.v != null ? fmtN(x.v, x.v % 1 ? 2 : 0) : "") })); });
           (R.mal || []).forEach(function (x) { cx.appendChild(el("div", { class: "ts-l ts-av", text: "⚠️ " + t("tsR_" + x.k).replace("{v}", x.v != null ? fmtN(x.v, x.v % 1 ? 2 : 0) : "") })); });
-          if (R.obj) {
-            var o = R.obj, txt = o.millorar ? t("tsObjMillor").replace("{p}", fmtN(o.p1, 2)) :
-              (o.metres <= 50 ? t("tsObj100").replace("{p}", fmtN(o.p1, 2)) : t("tsObj").replace("{p}", fmtN(o.p1, 2)).replace("{m}", o.metres).replace("{t}", fmtT(o.meitat)));
-            if (o.cicles && !o.millorar) txt += " " + t("tsObjCic").replace("{c}", fmtN(o.cicles, o.cicles % 1 ? 1 : 0));
-            cx.appendChild(el("div", { class: "ts-obj", text: "🎯 " + txt }));
+          if (R.claus && R.claus.length) {
+            cx.appendChild(el("div", { class: "ts-tit", text: "🔑 " + t("tsClausTit") }));
+            R.claus.forEach(function (c) { cx.appendChild(el("div", { class: "ts-clau", text: txtClau(c) })); });
           }
         }
-        if (u && u.perfil) cx.appendChild(el("div", { class: "ts-perfil", text: t("tsP_" + u.perfil) }));
+        if (!R && u && u.perfil) cx.appendChild(el("div", { class: "ts-perfil", text: t("tsP_" + u.perfil) }));
+        if (!R && u && u.claus) { cx.appendChild(el("div", { class: "ts-tit", text: "🔑 " + t("tsClausTit") })); u.claus.forEach(function (c) { cx.appendChild(el("div", { class: "ts-clau", text: txtClau(c) })); }); }
         if (g.comp) {
           var c = g.comp.ultim, tx = t("tsC2_" + g.comp.tipus).replace("{c}", c.comp).replace("{f}", dataCurta(c.dataC)).replace("{s}", fmtT(c.sC) + (c.cronoC ? " M" : ""))
             .replace("{t}", c.test).replace("{pc}", fmtN(Math.abs(c.gap) * 100, 1));
