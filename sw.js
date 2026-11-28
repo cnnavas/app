@@ -1,6 +1,6 @@
 /* CNN App · service worker: només guarda la "carcassa" (disseny i codi), mai dades. */
-const VERSIO = 'cnn-v60';
-const FITXERS = ['./', 'index.html', 'app.css?v=60', 'app.js?v=60', 'cos.js?v=60', 'wellness.js?v=60', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'escut-192.png', 'badge-96.png'];
+const VERSIO = 'cnn-v62';
+const FITXERS = ['./', 'index.html', 'app.css?v=62', 'app.js?v=62', 'cos.js?v=62', 'wellness.js?v=62', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'escut-192.png', 'badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIO).then(c => c.addAll(FITXERS.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "60";
+var VERSIO_APP = "62";
 (function () {
   "use strict";
 
@@ -58,7 +58,33 @@ var VERSIO_APP = "60";
       asTxt: "Ho marquen els monitors a cada entreno. Si veus algun error, parla amb el Jaime.",
       pTard: "⏰ Arriba tard", pAbans: "↩️ Marxa abans", pTardAbans: "⏰ Tard i marxa abans",
       tmFitxa: "Llicència", tmCat: "Categoria", tmAny: "Any", tmMillors: "Millors marques", tmToca: "Toca una prova per veure com ha anat evolucionant.",
-      tmUltimes: "Últimes competicions", tmTests: "Els meus tests", tmTestsTxt: "Només els veus tu.", tmBuit: "Encara no hi ha cap marca oficial.",
+      tmUltimes: "Últimes competicions", tmTests: "Els meus tests", tmTestsTxt: "Només els veus tu.",
+      tsToca: "Toca un test per veure on has millorat i on pots millorar.",
+      tsNouMillor: "🏅 Nova millor marca de test! Has baixat {d} s la teva millor ({t}, {f}).",
+      tsPrimer: "🏅 És el teu primer test d'aquesta prova.",
+      tsVsMillor: "A {d} s de la teva millor marca de test ({t}, {f}).",
+      tsVsAnt: "Respecte al test anterior: {d}.",
+      tsParc: "Parcials de 50 m", tsMeitats: "2a meitat − 1a meitat: {d}",
+      tsFort100: "⚠️ Has començat massa fort: el 2n 50 és un {p} % més lent que el 1r. Surt amb una mica més de control i guarda forces per al final.",
+      tsFortLl: "⚠️ Has començat massa fort: l'últim 50 és un {p} % més lent que el 2n. Reparteix millor l'esforç per poder mantenir el ritme fins al final.",
+      tsTecnica: "Com has nedat", tsInici: "Inici", tsFinal: "Final", tsCanvi: "Canvi",
+      tsCicles: "Cicles / 25", tsFreq: "Freqüència (cicles/min)", tsAmp: "Amplitud (m/cicle)",
+      tsD_mante: "✅ Has mantingut el ritme de principi a final.",
+      tsD_perdAmp: "Al final vas més lent perquè perds amplitud: fas més cicles per 25 i cada braçada t'avança menys.",
+      tsD_baixaFreq: "Al final vas més lent perquè baixa la freqüència: mous els braços més a poc a poc.",
+      tsD_revisar: "Al final vas més lent, però la freqüència i l'amplitud gairebé no canvien.",
+      tsD_pujaFreq: "✅ Acabes més ràpid perquè puges la freqüència. Bon final!",
+      tsD_guanyaAmp: "✅ Acabes més ràpid guanyant amplitud: cada braçada t'avança més. Molt bé!",
+      tsC_mante: "Ara el repte és mantenir aquest control a un ritme una mica més alt.",
+      tsC_perdAmp: "Quan arribi el cansament, pensa a allargar i acabar bé cada braçada en lloc de bracejar més.",
+      tsC_baixaFreq: "Els últims metres, pensa a mantenir el ritme de braços encara que costi; el batement t'ajudarà.",
+      tsC_revisar: "Revisa amb el teu entrenador els viratges, les respiracions i el batement de la part final.",
+      tsC_pujaFreq: "Vigila que, en pujar la freqüència, la braçada no es faci massa curta.",
+      tsC_guanyaAmp: "Si comences amb aquesta mateixa amplitud, el test sortirà encara millor.",
+      tsSwolf: "SWOLF = segons + braçades en un 25: com més baix, més eficient. Amplitud = metres que avances amb cada cicle.",
+      tsCor: "Cor i esforç", tsFcPic: "FC pic", tsFc1: "FC 1'", tsRecup: "Recuperació",
+      tsRecupTxt: "Recuperació = quant baixen les pulsacions al cap d'1 minut: com més alta, millor forma.",
+      tsSenseDades: "D'aquest test només hi ha el temps final.", tmBuit: "Encara no hi ha cap marca oficial.",
       tmTecnic: "Per veure els temps d'un nedador, fes servir ☰ › Veure com…", tmMajors: "A partir dels 18 anys, els temps només els veu el mateix nedador.",
       tmManual: "M = cronometratge manual", tecCerca: "Cerca un nedador…", wmeu: "El meu wellness", wmTit: "El meu wellness", wmPriv: "🔒 Només ho veus tu i l'equip tècnic. Les respostes no es poden canviar.", wmBuit: "Encara no hi ha respostes de les últimes setmanes.", wmSense: "El teu perfil encara no està connectat al wellness. Parla amb el Jaime.", wmMissatge: "💬 Missatge del Jaime", wm4: "Últimes 4 setmanes", wmFets: "Wellness fets", wmSon: "Son (mitjana)", wmDesc: "Descans", wmTrobes: "Com et trobes", wmAigua: "Duresa aigua", wmSec: "Duresa sec", wmDolor: "Dies amb dolor", wmOn: "On t'ha fet mal", wmDies: "dies", wmToca: "Toca un dia per veure què vas respondre.", wmLlegB: "Bé", wmLlegR: "Regular", wmLlegM: "Fluix", wmLlegD: "Dolor", wmGraf: "Dia a dia", wmTecnic: "Per veure el wellness d'un nedador, tria'l a dalt.", botigaTit: "La botiga del club", botigaTxt: "Roba i material del Club Natació Navàs: fotos, descripció i talles. Aviat també hi podràs fer comandes.", botigaObrir: "Obrir la botiga", botigaSense: "Aviat hi trobaràs l'enllaç a la botiga.", tecMeu: "el teu fill/a", tmMarques: "Marques", tmMinimes: "Mínimes", tmMinProx: "Pròximament · Consulta-ho amb l'entrenador.", tmMinCap: "Ara mateix no hi ha cap competició amb mínimes per a tu.", tmAssol: "mínimes aconseguides", tmDe: "de", tmMinA: "Mín. 50 m", tmMinB: "Mín. 25 m", tmTeva: "Tu:", tmOk: "✅ Mínima!", tmFalten: "Falten {s} s", tmSense: "Sense marca", tmSup: "Competició de categoria superior: es compara amb l'any {a} de la taula.", tmMarquesDes: "Marques vàlides del {d} al {f}.", tmMinTxt: "Cada marca es compara amb la taula de la seva piscina. El manual suma 0,29 s (50 m) o 0,19 s (100 m o més).", tmP: "Piscina", tmTxt: "Marques oficials de competició. Si en falta alguna, parla amb el Jaime.",
       entrenoTit: "Entreno", sessioCanviada: "Aquesta sessió s'ha actualitzat. Torna-la a tocar.", avuiMin: "Avui", sessioN: "Sessió", sessioPdf: "Sessió en PDF",
@@ -1372,6 +1398,51 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     return m + ":" + (r.length < 5 ? "0" + r : r).replace(".", ",");
   }
   function dataCurta(k) { return k.slice(8, 10) + "/" + k.slice(5, 7) + "/" + k.slice(2, 4); }
+  function fmtDif(d) { d = Number(d); return (d > 0 ? "+" : (d < 0 ? "−" : "±")) + Math.abs(d).toFixed(2).replace(".", ",") + " s"; }
+  function fmtN(x, dec) { return Number(x).toFixed(dec).replace(".", ","); }
+  function fmtPc(x) { return (x > 0 ? "+" : (x < 0 ? "−" : "")) + fmtN(Math.abs(x) * 100, 1) + " %"; }
+  // v62 · Anàlisi d'un test (només el nadador i l'equip tècnic)
+  function detallTest(det, x, g) {
+    var lin = function (cls, txt) { det.appendChild(el("div", { class: cls, text: txt })); };
+    // Comparació amb la millor marca de test i amb el test anterior
+    if (x.nouMillor && x.dMillor != null) lin("ts-bo", t("tsNouMillor").replace("{d}", fmtN(-x.dMillor, 2)).replace("{t}", x.millorTest || "").replace("{f}", dataCurta(x.millorData)));
+    else if (x.nouMillor) lin("gris", t("tsPrimer"));
+    else lin("ts-l", t("tsVsMillor").replace("{d}", fmtN(x.dMillor, 2)).replace("{t}", x.millorTest || "").replace("{f}", dataCurta(x.millorData)));
+    if (x.dAnt != null) lin("ts-l", t("tsVsAnt").replace("{d}", fmtDif(x.dAnt)));
+    // Parcials
+    if (x.parc && x.parc.length) {
+      det.appendChild(el("div", { class: "ts-tit", text: t("tsParc") }));
+      det.appendChild(el("div", { class: "ts-parc" }, x.parc.map(function (p, i) { return el("span", { class: "ts-p" }, [el("small", { class: "gris", text: ((i + 1) * 50) + " m" }), el("strong", { text: fmtN(p, 2) })]); })));
+      if (x.meitats != null) lin("ts-l gris", t("tsMeitats").replace("{d}", fmtDif(x.meitats)));
+    }
+    if (x.fort) lin("ts-av", t(x.parc && x.parc.length === 2 ? "tsFort100" : "tsFortLl").replace("{p}", fmtN(x.fort * 100, 1)));
+    // Freqüència, amplitud i SWOLF
+    var c = x.cicles;
+    if (c) {
+      det.appendChild(el("div", { class: "ts-tit", text: t("tsTecnica") }));
+      var gr = el("div", { class: "ts-gr" }, [el("span"), el("small", { class: "gris", text: t("tsInici") }), el("small", { class: "gris", text: t("tsFinal") }), el("small", { class: "gris", text: t("tsCanvi") })]);
+      [[t("tsCicles"), fmtN(c.ini, 1), fmtN(c.fi, 1), ""],
+       [t("tsFreq"), fmtN(c.fIni, 1), fmtN(c.fFi, 1), fmtPc(c.df)],
+       [t("tsAmp"), fmtN(c.aIni, 2), fmtN(c.aFi, 2), fmtPc(c.da)],
+       ["SWOLF", fmtN(c.swIni, 1), fmtN(c.swFi, 1), ""]].forEach(function (r) {
+        gr.appendChild(el("span", { text: r[0] })); gr.appendChild(el("strong", { text: r[1] })); gr.appendChild(el("strong", { text: r[2] })); gr.appendChild(el("span", { class: "gris", text: r[3] }));
+      });
+      det.appendChild(gr);
+      lin("ts-diag " + (/^(mante|pujaFreq|guanyaAmp)$/.test(c.diag) ? "ts-bo" : "ts-av"), t("tsD_" + c.diag));
+      lin("ts-l", "💡 " + t("tsC_" + c.diag));
+      lin("gris ts-mini", t("tsSwolf"));
+    }
+    // Cor i esforç
+    var cor = [];
+    if (x.fcPic) cor.push(t("tsFcPic") + " " + x.fcPic);
+    if (x.fc1) cor.push(t("tsFc1") + " " + x.fc1);
+    if (x.recup != null) cor.push(t("tsRecup") + " " + fmtN(x.recup, 1) + " %");
+    if (x.rpe) cor.push("RPE " + x.rpe + "/10");
+    if (cor.length) { det.appendChild(el("div", { class: "ts-tit", text: t("tsCor") })); lin("ts-l", "❤️ " + cor.join(" · ")); }
+    if (x.recup != null) lin("gris ts-mini", t("tsRecupTxt"));
+    if (x.obs) lin("ts-obs", "📝 " + x.obs);
+    if (!x.parc && !c && !cor.length) lin("gris ts-mini", t("tsSenseDades"));
+  }
   var ESTILS = ["lliure", "esquena", "braça", "papallona", "estils"];
   function ordreProva(p) {
     var x = String(p).toLowerCase(), e = 9;
@@ -1469,10 +1540,31 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         cont.appendChild(u);
       }
       if (n.tests && n.tests.length) {
-        var tc = el("div", { class: "caixa" }, [el("h2", { text: "🔒 " + t("tmTests") }), el("span", { class: "gris", text: t("tmTestsTxt") })]);
-        n.tests.forEach(function (x) {
-          tc.appendChild(el("div", { class: "tm-h" }, [el("span", { class: "gris", text: dataCurta(x.data) + " · " + (x.test || "") }),
-            el("span", { class: "tm-hs" }, [el("span", { text: x.prova + (x.pisc ? " (" + x.pisc + ")" : "") }), el("strong", { text: fmtT(x.s) + (x.crono ? " M" : "") })])]));
+        var tc = el("div", { class: "caixa" }, [el("h2", { text: "🔒 " + t("tmTests") }), el("span", { class: "gris", text: t("tmTestsTxt") }),
+          el("div", { class: "gris mm-toca", text: t("tsToca") })]);
+        n.tests.forEach(function (g) {
+          if (!g || !g.tests) return;
+          tc.appendChild(el("div", { class: "ts-g" }, [el("strong", { text: g.prova + (g.pisc ? " (" + g.pisc + " m)" : "") }),
+            el("span", { class: "ts-pb", text: "🏅 " + fmtT(g.millor.s) + " · " + dataCurta(g.millor.data) })]));
+          g.tests.forEach(function (x) {
+            var esMillor = x.s === g.millor.s && x.data === g.millor.data;
+            var det = el("div", { class: "ts-det", hidden: "" });
+            var fila = el("div", { class: "ts-fila" + (esMillor ? " ts-top" : "") }, [
+              el("span", { class: "gris", text: dataCurta(x.data) + " · " + (x.test || "") }),
+              el("span", { class: "tm-hs" }, [
+                x.dAnt != null ? el("span", { class: x.dAnt < 0 ? "ts-mi" : (x.dAnt > 0 ? "ts-pi" : "gris"), text: fmtDif(x.dAnt) }) : null,
+                el("strong", { text: fmtT(x.s) + (x.crono ? " M" : "") + (esMillor ? " 🏅" : "") }),
+                el("span", { class: "mm-fl", text: "▾" })])
+            ]);
+            var fet = false;
+            fila.addEventListener("click", function () {
+              if (!fet) { detallTest(det, x, g); fet = true; }
+              var obre = det.hasAttribute("hidden");
+              if (obre) det.removeAttribute("hidden"); else det.setAttribute("hidden", "");
+              fila.classList.toggle("obert", obre);
+            });
+            tc.appendChild(fila); tc.appendChild(det);
+          });
         });
         cont.appendChild(tc);
       }
