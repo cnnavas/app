@@ -52,7 +52,8 @@ var VERSIO_APP = "65";
       convFaltenR: "Falten per respondre", convTransport: "Transport", convAnadaTornada: "Anada i tornada", convNecCotxe: "Necessiten que els portin",
       convPortenCotxe: "Porten cotxe (+ places lliures)", convPelCompte: "Hi van pel seu compte", convFalten: "Falten {n} places: cal buscar cotxe",
       convSobren: "Tothom té lloc: sobren {n} places", convPlacesLl: "Ningú necessita cotxe ({n} places lliures)", convNingu: "Ningú necessita cotxe",
-      convDinarTit: "Dinar", convPersones: "persones en total", convNedadorsD: "nedadors", convNoDinen: "No dinen", convDetall: "Detall per nedador",
+      convDinarTit: "Dinar", convFaltaDinarN: "Falta dir quantes persones us quedareu a dinar (per reservar el restaurant). Tria el número i desa.",
+      convFaltaQuants: "Falta saber quants seran", convFaltaQuantsTxt: "Pots enviar-los un avís: a la hoja «CNN App · dades», menú ⚙️ App CNN › 🍽️ Demanar quants dinen.", convPersones: "persones en total", convNedadorsD: "nedadors", convNoDinen: "No dinen", convDetall: "Detall per nedador",
       convDinarN: "Quantes persones dinareu en total (comptant el nedador)?", convDinarNTxt: "Compta el nedador i els familiars que es quedin a dinar.",
       convLlic: "Llicència", convVCForm: "👁️ Aquí la família veu el formulari per respondre (hi va, anada, tornada, places al cotxe). En «Veure com…» no es pot respondre: és només per mirar.",
       convNoPub: "👁️ No publicada: només la veus tu. Marca «Publicar a l'app» a la hoja.", convCap: "Ara mateix no hi ha cap convocatòria.",
@@ -1862,7 +1863,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   function targetaConv(c) {
-    var pendents = (c.meus || []).filter(function (m) { return m.potRespondre && !m.resposta; }).length;
+    var pendents = (c.meus || []).filter(function (m) { return m.potRespondre && (!m.resposta || m.faltaDinarN); }).length;
     var perNed = (dades() || {}).rol === "PARE" ? (c.meus || []).filter(function (m) { return m.resposta && m.resposta.per === "NEDADOR"; }) : [];
     var fills = [
       el("h2", { text: "📣 " + t("convTit") + " · " + c.fase }),
@@ -1915,6 +1916,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       if (m.potRespondre && estat.veureCom) bloc.push(el("div", { class: "caixa gris", text: t("convVCForm") }));
       else if (m.potRespondre) {
         var rolJo = (dades() || {}).rol, rr = m.resposta;
+        if (m.faltaDinarN) bloc.push(el("div", { class: "caixa avis" }, [el("div", { class: "txt", text: "🍽️ " + t("convFaltaDinarN") })]));
         if (rr && rolJo === "PARE" && rr.per === "NEDADOR")
           bloc.push(el("div", { class: "caixa avis" }, [el("div", { class: "txt", text: t("convPerNed").replace("{n}", String(m.nom).split(" ")[0]).replace("{r}", rr.va === "Sí" ? t("convSi") : t("convNo")) })]));
         if (rr && rolJo === "NEDADOR" && rr.per === "PARE") bloc.push(el("div", { class: "gris", text: t("convPerPare") }));
@@ -1961,13 +1963,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       // Dinar: nedadors i persones en total
       if (c.dinar && van.length) {
         var dinen = van.filter(function (r) { return r.dinar === "Sí"; });
-        var pers = dinen.reduce(function (sm, r) { return sm + (Number(r.dinarN) || 1); }, 0);
+        var dinenOk = dinen.filter(function (r) { return Number(r.dinarN) > 0; }), dinenQ = dinen.filter(function (r) { return !(Number(r.dinarN) > 0); });
+        var pers = dinenOk.reduce(function (sm, r) { return sm + Number(r.dinarN); }, 0);
         res.push(el("div", { class: "ts-tit", text: "🍽️ " + t("convDinarTit") }));
         res.push(el("div", { class: "cr-tot" }, [
-          el("div", { class: "cr-n ok" }, [el("strong", { text: String(pers) }), el("small", { text: t("convPersones") })]),
+          el("div", { class: "cr-n " + (dinenQ.length ? "av" : "ok") }, [el("strong", { text: String(pers) + (dinenQ.length ? " + ?" : "") }), el("small", { text: t("convPersones") })]),
           el("div", { class: "cr-n" }, [el("strong", { text: String(dinen.length) }), el("small", { text: t("convNedadorsD") })])]));
         if (dinen.length) res.push(el("div", { class: "cr-l" }, [el("span", { text: "🍽️ " + t("convDinen") }),
-          el("strong", { text: dinen.map(function (r) { return curt(r.nom) + " (" + (Number(r.dinarN) || 1) + ")"; }).join(", ") })]));
+          el("strong", { text: dinen.map(function (r) { return curt(r.nom) + " (" + (Number(r.dinarN) > 0 ? r.dinarN : "?") + ")"; }).join(", ") })]));
+        if (dinenQ.length) res.push(el("div", { class: "cr-l av" }, [el("span", { text: "⏳ " + t("convFaltaQuants") }), el("strong", { text: noms(dinenQ) })]),
+          el("div", { class: "gris ts-mini", text: t("convFaltaQuantsTxt") }));
         var noD = van.filter(function (r) { return r.dinar === "No"; });
         if (noD.length) res.push(el("div", { class: "cr-l" }, [el("span", { text: t("convNoDinen") }), el("strong", { text: noms(noD) })]));
       }
@@ -1975,7 +1980,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var det = el("div", { class: "cr-det", hidden: "" });
       c.resum.forEach(function (r) {
         var d = !r.va ? t("convSense") : (r.va === "No" ? t("convNo") : t("convAnada") + ": " + txtTr(r.anada) + " · " + t("convTornada") + ": " + txtTr(r.tornada) +
-          (Number(r.places) ? " · 🚗 +" + r.places : "") + (r.dinar ? " · 🍽️ " + r.dinar + (r.dinar === "Sí" ? " (" + (Number(r.dinarN) || 1) + ")" : "") : ""));
+          (Number(r.places) ? " · 🚗 +" + r.places : "") + (r.dinar ? " · 🍽️ " + r.dinar + (r.dinar === "Sí" ? " (" + (Number(r.dinarN) > 0 ? r.dinarN : "?") + ")" : "") : ""));
         det.appendChild(el("div", { class: "conv-r" + (!r.va ? " sense" : "") }, [el("strong", { text: r.nom }), el("div", { class: "gris", text: d }), r.nota ? el("div", { class: "gris", text: "📝 " + r.nota }) : null]));
       });
       var bDet = el("button", { type: "button", class: "btn2", text: "▾ " + t("convDetall") });
