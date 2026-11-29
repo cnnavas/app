@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "64";
+var VERSIO_APP = "65";
 (function () {
   "use strict";
 
@@ -49,6 +49,11 @@ var VERSIO_APP = "64";
       convFaltaResp: "Contesta si hi va, l'anada i la tornada.", convFaltaDinar: "Contesta si es queda a dinar.", convProvaAdmin: "Mode prova (admin): no s'ha desat res.",
       convPares: "Ho confirmaran els teus pares des del seu compte.", convPerNed: "📣 {n} ha respost: {r}. Si no hi esteu d'acord, podeu canviar-ho aquí.", convPerPare: "Els teus pares han canviat la resposta.", convAvisPares: "Els teus pares veuran la teva resposta.", convNedResp: "📣 {n} ha respost", convPrivat: "Les respostes només les veu l'equip tècnic.",
       convResum: "Respostes (només equip tècnic)", convVan: "Hi van", convNoVan: "No poden", convSense: "Sense resposta", convNecessiten: "Necessiten transport", convPlacesOf: "Places ofertes", convDinen: "Dinen",
+      convFaltenR: "Falten per respondre", convTransport: "Transport", convAnadaTornada: "Anada i tornada", convNecCotxe: "Necessiten que els portin",
+      convPortenCotxe: "Porten cotxe (+ places lliures)", convPelCompte: "Hi van pel seu compte", convFalten: "Falten {n} places: cal buscar cotxe",
+      convSobren: "Tothom té lloc: sobren {n} places", convPlacesLl: "Ningú necessita cotxe ({n} places lliures)", convNingu: "Ningú necessita cotxe",
+      convDinarTit: "Dinar", convPersones: "persones en total", convNedadorsD: "nedadors", convNoDinen: "No dinen", convDetall: "Detall per nedador",
+      convDinarN: "Quantes persones dinareu en total (comptant el nedador)?", convDinarNTxt: "Compta el nedador i els familiars que es quedin a dinar.",
       convLlic: "Llicència", convVCForm: "👁️ Aquí la família veu el formulari per respondre (hi va, anada, tornada, places al cotxe). En «Veure com…» no es pot respondre: és només per mirar.",
       convNoPub: "👁️ No publicada: només la veus tu. Marca «Publicar a l'app» a la hoja.", convCap: "Ara mateix no hi ha cap convocatòria.",
       assistencia: "Assistència", asTecnic: "Per veure l'assistència d'un nedador, fes servir ☰ › Veure com… i tria el seu compte o el dels pares.",
@@ -1920,23 +1925,62 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       else if (!estat.veureCom && (dades() || {}).rol === "NEDADOR") bloc.push(el("div", { class: "gris", text: t("convPares") }));
       f.push(el("div", { class: "caixa" }, bloc));
     });
-    // Resum per a l'equip tècnic
+    // Resum per a l'equip tècnic (v65: més visual)
     if (c.resum) {
       var van = c.resum.filter(function (r) { return r.va === "Sí"; }), no = c.resum.filter(function (r) { return r.va === "No"; }), sense = c.resum.filter(function (r) { return !r.va; });
-      var nec = van.filter(function (r) { return r.anada === "necessita" || r.tornada === "necessita"; });
-      var places = van.reduce(function (s, r) { return s + (Number(r.places) || 0); }, 0);
+      var curt = function (n) { return String(n || "").split(" ")[0]; };
+      var noms = function (l) { return l.map(function (r) { return curt(r.nom); }).join(", "); };
       var res = [el("h2", { text: t("convResum") }),
-        el("div", { class: "conv-h" }, [el("span", { text: t("convVan") }), el("strong", { text: String(van.length) })]),
-        el("div", { class: "conv-h" }, [el("span", { text: t("convNoVan") }), el("strong", { text: String(no.length) })]),
-        el("div", { class: "conv-h" }, [el("span", { text: t("convSense") }), el("strong", { text: String(sense.length) })]),
-        el("div", { class: "conv-h" }, [el("span", { text: t("convNecessiten") }), el("strong", { text: String(nec.length) })]),
-        el("div", { class: "conv-h" }, [el("span", { text: t("convPlacesOf") }), el("strong", { text: String(places) })])];
-      if (c.dinar) res.push(el("div", { class: "conv-h" }, [el("span", { text: t("convDinen") }), el("strong", { text: String(van.filter(function (r) { return r.dinar === "Sí"; }).length) })]));
+        el("div", { class: "cr-tot" }, [
+          el("div", { class: "cr-n ok" }, [el("strong", { text: String(van.length) }), el("small", { text: t("convVan") })]),
+          el("div", { class: "cr-n no" }, [el("strong", { text: String(no.length) }), el("small", { text: t("convNoVan") })]),
+          el("div", { class: "cr-n" + (sense.length ? " av" : "") }, [el("strong", { text: String(sense.length) }), el("small", { text: t("convSense") })])])];
+      if (sense.length) res.push(el("div", { class: "cr-l av" }, [el("span", { text: "⏳ " + t("convFaltenR") }), el("strong", { text: noms(sense) })]));
+      if (no.length) res.push(el("div", { class: "cr-l" }, [el("span", { text: "❌ " + t("convNoVan") }), el("strong", { text: noms(no) })]));
+      // Transport: anada i tornada (junts si tothom fa el mateix)
+      var igual = van.every(function (r) { return r.anada === r.tornada; });
+      var trams = igual ? [["anada", t("convAnadaTornada")]] : [["anada", t("convAnada")], ["tornada", t("convTornada")]];
+      if (van.length) {
+        res.push(el("div", { class: "ts-tit", text: "🚗 " + t("convTransport") }));
+        trams.forEach(function (tr) {
+          var k = tr[0];
+          var nec = van.filter(function (r) { return r[k] === "necessita"; }), porto = van.filter(function (r) { return r[k] === "porto"; });
+          var compte = van.filter(function (r) { return r[k] === "lloc" || r[k] === "sol"; });
+          var lliures = porto.reduce(function (sm, r) { return sm + (Number(r.places) || 0); }, 0);
+          var saldo = lliures - nec.length;
+          var bloc = el("div", { class: "cr-tram" }, [el("div", { class: "cr-tram-t", text: tr[1] })]);
+          if (nec.length) bloc.appendChild(el("div", { class: "cr-l av" }, [el("span", { text: "🙋 " + t("convNecCotxe") + " (" + nec.length + ")" }), el("strong", { text: noms(nec) })]));
+          if (porto.length) bloc.appendChild(el("div", { class: "cr-l" }, [el("span", { text: "🚗 " + t("convPortenCotxe") + " (" + porto.length + ")" }),
+            el("strong", { text: porto.map(function (r) { return curt(r.nom) + (Number(r.places) ? " +" + r.places : ""); }).join(", ") })]));
+          if (compte.length) bloc.appendChild(el("div", { class: "cr-l" }, [el("span", { text: "📍 " + t("convPelCompte") + " (" + compte.length + ")" }), el("strong", { text: noms(compte) })]));
+          bloc.appendChild(el("div", { class: "cr-saldo " + (saldo < 0 ? "av" : "ok"), text: saldo < 0 ? "⚠️ " + t("convFalten").replace("{n}", -saldo) :
+            (nec.length ? "✅ " + t("convSobren").replace("{n}", saldo) : (lliures ? "✅ " + t("convPlacesLl").replace("{n}", lliures) : "✅ " + t("convNingu"))) }));
+          res.push(bloc);
+        });
+      }
+      // Dinar: nedadors i persones en total
+      if (c.dinar && van.length) {
+        var dinen = van.filter(function (r) { return r.dinar === "Sí"; });
+        var pers = dinen.reduce(function (sm, r) { return sm + (Number(r.dinarN) || 1); }, 0);
+        res.push(el("div", { class: "ts-tit", text: "🍽️ " + t("convDinarTit") }));
+        res.push(el("div", { class: "cr-tot" }, [
+          el("div", { class: "cr-n ok" }, [el("strong", { text: String(pers) }), el("small", { text: t("convPersones") })]),
+          el("div", { class: "cr-n" }, [el("strong", { text: String(dinen.length) }), el("small", { text: t("convNedadorsD") })])]));
+        if (dinen.length) res.push(el("div", { class: "cr-l" }, [el("span", { text: "🍽️ " + t("convDinen") }),
+          el("strong", { text: dinen.map(function (r) { return curt(r.nom) + " (" + (Number(r.dinarN) || 1) + ")"; }).join(", ") })]));
+        var noD = van.filter(function (r) { return r.dinar === "No"; });
+        if (noD.length) res.push(el("div", { class: "cr-l" }, [el("span", { text: t("convNoDinen") }), el("strong", { text: noms(noD) })]));
+      }
+      // Detall per nedador (com abans), plegat
+      var det = el("div", { class: "cr-det", hidden: "" });
       c.resum.forEach(function (r) {
-        var det = !r.va ? t("convSense") : (r.va === "No" ? t("convNo") : t("convAnada") + ": " + txtTr(r.anada) + " · " + t("convTornada") + ": " + txtTr(r.tornada) +
-          (r.places ? " · 🚗 " + r.places : "") + (r.dinar ? " · 🍽️ " + r.dinar : ""));
-        res.push(el("div", { class: "conv-r" + (!r.va ? " sense" : "") }, [el("strong", { text: r.nom }), el("div", { class: "gris", text: det }), r.nota ? el("div", { class: "gris", text: "📝 " + r.nota }) : null]));
+        var d = !r.va ? t("convSense") : (r.va === "No" ? t("convNo") : t("convAnada") + ": " + txtTr(r.anada) + " · " + t("convTornada") + ": " + txtTr(r.tornada) +
+          (Number(r.places) ? " · 🚗 +" + r.places : "") + (r.dinar ? " · 🍽️ " + r.dinar + (r.dinar === "Sí" ? " (" + (Number(r.dinarN) || 1) + ")" : "") : ""));
+        det.appendChild(el("div", { class: "conv-r" + (!r.va ? " sense" : "") }, [el("strong", { text: r.nom }), el("div", { class: "gris", text: d }), r.nota ? el("div", { class: "gris", text: "📝 " + r.nota }) : null]));
       });
+      var bDet = el("button", { type: "button", class: "btn2", text: "▾ " + t("convDetall") });
+      bDet.addEventListener("click", function () { var o = det.hasAttribute("hidden"); if (o) det.removeAttribute("hidden"); else det.setAttribute("hidden", ""); bDet.textContent = (o ? "▴ " : "▾ ") + t("convDetall"); });
+      res.push(bDet); res.push(det);
       f.push(el("div", { class: "caixa" }, res));
     }
     // Llista completa
@@ -1962,7 +2006,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var tn = function (k) { return jo && T[estat.idioma][k + "N"] ? t(k + "N") : t(k); };
     var r0 = m.resposta || {};
     var s = { va: r0.va === "Sí" ? "si" : (r0.va === "No" ? "no" : null), anada: r0.anada || null, tornada: r0.tornada || null,
-              places: r0.places || "0", dinar: r0.dinar === "Sí" ? "si" : (r0.dinar === "No" ? "no" : null) };
+              places: r0.places || "0", dinar: r0.dinar === "Sí" ? "si" : (r0.dinar === "No" ? "no" : null), dinarN: r0.dinarN || "1" };
     var caixa = el("div", { class: "conv-form" });
     var nota = el("textarea", { class: "wtx", rows: "2", maxlength: "200", placeholder: t("convNota") });
     nota.value = r0.nota || "";
@@ -1986,7 +2030,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
           ["0", "1", "2", "3", "4"].forEach(function (n) { pl.appendChild(el("button", { type: "button", class: "wbtn" + (String(s.places) === n ? " on" : ""), text: n === "4" ? "4+" : n, onclick: function () { s.places = n; dibuixa(); } })); });
           caixa.appendChild(pl);
         }
-        if (c.dinar) { caixa.appendChild(el("div", { class: "wq-t", text: tn("convDinar") })); caixa.appendChild(botons([["si", t("dSi")], ["no", t("dNo")]], "dinar")); }
+        if (c.dinar) {
+          caixa.appendChild(el("div", { class: "wq-t", text: tn("convDinar") })); caixa.appendChild(botons([["si", t("dSi")], ["no", t("dNo")]], "dinar"));
+          if (s.dinar === "si") {
+            caixa.appendChild(el("div", { class: "wq-t", text: t("convDinarN") }));
+            var dn = el("div", { class: "conv-places" });
+            ["1", "2", "3", "4", "5", "6"].forEach(function (n) { dn.appendChild(el("button", { type: "button", class: "wbtn" + (String(s.dinarN) === n ? " on" : ""), text: n === "6" ? "6+" : n, onclick: function () { s.dinarN = n; dibuixa(); } })); });
+            caixa.appendChild(dn);
+            caixa.appendChild(el("div", { class: "gris", text: t("convDinarNTxt") }));
+          }
+        }
       }
       caixa.appendChild(nota);
       caixa.appendChild(err);
@@ -1995,7 +2048,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (!s.va || (s.va === "si" && (!s.anada || !s.tornada))) { err.textContent = t("convFaltaResp"); return; }
         if (s.va === "si" && c.dinar && !s.dinar) { err.textContent = t("convFaltaDinar"); return; }
         bt.disabled = true; bt.textContent = t("carregant");
-        crida("respondreConv", { token: estat.token, k: c.k, idCnn: m.id, va: s.va, anada: s.anada, tornada: s.tornada, places: s.places, dinar: s.dinar, nota: nota.value }).then(function (r) {
+        crida("respondreConv", { token: estat.token, k: c.k, idCnn: m.id, va: s.va, anada: s.anada, tornada: s.tornada, places: s.places, dinar: s.dinar, dinarN: s.dinarN, nota: nota.value }).then(function (r) {
           if (!r.ok) { err.textContent = terr(r.error); bt.disabled = false; bt.textContent = t("convDesar"); return; }
           if (r.prova) { window.alert(t("convProvaAdmin")); bt.disabled = false; bt.textContent = t("convDesar"); return; }
           crida("inici", { token: estat.token }).then(function (r2) {
