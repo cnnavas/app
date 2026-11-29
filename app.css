@@ -498,3 +498,7 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .cr-saldo{margin-top:6px;font-weight:700;font-size:14px}
 .cr-saldo.ok{color:#7FD18B}.cr-saldo.av{color:#FFB4B4}
 .cr-det[hidden]{display:none}
+/* v67 · botó App Monitors */
+.cap-bt{display:flex;gap:8px;align-items:center}
+.ham.mon{padding:0;overflow:hidden;background:#000;border:1px solid #F1C332}
+.ham.mon img{width:100%;height:100%;object-fit:cover;display:block}

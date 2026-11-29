@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "65";
+var VERSIO_APP = "67";
 (function () {
   "use strict";
 
@@ -161,6 +161,7 @@ var VERSIO_APP = "65";
       android: "Android (Chrome)", androidTxt: "Menú ⋮ → «Instal·lar l'aplicació» o «Afegir a la pantalla d'inici».",
       instPeu: "Així tindràs la icona del club com qualsevol altra app.", entrarApp: "Entrar a l'app",
       entrarTit: "Entrar", entrar: "Entrar", oblidat: "Si has oblidat la contrasenya, demana al club que et desbloquegi o et faci un codi nou.",
+      monApp: "App Monitors", bxProvaTit: "Mode prova", bxProvaTxt: "Això és el que veuria la família. No s'ha enviat res i no queda cap baixa registrada.",
       hola: "Hola", avui: "Avui", setmana: "Setmana", calendari: "Calendari", temps: "Temps", equip: "Equip",
       noAvisos: "Cap avís nou. Bon entrenament! 💪", avToca: "Toca per llegir-lo", avEntesos: "Entesos (amagar)", avTornar: "Tornar a mostrar", avLlegits: "Avisos llegits ({n})",
       wellTit: "Wellness", wellTxt: "Aviat el podràs omplir aquí mateix. De moment, fes servir el formulari de sempre.",
@@ -259,6 +260,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       android: "Android (Chrome)", androidTxt: "Menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».",
       instPeu: "Así tendrás el icono del club como cualquier otra app.", entrarApp: "Entrar en la app",
       entrarTit: "Entrar", entrar: "Entrar", oblidat: "Si has olvidado la contraseña, pide al club que te desbloquee o te haga un código nuevo.",
+      monApp: "App Monitores", bxProvaTit: "Modo prueba", bxProvaTxt: "Esto es lo que vería la familia. No se ha enviado nada y no queda ninguna baja registrada.",
       hola: "Hola", avui: "Hoy", setmana: "Semana", calendari: "Calendario", temps: "Tiempos", equip: "Equipo",
       noAvisos: "Ningún aviso nuevo. ¡Buen entreno! 💪", avToca: "Toca para leerlo", avEntesos: "Entendido (ocultar)", avTornar: "Volver a mostrar", avLlegits: "Avisos leídos ({n})",
       wellTit: "Wellness", wellTxt: "Pronto lo podrás rellenar aquí mismo. De momento, usa el formulario de siempre.",
@@ -600,7 +602,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Inici ----------
   function guardaInici(r) {
-    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "" };
+    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp };
     escriu("inici", JSON.stringify(estat.inici));
     estat.inici.convs = r.convs || [];   // les convocatòries no es desen al mòbil
   }
@@ -657,7 +659,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { class: "nom", text: t("hola") + ", " + (d.alies || String(d.nom || "").split(" ")[0]) }),
         el("h1", { text: t(pes) })
       ]),
-      el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })
+      el("div", { class: "cap-bt" }, [
+        d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
+          [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
+        el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
     ]);
     var cos = el("div", { class: "cos" });
 
@@ -1148,7 +1153,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var cont = el("div", { class: "eq bx" }, [el("div", { class: "carrega", text: t("carregant") })]);
     pantallaSimple("👋 " + t("baixa"), [cont]);
     var tria = { id: "", tipus: "", motiu: "" };
-    function carrega() { crida("baixa", { token: estat.token }).then(function (r) { if (r.error === "sessio") { oblida(); pantallaEntrar(); return; } dibuixa(r); }); }
+    function carrega() { crida("baixa", { token: estat.token, prova: !!estat.veureCom, rolProva: (dades() || {}).rol }).then(function (r) { if (r.error === "sessio") { oblida(); pantallaEntrar(); return; } dibuixa(r); }); }
     function dibuixa(r) {
       cont.textContent = "";
       if (!r.ok) { cont.appendChild(el("div", { class: "caixa gris", text: terr(r.error) })); return; }
@@ -1223,6 +1228,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var bSi = el("button", { type: "button", class: "btn bx-si", text: t("bxSi") });
       var bNo = el("button", { type: "button", class: "btn2", text: t("bxTornar"), onclick: function () { dibuixa(r); } });
       bSi.addEventListener("click", function () {
+        if (r.prova) {   // mode prova de l'admin: no s'envia res
+          cont.textContent = "";
+          cont.appendChild(el("div", { class: "caixa avis" }, [el("div", { class: "tit", text: "🧪 " + t("bxProvaTit") }), el("div", { text: t("bxProvaTxt") })]));
+          return;
+        }
         bSi.disabled = bNo.disabled = true; bSi.textContent = t("bxEnviant");
         crida("baixaDemanar", { token: estat.token, id: n.id, tipus: tria.tipus, motiu: tria.motiu, motiuTxt: extra.motiuTxt, whats: extra.whats, dades: extra.dades, condicions: true, segur: true }).then(function (z) {
           if (!z.ok) { bSi.disabled = bNo.disabled = false; bSi.textContent = t("bxSi"); err.textContent = terr(z.error); return; }
@@ -2148,6 +2158,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     Promise.all([p1, p2]).catch(function () {}).then(function () { location.reload(); });
   }
 
+  // 🧑‍🏫 App Monitors amb passi d'un sol ús (sense PIN)
+  function obreMonitors() {
+    var w = null;
+    try { w = window.open("", "_blank"); } catch (e) { w = null; }
+    if (w) { try { w.document.write("<p style='font-family:sans-serif;padding:20px'>Obrint App Monitors…</p>"); } catch (e) {} }
+    crida("pasMonitors", { token: estat.token }).then(function (r) {
+      if (r.ok && /^https:\/\/cnnavas\.github\.io\/monitors\//.test(r.url)) { if (w) w.location.href = r.url; else window.location.href = r.url; }
+      else { if (w) try { w.close(); } catch (e) {} window.alert(terr(r.error)); }
+    });
+  }
   function obreMenu() {
     var capa;
     function tanca() { if (capa && capa.parentNode) capa.parentNode.removeChild(capa); }
@@ -2161,6 +2181,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       return item(ic, text, function () { estat.pestanya = clau; apunta(clau); pantallaApp(); }, e === "aviat" ? t("aviatEt") : null);
     }
     var panell = el("div", { class: "panell", role: "dialog", "aria-label": t("menu") }, [
+      (dades() || {}).monitorApp && !estat.veureCom ? item("🧑‍🏫", t("monApp"), obreMonitors) : null,
       modul("assistencia", "📊", t("assistencia")),
       veuWmeu(dades() || {}) ? item("📈", t("wmTit"), function () { estat.pestanya = "wmeu"; apunta("wmeu"); pantallaApp(); }) : null,
       veuPolar(dades() || {}) ? item("❤️", t("plTit"), function () { estat.pestanya = "polar"; apunta("polar"); pantallaApp(); }) : null,
@@ -2168,7 +2189,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       (dades() || {}).eixUrl && !estat.veureCom ? item("🏊", t("eixTit"), pantallaEix) : null,
       modul("reunions", "🤝", t("reunio")),
       modul("quotes", "💶", t("quotes")),
-      (function () { var d0 = dades() || {}; return !estat.veureCom && (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?
+      (function () { var d0 = dades() || {}; return (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?
         item("👋", t("baixa"), function () { tanca(); pantallaBaixa(); }) : null; })(),
       el("hr"),
       estat.veureCom ? item("👁️", t("sortirVC") + " · " + t("veureCom"), surtVeureCom) : null,
