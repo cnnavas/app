@@ -78,9 +78,11 @@
             setTimeout(function () { if (i === Q.length - 1) mostra(i); else mostra(i + 1); }, 180);   // passa sol a la següent
             return;
           }
-          var l = (r[q.id] || []).slice(), k = l.indexOf(o);
+          var l = (r[q.id] || []).slice(), k = l.indexOf(o), ex = q.excl || [];
           if (k >= 0) l.splice(k, 1);
+          else if (ex.indexOf(o) >= 0) l = [o];   // «Res…» / «Prefereixo només entrenar» va sola
           else {
+            l = l.filter(function (x) { return ex.indexOf(x) < 0; });
             if (q.maxTria && l.length >= q.maxTria) l.shift();
             l.push(o);
           }
