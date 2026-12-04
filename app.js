@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "76";
+var VERSIO_APP = "78";
 (function () {
   "use strict";
 
@@ -1761,7 +1761,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function vistaQuotes() {
     var cont = el("div", { class: "qt" }, [el("div", { class: "carrega", text: t("carregant") })]);
     function eur(x) { return (Math.round(Number(x || 0) * 100) / 100).toLocaleString(estat.idioma === "es" ? "es-ES" : "ca-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
-    function dataTxt(k) { if (!k) return ""; var p = String(k).split("-"); return p.length === 3 ? Number(p[2]) + " " + MESOS[estat.idioma][Number(p[1]) - 1].toLowerCase() : k; }
+    function dataTxt(k) { if (!k) return ""; var p = String(k).slice(0, 10).split("-"); return p.length === 3 ? p[2] + "/" + p[1] : k; }
+    function dataLlarga(k) { if (!k) return ""; var p = String(k).split("-"); return p.length === 3 ? Number(p[2]) + " " + MESOS[estat.idioma][Number(p[1]) - 1].toLowerCase() : k; }
     var SIMB = { p: "✓", v: "✗", r: "⏳", d: "↩", f: "·", n: "–", b: "B" };
     function fila(a, b) { return b ? el("div", { class: "q-r" }, [el("span", { text: a }), el("span", { text: b })]) : null; }
     function targeta(x, avis) {
@@ -1769,7 +1770,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       if (x.sense) { c.appendChild(el("p", { class: "gris", text: t("qSense") })); c.appendChild(avis()); return c; }
       [fila(t("qModalitat"), x.modalitat), fila(t("qForma"), x.forma + (x.mitja ? " · " + x.mitja : "")), fila(t("qDesc"), x.descompte),
        x.particular ? null : fila(t("qRebut"), x.import ? eur(x.import) : ""),
-       x.particular ? null : fila(t("qPropera"), x.propera ? dataTxt(x.propera.data) + " · " + eur(x.propera.import) : (x.totPagat ? t("qPagada") : ""))].forEach(function (f) { if (f) c.appendChild(f); });
+       x.particular ? null : fila(t("qPropera"), x.propera ? dataLlarga(x.propera.data) + " · " + eur(x.propera.import) : (x.totPagat ? t("qPagada") : ""))].forEach(function (f) { if (f) c.appendChild(f); });
       if (x.inclou) c.appendChild(el("div", { class: "q-inc" }, [el("b", { text: t("qInclou") + ": " }), el("span", { text: x.inclou })]));
       if (x.baixa) c.appendChild(el("div", { class: "q-av", text: t("qBaixa").replace("{d}", x.baixa) }));
       if (x.pendent > 0) c.appendChild(el("div", { class: "q-av", text: t("qPendent").replace("{x}", eur(x.pendent)) + (x.extres > 0 ? " " + t("qExtres").replace("{x}", eur(x.extres)) : "") }));
@@ -1787,7 +1788,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       c.appendChild(el("h3", { class: "q-h", text: t("qMovs") }));
       if (!x.movs || !x.movs.length) c.appendChild(el("div", { class: "gris", text: t("qCap") }));
       else x.movs.forEach(function (m) {
-        var desc = m.concepte + (m.detall ? ": " + m.detall : "") + (m.mes ? " · " + m.mes : "");
+        var desc = m.concepte + (m.detall ? ": " + m.detall : "") + (m.mes ? " (" + m.mes + ")" : "");
         var imp = m.pagament ? t("qPagat") + " " + eur(m.pagament) : (m.carrec ? t("qCarrec") + " " + eur(m.carrec) : "");
         c.appendChild(el("div", { class: "q-mv" }, [el("span", { class: "q-d", text: dataTxt(m.data) }), el("span", { class: "q-t", text: desc }), el("span", { class: "q-i" + (m.pagament ? " ok" : ""), text: imp })]));
       });
