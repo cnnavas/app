@@ -520,7 +520,7 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .q-r{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .q-r span:first-child{opacity:.7;white-space:nowrap}.q-r span:last-child{text-align:right}
 .q-inc{font-size:13.5px;margin:10px 0 0;line-height:1.45}
-.q-av{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(239,68,68,.20);border:1px solid rgba(239,68,68,.65);color:#FECACA;font-size:14px}
+.q-av{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#7F1D1D;border:1px solid #EF4444;color:#FFFFFF;font-size:14px;font-weight:600}
 .q-ok{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5);font-size:14px}
 .q-h{font-size:15px;margin:14px 0 6px}
 .q-mg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
@@ -535,3 +535,12 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .q-tab{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit}
 .q-tab.on{background:#FFCC00;color:#111;border-color:#FFCC00;font-weight:700}
 .q-sel{margin:0 0 10px}.q-sel select{width:100%}
+
+/* v80 · compres de la botiga */
+.q-mv .q-i.ko{color:#FCA5A5}
+.q-bv{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.q-bi{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#fff}
+.q-bi0{display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.06)}
+.q-bt{display:flex;flex-direction:column;font-size:13px;line-height:1.35;min-width:0}.q-bt .gris{font-size:12px}
+.q-be{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;white-space:nowrap}
+.q-pg{color:#4ADE80;font-size:12px}.q-pd{color:#FCA5A5;font-size:12px;font-weight:700}
