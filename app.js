@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "82";
+var VERSIO_APP = "83";
 (function () {
   "use strict";
 
@@ -306,6 +306,31 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   };
   try { estat.inici = JSON.parse(llegeix("inici") || "null"); } catch (e) { estat.inici = null; }
 
+  // v83 · textos de Reunions
+  Object.assign(T.ca, { reEPend: "Pendent", reEProp: "Proposta", reECanvi: "Altre dia", reEConf: "Confirmada", reEFeta: "Feta", reECanc: "Cancel·lada",
+    reProva: "Mode prova: no s'ha enviat ni desat res.", reAmb: "amb", reDemanada: "demanada el", reDemanadaEl: "Demanada el",
+    rePendTxt: "L'equip tècnic ho ha rebut i et proposarà dia i hora aviat.", reCanviTxt: "Has demanat un altre dia. L'equip tècnic et proposarà una altra data.",
+    reConfirmo: "Confirmo", reAltreDia: "Demanar un altre dia", reAltreDiaQ: "Quan et va millor? (opcional, ex.: dimarts a la tarda)", reCancel: "Cancel·lar la reunió", reCancelSeg: "Segur que vols cancel·lar aquesta reunió?",
+    reNova: "Demanar una reunió", reIntro: "Explica el tema i quan et va bé. L'equip tècnic et proposarà dia, hora i lloc, i el podràs confirmar aquí.",
+    reJaOberta: "Ja tens una sol·licitud oberta. Quan s'hagi fet o cancel·lat, en podràs demanar una altra.", rePer: "Per a", reTema: "Tema", reTria: "Tria un tema…",
+    reNota: "Nota breu (opcional)", reNotaPh: "En una o dues frases, què vols comentar?", reNoDades: "No escriguis dades de salut, de pagaments ni personals: això, millor en persona.",
+    reDisp: "Quan et va bé", reFormat: "Com", reEnviar: "Enviar la sol·licitud", reFaltaTema: "Tria un tema.", reFaltaDisp: "Marca almenys una opció de quan et va bé.",
+    reEnviada: "Fet ✅ L'equip tècnic ho ha rebut. Rebràs un avís quan et proposin dia i hora.", reQui: "Ho demana", reData: "Dia", reHora: "Hora", reLloc: "Lloc", reAten: "L'atén",
+    reProposar: "Proposar dia i hora", reFaltaData: "Posa el dia i l'hora.", reCanviarData: "Canviar dia o hora", reFeta: "Marcar com a feta",
+    reGPend: "Per respondre", reGProp: "Proposades (esperant la família)", reGConf: "Confirmades", reCap: "Cap", reHist: "Fetes i cancel·lades (últims 30 dies)" });
+  Object.assign(T.es, { reEPend: "Pendiente", reEProp: "Propuesta", reECanvi: "Otro día", reEConf: "Confirmada", reEFeta: "Hecha", reECanc: "Cancelada",
+    reProva: "Modo prueba: no se ha enviado ni guardado nada.", reAmb: "con", reDemanada: "pedida el", reDemanadaEl: "Pedida el",
+    rePendTxt: "El equipo técnico lo ha recibido y te propondrá día y hora pronto.", reCanviTxt: "Has pedido otro día. El equipo técnico te propondrá otra fecha.",
+    reConfirmo: "Confirmo", reAltreDia: "Pedir otro día", reAltreDiaQ: "¿Cuándo te va mejor? (opcional, ej.: martes por la tarde)", reCancel: "Cancelar la reunión", reCancelSeg: "¿Seguro que quieres cancelar esta reunión?",
+    reNova: "Pedir una reunión", reIntro: "Explica el tema y cuándo te va bien. El equipo técnico te propondrá día, hora y lugar, y podrás confirmarlo aquí.",
+    reJaOberta: "Ya tienes una solicitud abierta. Cuando se haya hecho o cancelado, podrás pedir otra.", rePer: "Para", reTema: "Tema", reTria: "Elige un tema…",
+    reNota: "Nota breve (opcional)", reNotaPh: "En una o dos frases, ¿qué quieres comentar?", reNoDades: "No escribas datos de salud, de pagos ni personales: eso, mejor en persona.",
+    reDisp: "Cuándo te va bien", reFormat: "Cómo", reEnviar: "Enviar la solicitud", reFaltaTema: "Elige un tema.", reFaltaDisp: "Marca al menos una opción de cuándo te va bien.",
+    reEnviada: "Hecho ✅ El equipo técnico lo ha recibido. Recibirás un aviso cuando te propongan día y hora.", reQui: "Lo pide", reData: "Día", reHora: "Hora", reLloc: "Lugar", reAten: "Lo atiende",
+    reProposar: "Proponer día y hora", reFaltaData: "Pon el día y la hora.", reCanviarData: "Cambiar día u hora", reFeta: "Marcar como hecha",
+    reGPend: "Por responder", reGProp: "Propuestas (esperando a la familia)", reGConf: "Confirmadas", reCap: "Ninguna", reHist: "Hechas y canceladas (últimos 30 días)" });
+  T.ca.errors.reunioOberta = "Ja hi ha una sol·licitud de reunió oberta per a aquesta persona.";
+  T.es.errors.reunioOberta = "Ya hay una solicitud de reunión abierta para esta persona.";
   function t(k) { return T[estat.idioma][k] || T.ca[k] || k; }
   function terr(k) { return T[estat.idioma].errors[k] || T[estat.idioma].errors.altre; }
 
@@ -816,6 +841,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     } else if (pes === "quotes" && (estatModul("quotes") === "on" || (d.rol === "ADMIN" && estatModul("quotes") !== "no"))) {
       if (estatModul("quotes") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaQuotes());
+    } else if (pes === "reunions" && (estatModul("reunions") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("reunions") !== "no"))) {
+      if (estatModul("reunions") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
+      cos.appendChild(vistaReunions());
     } else if (pes === "assistencia" && (estatModul("assistencia") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("assistencia") !== "no"))) {
       if (estatModul("assistencia") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaAssistencia());
@@ -1758,6 +1786,160 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Assistència ----------
   // ---------- 💶 Quotes (v76): només informatiu ----------
+  // 🤝 Reunions amb l'equip tècnic (v83)
+  function vistaReunions() {
+    var cont = el("div", { class: "reu" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    var vc = estat.veureCom ? estat.veureCom.id : null;
+    function dLl(k) { if (!/^\d{4}-\d{2}-\d{2}$/.test(k || "")) return k || ""; var d = dObj(k); return DSEM_LL[estat.idioma][d.getDay()] + " " + d.getDate() + " " + MESOS[estat.idioma][d.getMonth()]; }
+    function estatEt(e) { var m = { "Pendent": ["reEPend", "re-pd"], "Proposada": ["reEProp", "re-pr"], "Canvi demanat": ["reECanvi", "re-pd"], "Confirmada": ["reEConf", "re-ok"], "Feta": ["reEFeta", "re-ft"], "Cancel·lada": ["reECanc", "re-ft"] }[e] || [e, "re-ft"];
+      return el("span", { class: "re-et " + m[1], text: t(m[0]) }); }
+    function accio(op, dades, ok) {
+      return crida("reunioAccio", Object.assign({ token: estat.token, veureCom: vc, op: op }, dades)).then(function (r) {
+        if (r.ok && r.prova) { window.alert(t("reProva")); return; }
+        if (!r.ok) { window.alert(terr(r.error)); return; }
+        if (ok) ok(); carrega();
+      });
+    }
+    function quan(x) { return x.data ? dLl(x.data) + " · " + x.hora + (x.lloc ? " · " + x.lloc : "") + (x.aten ? " · " + t("reAmb") + " " + x.aten : "") : ""; }
+    function fila(a, b) { return b ? el("div", { class: "q-r" }, [el("span", { text: a }), el("span", { text: b })]) : null; }
+
+    function targetaFamilia(x) {
+      var c = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: x.tema }), estatEt(x.estat)]),
+        el("div", { class: "gris", text: x.nom + (x.creada ? " · " + t("reDemanada") + " " + x.creada.split("-").reverse().slice(0, 2).join("/") : "") })]);
+      if (x.data && (x.estat === "Proposada" || x.estat === "Confirmada")) c.appendChild(el("div", { class: "re-quan", text: "📅 " + quan(x) }));
+      if (x.estat === "Pendent") c.appendChild(el("div", { class: "gris", text: t("rePendTxt") }));
+      if (x.estat === "Canvi demanat") c.appendChild(el("div", { class: "gris", text: t("reCanviTxt") }));
+      var bt = el("div", { class: "re-bt" });
+      if (x.estat === "Proposada") {
+        bt.appendChild(el("button", { type: "button", class: "btn", text: "✅ " + t("reConfirmo"), onclick: function () { accio("confirmar", { id: x.id }); } }));
+        bt.appendChild(el("button", { type: "button", class: "btn3", text: "🔁 " + t("reAltreDia"), onclick: function () {
+          var n = window.prompt(t("reAltreDiaQ"), ""); if (n === null) return; accio("canvi", { id: x.id, nota: n }); } }));
+      }
+      if (x.estat === "Confirmada") bt.appendChild(el("button", { type: "button", class: "btn3", text: "🔁 " + t("reAltreDia"), onclick: function () {
+          var n = window.prompt(t("reAltreDiaQ"), ""); if (n === null) return; accio("canvi", { id: x.id, nota: n }); } }));
+      if (["Pendent", "Proposada", "Canvi demanat", "Confirmada"].indexOf(x.estat) >= 0)
+        bt.appendChild(el("button", { type: "button", class: "btn2", text: t("reCancel"), onclick: function () { if (window.confirm(t("reCancelSeg"))) accio("cancellar", { id: x.id }); } }));
+      if (bt.childNodes.length) c.appendChild(bt);
+      return c;
+    }
+
+    function formulari(r) {
+      var obertes = (r.reunions || []).filter(function (x) { return ["Pendent", "Proposada", "Canvi demanat", "Confirmada"].indexOf(x.estat) >= 0; });
+      var lliures = (r.persones || []).filter(function (p) { return !obertes.some(function (x) { return x.idCnn === p.id; }); });
+      var f = el("div", { class: "caixa re-f" }, [el("h2", { text: t("reNova") }), el("p", { class: "gris", text: t("reIntro") })]);
+      if (!lliures.length) { f.appendChild(el("div", { class: "gris", text: t("reJaOberta") })); return f; }
+      var selP = null;
+      if (lliures.length > 1) {
+        selP = el("select", { class: "re-in", "aria-label": t("rePer") });
+        lliures.forEach(function (p) { selP.appendChild(el("option", { value: p.id, text: p.nom })); });
+        f.appendChild(el("label", { text: t("rePer") })); f.appendChild(selP);
+      } else f.appendChild(el("div", { class: "gris", text: t("rePer") + ": " + lliures[0].nom }));
+      var selT = el("select", { class: "re-in", "aria-label": t("reTema") });
+      selT.appendChild(el("option", { value: "", text: t("reTria") }));
+      (r.temes || []).forEach(function (x) { selT.appendChild(el("option", { value: x, text: x })); });
+      f.appendChild(el("label", { text: t("reTema") })); f.appendChild(selT);
+      var nota = el("textarea", { class: "re-in re-ta", maxlength: "200", rows: "3", placeholder: t("reNotaPh"), "aria-label": t("reNota") });
+      f.appendChild(el("label", { text: t("reNota") })); f.appendChild(nota);
+      f.appendChild(el("div", { class: "re-av", text: "🔒 " + t("reNoDades") }));
+      var disp = {};
+      f.appendChild(el("label", { text: t("reDisp") }));
+      f.appendChild(el("div", { class: "re-chips" }, (r.disp || []).map(function (x) {
+        var b = el("button", { type: "button", class: "re-ch", "aria-pressed": "false", text: x, onclick: function () { disp[x] = !disp[x]; b.classList.toggle("on", !!disp[x]); b.setAttribute("aria-pressed", disp[x] ? "true" : "false"); } });
+        return b;
+      })));
+      var format = "Indiferent";
+      f.appendChild(el("label", { text: t("reFormat") }));
+      var fb = el("div", { class: "re-chips" });
+      (r.formats || []).forEach(function (x) {
+        var b = el("button", { type: "button", class: "re-ch" + (x === format ? " on" : ""), text: x, onclick: function () { format = x; Array.prototype.forEach.call(fb.childNodes, function (z) { z.classList.toggle("on", z === b); }); } });
+        fb.appendChild(b);
+      });
+      f.appendChild(fb);
+      var err = el("div", { class: "err" });
+      f.appendChild(err);
+      var env = el("button", { type: "button", class: "btn", text: t("reEnviar"), onclick: function () {
+        var d = Object.keys(disp).filter(function (k) { return disp[k]; });
+        if (!selT.value) { err.textContent = t("reFaltaTema"); return; }
+        if (!d.length) { err.textContent = t("reFaltaDisp"); return; }
+        err.textContent = ""; env.disabled = true;
+        accio("demanar", { idCnn: selP ? selP.value : lliures[0].id, tema: selT.value, nota: nota.value, disp: d, format: format }, function () { window.alert(t("reEnviada")); })
+          .then(function () { env.disabled = false; });
+      } });
+      f.appendChild(env);
+      return f;
+    }
+
+    function targetaTecnic(x, r) {
+      var c = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: (x.nom || "—") + " · " + x.tema }), estatEt(x.estat)])]);
+      [fila(t("reQui"), x.qui + (x.rol ? " (" + x.rol.toLowerCase() + ")" : "")), fila(t("reDisp"), x.disp), fila(t("reFormat"), x.format),
+       fila(t("reDemanadaEl"), x.creada ? x.creada.split("-").reverse().join("/") : "")].forEach(function (z) { if (z) c.appendChild(z); });
+      if (x.nota) c.appendChild(el("div", { class: "re-nota", text: "«" + x.nota + "»" }));
+      if (x.resposta) c.appendChild(el("div", { class: "re-nota", text: "🔁 " + x.resposta }));
+      if (x.data && (x.estat === "Proposada" || x.estat === "Confirmada")) c.appendChild(el("div", { class: "re-quan", text: "📅 " + quan(x) }));
+      if (["Pendent", "Canvi demanat", "Proposada", "Confirmada"].indexOf(x.estat) < 0) return c;
+      var obre = x.estat === "Pendent" || x.estat === "Canvi demanat";
+      var fd = el("input", { type: "date", class: "re-in", value: x.data || "", "aria-label": t("reData") });
+      var fh = el("input", { type: "time", class: "re-in", value: x.hora || "", step: "300", "aria-label": t("reHora") });
+      var fl = el("input", { type: "text", class: "re-in", value: x.lloc || (x.format === "Telèfon" ? "Per telèfon" : "Piscina"), maxlength: "60", "aria-label": t("reLloc") });
+      var fa = el("select", { class: "re-in", "aria-label": t("reAten") });
+      (r.tecnics || []).forEach(function (n) { var o = el("option", { value: n, text: n }); if (n === x.aten) o.selected = true; fa.appendChild(o); });
+      var err = el("div", { class: "err" });
+      var form = el("div", { class: "re-pf" + (obre ? "" : " amagat") }, [
+        el("div", { class: "re-2" }, [el("label", {}, [t("reData"), fd]), el("label", {}, [t("reHora"), fh])]),
+        el("label", {}, [t("reLloc"), fl]), el("label", {}, [t("reAten"), fa]), err,
+        el("button", { type: "button", class: "btn", text: t("reProposar"), onclick: function () {
+          if (!fd.value || !fh.value) { err.textContent = t("reFaltaData"); return; }
+          accio("proposar", { id: x.id, data: fd.value, hora: fh.value, lloc: fl.value, aten: fa.value });
+        } })]);
+      c.appendChild(form);
+      var bt = el("div", { class: "re-bt" });
+      if (!obre) bt.appendChild(el("button", { type: "button", class: "btn3", text: "📅 " + t("reCanviarData"), onclick: function () { form.classList.toggle("amagat"); } }));
+      if (x.estat === "Confirmada") bt.appendChild(el("button", { type: "button", class: "btn3", text: "✔️ " + t("reFeta"), onclick: function () { accio("feta", { id: x.id }); } }));
+      bt.appendChild(el("button", { type: "button", class: "btn2", text: t("reCancel"), onclick: function () { if (window.confirm(t("reCancelSeg"))) accio("cancellar", { id: x.id }); } }));
+      c.appendChild(bt);
+      return c;
+    }
+
+    function dibuixa(r) {
+      cont.textContent = "";
+      if (!r || !r.ok) { cont.appendChild(el("div", { class: "err", text: terr((r && r.error) || "xarxa") })); return; }
+      if (r.prova) { cont.appendChild(el("div", { class: "caixa gris", text: t("reProva") })); return; }
+      cont.appendChild(el("h1", { class: "re-h1", text: "🤝 " + t("reunio") }));
+      var rs = r.reunions || [];
+      if (r.tecnic) {
+        var grups = [["reGPend", ["Pendent", "Canvi demanat"]], ["reGProp", ["Proposada"]], ["reGConf", ["Confirmada"]]];
+        grups.forEach(function (g) {
+          var xs = rs.filter(function (x) { return g[1].indexOf(x.estat) >= 0; }).sort(function (a, b) { return String(a.data || a.creada).localeCompare(String(b.data || b.creada)); });
+          cont.appendChild(el("h3", { class: "q-h", text: t(g[0]) + " (" + xs.length + ")" }));
+          if (!xs.length) cont.appendChild(el("div", { class: "gris", text: t("reCap") }));
+          xs.forEach(function (x) { cont.appendChild(targetaTecnic(x, r)); });
+        });
+        var hist = rs.filter(function (x) { return x.estat === "Feta" || x.estat === "Cancel·lada"; });
+        if (hist.length) {
+          var det = el("details", { class: "re-hist" }, [el("summary", { text: t("reHist") + " (" + hist.length + ")" })]);
+          hist.forEach(function (x) { det.appendChild(targetaTecnic(x, r)); });
+          cont.appendChild(det);
+        }
+        return;
+      }
+      rs.filter(function (x) { return x.estat !== "Feta" && x.estat !== "Cancel·lada"; }).forEach(function (x) { cont.appendChild(targetaFamilia(x)); });
+      cont.appendChild(formulari(r));
+      var hist2 = rs.filter(function (x) { return x.estat === "Feta" || x.estat === "Cancel·lada"; });
+      if (hist2.length) {
+        var d2 = el("details", { class: "re-hist" }, [el("summary", { text: t("reHist") + " (" + hist2.length + ")" })]);
+        hist2.forEach(function (x) { d2.appendChild(targetaFamilia(x)); });
+        cont.appendChild(d2);
+      }
+    }
+    function carrega() {
+      crida("reunions", { token: estat.token, veureCom: vc }).then(function (r) {
+        if (estat.pestanya === "reunions" && cont.isConnected !== false) dibuixa(r);
+      });
+    }
+    carrega();
+    return cont;
+  }
+
   function vistaQuotes() {
     var cont = el("div", { class: "qt" }, [el("div", { class: "carrega", text: t("carregant") })]);
     function eur(x) { return (Math.round(Number(x || 0) * 100) / 100).toLocaleString(estat.idioma === "es" ? "es-ES" : "ca-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }

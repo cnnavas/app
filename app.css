@@ -544,3 +544,26 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .q-bt{display:flex;flex-direction:column;font-size:13px;line-height:1.35;min-width:0}.q-bt .gris{font-size:12px}
 .q-be{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;white-space:nowrap}
 .q-pg{color:#4ADE80;font-size:12px}.q-pd{color:#FCA5A5;font-size:12px;font-weight:700}
+/* v83 · Reunions */
+.reu{display:flex;flex-direction:column;gap:12px}
+.re-h1{margin:0;font-size:24px}
+.re-c{gap:6px}
+.re-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.re-et{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.re-pd{background:#3A2F0A;color:#F1C332}.re-pr{background:#0E2A44;color:#8CC8FF}.re-ok{background:#0F3320;color:#7BE0A0}.re-ft{background:#2A2A2A;color:#BDBDBD}
+.re-quan{font-weight:700;color:#fff;background:#111;border-radius:10px;padding:8px 10px}
+.re-nota{font-style:italic;color:#E8E8E8;font-size:14px}
+.re-bt{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.re-f label,.re-pf label{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.re-in{width:100%;min-height:48px;border-radius:12px;border:2px solid #3A3A3A;background:#111;color:#fff;font-size:16px;padding:0 12px;font-family:inherit}
+.re-ta{min-height:84px;padding:10px 12px;resize:vertical}
+.re-in:focus{outline:none;border-color:#F1C332}
+.re-av{font-size:13px;color:#F1C332;background:#2A2410;border-radius:10px;padding:8px 10px}
+.re-chips{display:flex;flex-wrap:wrap;gap:8px}
+.re-ch{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #3A3A3A;background:#111;color:#fff;font-size:15px;font-weight:700}
+.re-ch.on{border-color:#F1C332;background:#F1C332;color:#111}
+.re-pf{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.re-pf.amagat{display:none}
+.re-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.re-hist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#D6D6D6}
+.re-hist .re-c{margin-top:8px}
