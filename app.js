@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "83";
+var VERSIO_APP = "84";
 (function () {
   "use strict";
 
@@ -314,7 +314,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reNova: "Demanar una reunió", reIntro: "Explica el tema i quan et va bé. L'equip tècnic et proposarà dia, hora i lloc, i el podràs confirmar aquí.",
     reJaOberta: "Ja tens una sol·licitud oberta. Quan s'hagi fet o cancel·lat, en podràs demanar una altra.", rePer: "Per a", reTema: "Tema", reTria: "Tria un tema…",
     reNota: "Nota breu (opcional)", reNotaPh: "En una o dues frases, què vols comentar?", reNoDades: "No escriguis dades de salut, de pagaments ni personals: això, millor en persona.",
-    reDisp: "Quan et va bé", reFormat: "Com", reEnviar: "Enviar la sol·licitud", reFaltaTema: "Tria un tema.", reFaltaDisp: "Marca almenys una opció de quan et va bé.",
+    reDisp: "Disponibilitat", reFormat: "Com", reDies: "Quins dies et van bé", reDe: "Des de", reFins: "Fins a", rePref: "Amb qui t'agradaria fer-la (opcional)", rePrefC: "Preferència", rePrefTxt: "Si no en marques cap, l'atendrà qui pugui abans.", reFaltaFranja: "Revisa la franja horària: l'hora d'inici ha de ser abans de la final.", reGarantia: "Sempre segons la disponibilitat de l'equip tècnic. Intentarem trobar com més aviat millor una hora que vagi bé a tothom, però no ho podem garantir sempre.", reEnviar: "Enviar la sol·licitud", reFaltaTema: "Tria un tema.", reFaltaDisp: "Marca almenys un dia.",
     reEnviada: "Fet ✅ L'equip tècnic ho ha rebut. Rebràs un avís quan et proposin dia i hora.", reQui: "Ho demana", reData: "Dia", reHora: "Hora", reLloc: "Lloc", reAten: "L'atén",
     reProposar: "Proposar dia i hora", reFaltaData: "Posa el dia i l'hora.", reCanviarData: "Canviar dia o hora", reFeta: "Marcar com a feta",
     reGPend: "Per respondre", reGProp: "Proposades (esperant la família)", reGConf: "Confirmades", reCap: "Cap", reHist: "Fetes i cancel·lades (últims 30 dies)" });
@@ -325,7 +325,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reNova: "Pedir una reunión", reIntro: "Explica el tema y cuándo te va bien. El equipo técnico te propondrá día, hora y lugar, y podrás confirmarlo aquí.",
     reJaOberta: "Ya tienes una solicitud abierta. Cuando se haya hecho o cancelado, podrás pedir otra.", rePer: "Para", reTema: "Tema", reTria: "Elige un tema…",
     reNota: "Nota breve (opcional)", reNotaPh: "En una o dos frases, ¿qué quieres comentar?", reNoDades: "No escribas datos de salud, de pagos ni personales: eso, mejor en persona.",
-    reDisp: "Cuándo te va bien", reFormat: "Cómo", reEnviar: "Enviar la solicitud", reFaltaTema: "Elige un tema.", reFaltaDisp: "Marca al menos una opción de cuándo te va bien.",
+    reDisp: "Disponibilidad", reFormat: "Cómo", reDies: "Qué días te van bien", reDe: "Desde", reFins: "Hasta", rePref: "Con quién te gustaría hacerla (opcional)", rePrefC: "Preferencia", rePrefTxt: "Si no marcas ninguno, te atenderá quien pueda antes.", reFaltaFranja: "Revisa la franja horaria: la hora de inicio debe ser antes de la final.", reGarantia: "Siempre según la disponibilidad del equipo técnico. Intentaremos encontrar lo antes posible una hora que vaya bien a todos, pero no lo podemos garantizar siempre.", reEnviar: "Enviar la solicitud", reFaltaTema: "Elige un tema.", reFaltaDisp: "Marca al menos un día.",
     reEnviada: "Hecho ✅ El equipo técnico lo ha recibido. Recibirás un aviso cuando te propongan día y hora.", reQui: "Lo pide", reData: "Día", reHora: "Hora", reLloc: "Lugar", reAten: "Lo atiende",
     reProposar: "Proponer día y hora", reFaltaData: "Pon el día y la hora.", reCanviarData: "Cambiar día u hora", reFeta: "Marcar como hecha",
     reGPend: "Por responder", reGProp: "Propuestas (esperando a la familia)", reGConf: "Confirmadas", reCap: "Ninguna", reHist: "Hechas y canceladas (últimos 30 días)" });
@@ -1807,6 +1807,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var c = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: x.tema }), estatEt(x.estat)]),
         el("div", { class: "gris", text: x.nom + (x.creada ? " · " + t("reDemanada") + " " + x.creada.split("-").reverse().slice(0, 2).join("/") : "") })]);
       if (x.data && (x.estat === "Proposada" || x.estat === "Confirmada")) c.appendChild(el("div", { class: "re-quan", text: "📅 " + quan(x) }));
+      if (x.disp) c.appendChild(el("div", { class: "gris", text: t("reDisp") + ": " + x.disp + (x.pref && x.pref !== "Indiferent" ? " · " + t("rePrefC").toLowerCase() + ": " + x.pref : "") }));
       if (x.estat === "Pendent") c.appendChild(el("div", { class: "gris", text: t("rePendTxt") }));
       if (x.estat === "Canvi demanat") c.appendChild(el("div", { class: "gris", text: t("reCanviTxt") }));
       var bt = el("div", { class: "re-bt" });
@@ -1841,12 +1842,23 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var nota = el("textarea", { class: "re-in re-ta", maxlength: "200", rows: "3", placeholder: t("reNotaPh"), "aria-label": t("reNota") });
       f.appendChild(el("label", { text: t("reNota") })); f.appendChild(nota);
       f.appendChild(el("div", { class: "re-av", text: "🔒 " + t("reNoDades") }));
-      var disp = {};
-      f.appendChild(el("label", { text: t("reDisp") }));
-      f.appendChild(el("div", { class: "re-chips" }, (r.disp || []).map(function (x) {
-        var b = el("button", { type: "button", class: "re-ch", "aria-pressed": "false", text: x, onclick: function () { disp[x] = !disp[x]; b.classList.toggle("on", !!disp[x]); b.setAttribute("aria-pressed", disp[x] ? "true" : "false"); } });
-        return b;
-      })));
+      function chips(llista, sel) {
+        return el("div", { class: "re-chips" }, llista.map(function (x) {
+          var b = el("button", { type: "button", class: "re-ch", "aria-pressed": "false", text: x, onclick: function () { sel[x] = !sel[x]; b.classList.toggle("on", !!sel[x]); b.setAttribute("aria-pressed", sel[x] ? "true" : "false"); } });
+          return b;
+        }));
+      }
+      var dies = {}, pref = {};
+      f.appendChild(el("label", { text: t("reDies") }));
+      f.appendChild(chips(r.dies || ["Dl", "Dt", "Dc", "Dj", "Dv"], dies));
+      var de = el("input", { type: "time", class: "re-in", value: "17:00", step: "900", "aria-label": t("reDe") });
+      var fins = el("input", { type: "time", class: "re-in", value: "19:30", step: "900", "aria-label": t("reFins") });
+      f.appendChild(el("div", { class: "re-2" }, [el("label", {}, [t("reDe"), de]), el("label", {}, [t("reFins"), fins])]));
+      if ((r.tecnics || []).length) {
+        f.appendChild(el("label", { text: t("rePref") }));
+        f.appendChild(chips(r.tecnics, pref));
+        f.appendChild(el("div", { class: "gris re-pet", text: t("rePrefTxt") }));
+      }
       var format = "Indiferent";
       f.appendChild(el("label", { text: t("reFormat") }));
       var fb = el("div", { class: "re-chips" });
@@ -1855,14 +1867,17 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         fb.appendChild(b);
       });
       f.appendChild(fb);
+      f.appendChild(el("div", { class: "re-av re-avb", text: "ℹ️ " + t("reGarantia") }));
       var err = el("div", { class: "err" });
       f.appendChild(err);
       var env = el("button", { type: "button", class: "btn", text: t("reEnviar"), onclick: function () {
-        var d = Object.keys(disp).filter(function (k) { return disp[k]; });
+        var d = Object.keys(dies).filter(function (k) { return dies[k]; });
+        var pr = Object.keys(pref).filter(function (k) { return pref[k]; });
         if (!selT.value) { err.textContent = t("reFaltaTema"); return; }
         if (!d.length) { err.textContent = t("reFaltaDisp"); return; }
+        if (!de.value || !fins.value || de.value >= fins.value) { err.textContent = t("reFaltaFranja"); return; }
         err.textContent = ""; env.disabled = true;
-        accio("demanar", { idCnn: selP ? selP.value : lliures[0].id, tema: selT.value, nota: nota.value, disp: d, format: format }, function () { window.alert(t("reEnviada")); })
+        accio("demanar", { idCnn: selP ? selP.value : lliures[0].id, tema: selT.value, nota: nota.value, dies: d, de: de.value, fins: fins.value, pref: pr, format: format }, function () { window.alert(t("reEnviada")); })
           .then(function () { env.disabled = false; });
       } });
       f.appendChild(env);
@@ -1871,7 +1886,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
     function targetaTecnic(x, r) {
       var c = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: (x.nom || "—") + " · " + x.tema }), estatEt(x.estat)])]);
-      [fila(t("reQui"), x.qui + (x.rol ? " (" + x.rol.toLowerCase() + ")" : "")), fila(t("reDisp"), x.disp), fila(t("reFormat"), x.format),
+      [fila(t("reQui"), x.qui + (x.rol ? " (" + x.rol.toLowerCase() + ")" : "")), fila(t("reDisp"), x.disp), fila(t("rePrefC"), x.pref), fila(t("reFormat"), x.format),
        fila(t("reDemanadaEl"), x.creada ? x.creada.split("-").reverse().join("/") : "")].forEach(function (z) { if (z) c.appendChild(z); });
       if (x.nota) c.appendChild(el("div", { class: "re-nota", text: "«" + x.nota + "»" }));
       if (x.resposta) c.appendChild(el("div", { class: "re-nota", text: "🔁 " + x.resposta }));
@@ -1882,7 +1897,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var fh = el("input", { type: "time", class: "re-in", value: x.hora || "", step: "300", "aria-label": t("reHora") });
       var fl = el("input", { type: "text", class: "re-in", value: x.lloc || (x.format === "Telèfon" ? "Per telèfon" : "Piscina"), maxlength: "60", "aria-label": t("reLloc") });
       var fa = el("select", { class: "re-in", "aria-label": t("reAten") });
-      (r.tecnics || []).forEach(function (n) { var o = el("option", { value: n, text: n }); if (n === x.aten) o.selected = true; fa.appendChild(o); });
+      var prefer = x.aten || String(x.pref || "").split(", ")[0];
+      (r.tecnics || []).forEach(function (n) { var o = el("option", { value: n, text: n }); if (n === prefer) o.selected = true; fa.appendChild(o); });
       var err = el("div", { class: "err" });
       var form = el("div", { class: "re-pf" + (obre ? "" : " amagat") }, [
         el("div", { class: "re-2" }, [el("label", {}, [t("reData"), fd]), el("label", {}, [t("reHora"), fh])]),

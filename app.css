@@ -567,3 +567,5 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .re-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .re-hist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#D6D6D6}
 .re-hist .re-c{margin-top:8px}
+.re-avb{color:#D6D6D6;background:#1A2230}
+.re-pet{font-size:13px}
