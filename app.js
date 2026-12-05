@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "84";
+var VERSIO_APP = "85";
 (function () {
   "use strict";
 
@@ -314,7 +314,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reNova: "Demanar una reunió", reIntro: "Explica el tema i quan et va bé. L'equip tècnic et proposarà dia, hora i lloc, i el podràs confirmar aquí.",
     reJaOberta: "Ja tens una sol·licitud oberta. Quan s'hagi fet o cancel·lat, en podràs demanar una altra.", rePer: "Per a", reTema: "Tema", reTria: "Tria un tema…",
     reNota: "Nota breu (opcional)", reNotaPh: "En una o dues frases, què vols comentar?", reNoDades: "No escriguis dades de salut, de pagaments ni personals: això, millor en persona.",
-    reDisp: "Disponibilitat", reFormat: "Com", reDies: "Quins dies et van bé", reDe: "Des de", reFins: "Fins a", rePref: "Amb qui t'agradaria fer-la (opcional)", rePrefC: "Preferència", rePrefTxt: "Si no en marques cap, l'atendrà qui pugui abans.", reFaltaFranja: "Revisa la franja horària: l'hora d'inici ha de ser abans de la final.", reGarantia: "Sempre segons la disponibilitat de l'equip tècnic. Intentarem trobar com més aviat millor una hora que vagi bé a tothom, però no ho podem garantir sempre.", reEnviar: "Enviar la sol·licitud", reFaltaTema: "Tria un tema.", reFaltaDisp: "Marca almenys un dia.",
+    reDisp: "Disponibilitat", reFormat: "Com", reDies: "Quins dies et van bé", reDe: "Des de", reFins: "Fins a", rePref: "Amb qui t'agradaria fer-la (opcional)", rePrefC: "Preferència", rePrefTxt: "Si no en marques cap, l'atendrà qui pugui abans.", reFaltaFranja: "Revisa les franges: a cada dia, l'hora d'inici ha de ser abans de la final.", reFrTxt: "Marca els dies i posa la franja horària de cada dia (pot ser diferent).", reCalNom: "Reunió a les {h}", reCalCat: "Reunió", reGarantia: "Sempre segons la disponibilitat de l'equip tècnic. Intentarem trobar com més aviat millor una hora que vagi bé a tothom, però no ho podem garantir sempre.", reEnviar: "Enviar la sol·licitud", reFaltaTema: "Tria un tema.", reFaltaDisp: "Marca almenys un dia.",
     reEnviada: "Fet ✅ L'equip tècnic ho ha rebut. Rebràs un avís quan et proposin dia i hora.", reQui: "Ho demana", reData: "Dia", reHora: "Hora", reLloc: "Lloc", reAten: "L'atén",
     reProposar: "Proposar dia i hora", reFaltaData: "Posa el dia i l'hora.", reCanviarData: "Canviar dia o hora", reFeta: "Marcar com a feta",
     reGPend: "Per respondre", reGProp: "Proposades (esperant la família)", reGConf: "Confirmades", reCap: "Cap", reHist: "Fetes i cancel·lades (últims 30 dies)" });
@@ -325,7 +325,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reNova: "Pedir una reunión", reIntro: "Explica el tema y cuándo te va bien. El equipo técnico te propondrá día, hora y lugar, y podrás confirmarlo aquí.",
     reJaOberta: "Ya tienes una solicitud abierta. Cuando se haya hecho o cancelado, podrás pedir otra.", rePer: "Para", reTema: "Tema", reTria: "Elige un tema…",
     reNota: "Nota breve (opcional)", reNotaPh: "En una o dos frases, ¿qué quieres comentar?", reNoDades: "No escribas datos de salud, de pagos ni personales: eso, mejor en persona.",
-    reDisp: "Disponibilidad", reFormat: "Cómo", reDies: "Qué días te van bien", reDe: "Desde", reFins: "Hasta", rePref: "Con quién te gustaría hacerla (opcional)", rePrefC: "Preferencia", rePrefTxt: "Si no marcas ninguno, te atenderá quien pueda antes.", reFaltaFranja: "Revisa la franja horaria: la hora de inicio debe ser antes de la final.", reGarantia: "Siempre según la disponibilidad del equipo técnico. Intentaremos encontrar lo antes posible una hora que vaya bien a todos, pero no lo podemos garantizar siempre.", reEnviar: "Enviar la solicitud", reFaltaTema: "Elige un tema.", reFaltaDisp: "Marca al menos un día.",
+    reDisp: "Disponibilidad", reFormat: "Cómo", reDies: "Qué días te van bien", reDe: "Desde", reFins: "Hasta", rePref: "Con quién te gustaría hacerla (opcional)", rePrefC: "Preferencia", rePrefTxt: "Si no marcas ninguno, te atenderá quien pueda antes.", reFaltaFranja: "Revisa la franja horaria: la hora de inicio debe ser antes de la final.", reFrTxt: "Marca los días y pon la franja horaria de cada día (puede ser distinta).", reCalNom: "Reunión a las {h}", reCalCat: "Reunión", reGarantia: "Siempre según la disponibilidad del equipo técnico. Intentaremos encontrar lo antes posible una hora que vaya bien a todos, pero no lo podemos garantizar siempre.", reEnviar: "Enviar la solicitud", reFaltaTema: "Elige un tema.", reFaltaDisp: "Marca al menos un día.",
     reEnviada: "Hecho ✅ El equipo técnico lo ha recibido. Recibirás un aviso cuando te propongan día y hora.", reQui: "Lo pide", reData: "Día", reHora: "Hora", reLloc: "Lugar", reAten: "Lo atiende",
     reProposar: "Proponer día y hora", reFaltaData: "Pon el día y la hora.", reCanviarData: "Cambiar día u hora", reFeta: "Marcar como hecha",
     reGPend: "Por responder", reGProp: "Propuestas (esperando a la familia)", reGConf: "Confirmadas", reCap: "Ninguna", reHist: "Hechas y canceladas (últimos 30 días)" });
@@ -1142,7 +1142,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       if (zoom === "temp") vistaTemp(rr); else if (zoom === "dia") vistaDia(rr); else vistaMes(rr);
     }
     if (estat.cacheCal) dibuixa(estat.cacheCal); else cont.appendChild(el("div", { class: "carrega", text: t("carregant") }));
-    crida("calendari", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) {
+    var reuP = estatModul("reunions") === "no" ? Promise.resolve(null) : crida("reunions", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).catch(function () { return null; });
+    Promise.all([crida("calendari", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }), reuP]).then(function (a) {
+      var r = a[0], rr2 = a[1];
+      if (r.ok && rr2 && rr2.ok && !rr2.demo) (rr2.reunions || []).filter(function (x) { return x.estat === "Confirmada" && x.data; }).forEach(function (x) {
+        r.evs.push({ nom: "🤝 " + t("reCalNom").replace("{h}", x.hora) + (rr2.tecnic ? " · " + x.nom : "") + " · " + x.lloc + (x.aten ? " (" + x.aten + ")" : ""), inici: x.data, fi: x.data, cat: t("reCalCat"), color: "#F1C332", per: null });
+      });
+      if (r.ok && r.evs) r.evs.sort(function (x, y) { return String(x.inici).localeCompare(String(y.inici)); });
       if (r.ok) estat.cacheCal = r;
       if (estat.pestanya === "calendari" && cont.isConnected) dibuixa(r.ok || !estat.cacheCal ? r : estat.cacheCal);
     });
@@ -1848,12 +1854,28 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
           return b;
         }));
       }
-      var dies = {}, pref = {};
+      var pref = {}, fr = {}, ordreDies = r.dies || ["Dl", "Dt", "Dc", "Dj", "Dv"], ultDe = "17:00", ultFins = "19:30";
+      var NOMDIA = { Dl: "dilluns", Dt: "dimarts", Dc: "dimecres", Dj: "dijous", Dv: "divendres" };
+      var caixaFr = el("div", { class: "re-frs" });
+      function pintaFr() {
+        caixaFr.textContent = "";
+        ordreDies.forEach(function (d) {
+          var x = fr[d]; if (!x) return;
+          var de = el("input", { type: "time", class: "re-in", value: x.de, step: "900", "aria-label": t("reDe") + " " + d, oninput: function () { x.de = ultDe = de.value; } });
+          var fi = el("input", { type: "time", class: "re-in", value: x.fins, step: "900", "aria-label": t("reFins") + " " + d, oninput: function () { x.fins = ultFins = fi.value; } });
+          caixaFr.appendChild(el("div", { class: "re-fr" }, [el("b", { text: estat.idioma === "es" ? ({ Dl: "lunes", Dt: "martes", Dc: "miércoles", Dj: "jueves", Dv: "viernes" })[d] : NOMDIA[d] }),
+            el("div", { class: "re-2" }, [el("label", {}, [t("reDe"), de]), el("label", {}, [t("reFins"), fi])])]));
+        });
+      }
       f.appendChild(el("label", { text: t("reDies") }));
-      f.appendChild(chips(r.dies || ["Dl", "Dt", "Dc", "Dj", "Dv"], dies));
-      var de = el("input", { type: "time", class: "re-in", value: "17:00", step: "900", "aria-label": t("reDe") });
-      var fins = el("input", { type: "time", class: "re-in", value: "19:30", step: "900", "aria-label": t("reFins") });
-      f.appendChild(el("div", { class: "re-2" }, [el("label", {}, [t("reDe"), de]), el("label", {}, [t("reFins"), fins])]));
+      f.appendChild(el("div", { class: "re-chips" }, ordreDies.map(function (d) {
+        var b = el("button", { type: "button", class: "re-ch", "aria-pressed": "false", text: d, onclick: function () {
+          if (fr[d]) delete fr[d]; else fr[d] = { de: ultDe, fins: ultFins };
+          b.classList.toggle("on", !!fr[d]); b.setAttribute("aria-pressed", fr[d] ? "true" : "false"); pintaFr(); } });
+        return b;
+      })));
+      f.appendChild(el("div", { class: "gris re-pet", text: t("reFrTxt") }));
+      f.appendChild(caixaFr);
       if ((r.tecnics || []).length) {
         f.appendChild(el("label", { text: t("rePref") }));
         f.appendChild(chips(r.tecnics, pref));
@@ -1871,13 +1893,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var err = el("div", { class: "err" });
       f.appendChild(err);
       var env = el("button", { type: "button", class: "btn", text: t("reEnviar"), onclick: function () {
-        var d = Object.keys(dies).filter(function (k) { return dies[k]; });
+        var franges = ordreDies.filter(function (k) { return fr[k]; }).map(function (k) { return { dia: k, de: fr[k].de, fins: fr[k].fins }; });
         var pr = Object.keys(pref).filter(function (k) { return pref[k]; });
         if (!selT.value) { err.textContent = t("reFaltaTema"); return; }
-        if (!d.length) { err.textContent = t("reFaltaDisp"); return; }
-        if (!de.value || !fins.value || de.value >= fins.value) { err.textContent = t("reFaltaFranja"); return; }
+        if (!franges.length) { err.textContent = t("reFaltaDisp"); return; }
+        if (franges.some(function (x) { return !x.de || !x.fins || x.de >= x.fins; })) { err.textContent = t("reFaltaFranja"); return; }
         err.textContent = ""; env.disabled = true;
-        accio("demanar", { idCnn: selP ? selP.value : lliures[0].id, tema: selT.value, nota: nota.value, dies: d, de: de.value, fins: fins.value, pref: pr, format: format }, function () { window.alert(t("reEnviada")); })
+        accio("demanar", { idCnn: selP ? selP.value : lliures[0].id, tema: selT.value, nota: nota.value, franges: franges, pref: pr, format: format }, function () { window.alert(t("reEnviada")); })
           .then(function () { env.disabled = false; });
       } });
       f.appendChild(env);
