@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "85";
+var VERSIO_APP = "88";
 (function () {
   "use strict";
 
@@ -331,6 +331,34 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reGPend: "Por responder", reGProp: "Propuestas (esperando a la familia)", reGConf: "Confirmadas", reCap: "Ninguna", reHist: "Hechas y canceladas (últimos 30 días)" });
   T.ca.errors.reunioOberta = "Ja hi ha una sol·licitud de reunió oberta per a aquesta persona.";
   T.es.errors.reunioOberta = "Ya hay una solicitud de reunión abierta para esta persona.";
+  T.ca.convLlegenda = "S = sèrie · C = carrer · # = nº de prova · LL lliure · ESQ esquena · BRA braça · PAP papallona · EST estils · R relleu";
+  T.es.convLlegenda = "S = serie · C = calle · # = nº de prueba · LL libre · ESQ espalda · BRA braza · PAP mariposa · EST estilos · R relevo";
+  // v87 · textos Màsters
+  Object.assign(T.ca, { wmaster: "Wellness màster", mwAvuiTit: "L'entreno d'avui", mwSenseSes: "Avui encara no hi ha el resum de l'entreno.", mwFet: "Wellness de {d} fet. Gràcies!",
+    mwBtn: "Com ha anat l'entreno? (30 s)", mwVeureResum: "Com vaig", mwTit: "Com ha anat l'entreno?", mwIntro: "30 segons. Ens ajuda a fer-te els entrenos a mida. Només ho veu l'equip tècnic.",
+    mwQuin: "Quin entreno?", mwAvui: "El d'avui", mwAhir: "El d'ahir", mwQ1: "Com has arribat a l'entreno?", mwQ2: "I com en surts?", mwQ3: "Com tens el cap avui?",
+    mwQ3b: "1 = molt estressat/da · 5 = tranquil/la", mwQ4: "Com has dormit aquesta nit?", mwQ5: "L'entreno t'ha semblat…", mwQ6: "La propera vegada t'agradaria… (opcional)",
+    mwQ7: "Com t'has sentit a l'aigua? (opcional)", mwQ8: "Alguna molèstia? (opcional)", mwQ9: "Vols dir-nos alguna cosa? (opcional)", mwQ9ph: "El millor de l'entreno, o alguna cosa per a l'entrenador",
+    mwCons: "Accepto que el club desi aquestes respostes (inclouen dades de salut) només per adaptar els entrenos. Les veu només l'equip tècnic i puc demanar que s'esborrin quan vulgui.",
+    mwEnviar: "Enviar", mwFalta: "Respon les 5 primeres preguntes.", mwFaltaCons: "Per desar-ho cal que acceptis el consentiment.", mwGracies: "Gràcies! 💛",
+    mwRefer: "Tornar-lo a omplir", mwResumTit: "Com vaig (últims 60 dies)", mwResumBuit: "Encara no hi ha respostes.", mwResumMillor: "Has sortit millor del que has entrat el {p} % dels dies",
+    mwRArribo: "Arribes esgotat/da", mwRSon: "Dorms bé", mwRCap: "Tranquil·litat mitjana", mwRN: "Entrenos amb wellness", mwCapC: "cap",
+    mwTecTit: "Wellness dels màsters (per sessió)", mwResp: "respostes", mwTArriben: "Arriben esgotats", mwTMillor: "Surten millor", mwTPitjor: "Surten més cansats",
+    mwTDur: "L'entreno els ha semblat massa dur", mwTSuau: "L'entreno els ha semblat massa suau", mwTInt: "Volen més intensitat", mwTMet: "Volen més metres", mwTTec: "Volen més tècnica",
+    mwTInseg: "Amb por o insegurs a l'aigua", mwPersones: "Veure les respostes" });
+  Object.assign(T.es, { wmaster: "Wellness máster", mwAvuiTit: "El entreno de hoy", mwSenseSes: "Hoy aún no está el resumen del entreno.", mwFet: "Wellness de {d} hecho. ¡Gracias!",
+    mwBtn: "¿Cómo ha ido el entreno? (30 s)", mwVeureResum: "Cómo voy", mwTit: "¿Cómo ha ido el entreno?", mwIntro: "30 segundos. Nos ayuda a hacerte los entrenos a medida. Solo lo ve el equipo técnico.",
+    mwQuin: "¿Qué entreno?", mwAvui: "El de hoy", mwAhir: "El de ayer", mwQ1: "¿Cómo has llegado al entreno?", mwQ2: "¿Y cómo sales?", mwQ3: "¿Cómo tienes la cabeza hoy?",
+    mwQ3b: "1 = muy estresado/a · 5 = tranquilo/a", mwQ4: "¿Cómo has dormido esta noche?", mwQ5: "El entreno te ha parecido…", mwQ6: "La próxima vez te gustaría… (opcional)",
+    mwQ7: "¿Cómo te has sentido en el agua? (opcional)", mwQ8: "¿Alguna molestia? (opcional)", mwQ9: "¿Quieres decirnos algo? (opcional)", mwQ9ph: "Lo mejor del entreno, o algo para el entrenador",
+    mwCons: "Acepto que el club guarde estas respuestas (incluyen datos de salud) solo para adaptar los entrenos. Solo las ve el equipo técnico y puedo pedir que se borren cuando quiera.",
+    mwEnviar: "Enviar", mwFalta: "Responde las 5 primeras preguntas.", mwFaltaCons: "Para guardarlo tienes que aceptar el consentimiento.", mwGracies: "¡Gracias! 💛",
+    mwRefer: "Volver a rellenarlo", mwResumTit: "Cómo voy (últimos 60 días)", mwResumBuit: "Aún no hay respuestas.", mwResumMillor: "Has salido mejor de lo que has entrado el {p} % de los días",
+    mwRArribo: "Llegas agotado/a", mwRSon: "Duermes bien", mwRCap: "Tranquilidad media", mwRN: "Entrenos con wellness", mwCapC: "cabeza",
+    mwTecTit: "Wellness de los másters (por sesión)", mwResp: "respuestas", mwTArriben: "Llegan agotados", mwTMillor: "Salen mejor", mwTPitjor: "Salen más cansados",
+    mwTDur: "El entreno les ha parecido demasiado duro", mwTSuau: "El entreno les ha parecido demasiado suave", mwTInt: "Quieren más intensidad", mwTMet: "Quieren más metros", mwTTec: "Quieren más técnica",
+    mwTInseg: "Con miedo o inseguros en el agua", mwPersones: "Ver las respuestas" });
+  T.ca.errors.consentiment = "Cal acceptar el consentiment per desar el wellness."; T.es.errors.consentiment = "Hay que aceptar el consentimiento para guardar el wellness.";
   function t(k) { return T[estat.idioma][k] || T.ca[k] || k; }
   function terr(k) { return T[estat.idioma].errors[k] || T[estat.idioma].errors.altre; }
 
@@ -785,6 +813,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (veuWmeu(d)) fills.push(el("button", { type: "button", class: "btn3", text: "📈 " + t("wmTit"), onclick: function () { estat.pestanya = "wmeu"; apunta("wmeu"); pantallaApp(); } }));
         cos.appendChild(el("div", { class: "caixa" }, fills));
       }
+      if (d.rol === "MASTER" && estatModul("wmaster") === "on") cos.appendChild(targetaMasterAvui());
       if (d.sessions && d.sessions.length) {
         cos.appendChild(el("div", { class: "caixa" }, [el("h2", { text: t("entrenoTit") })].concat(d.sessions.map(function (s) { return botoSessio(s, false); }))));
       }
@@ -841,6 +870,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     } else if (pes === "quotes" && (estatModul("quotes") === "on" || (d.rol === "ADMIN" && estatModul("quotes") !== "no"))) {
       if (estatModul("quotes") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaQuotes());
+    } else if (pes === "wmaster" && (estatModul("wmaster") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("wmaster") !== "no"))) {
+      if (estatModul("wmaster") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
+      cos.appendChild(vistaWMaster());
     } else if (pes === "reunions" && (estatModul("reunions") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("reunions") !== "no"))) {
       if (estatModul("reunions") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaReunions());
@@ -1792,6 +1824,143 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Assistència ----------
   // ---------- 💶 Quotes (v76): només informatiu ----------
+  // 🧘 Màsters · fase A (v87): sessió curta a Avui + wellness màster + resums
+  var MW_TXT = {
+    ca: { Arribo: ["🔋 Amb energia", "😐 Normal", "🪫 Esgotat/da"], Surto: ["😀 Millor que he entrat", "😐 Igual", "😓 Més cansat/da"], Son: ["Bé", "Regular", "Malament"],
+      Entreno: ["Massa suau", "Bé", "Massa dur"], Proper: ["Més tècnica", "Així ja està bé", "Més intensitat", "Més metres"], Aigua: ["😟 Amb por o insegur/a", "🙂 Tranquil/la", "😎 Molt segur/a"],
+      Mol: ["Espatlla", "Coll", "Esquena", "Genoll", "Altres"] },
+    es: { Arribo: ["🔋 Con energía", "😐 Normal", "🪫 Agotado/a"], Surto: ["😀 Mejor que al entrar", "😐 Igual", "😓 Más cansado/a"], Son: ["Bien", "Regular", "Mal"],
+      Entreno: ["Demasiado suave", "Bien", "Demasiado duro"], Proper: ["Más técnica", "Así está bien", "Más intensidad", "Más metros"], Aigua: ["😟 Con miedo o inseguro/a", "🙂 Tranquilo/a", "😎 Muy seguro/a"],
+      Mol: ["Hombro", "Cuello", "Espalda", "Rodilla", "Otras"] }
+  };
+  function targetaMasterAvui() {
+    var c = el("div", { class: "caixa" }, [el("h2", { text: "🏊 " + t("mwAvuiTit") }), el("div", { class: "carrega", text: t("carregant") })]);
+    crida("masterAvui", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) {
+      while (c.childNodes.length > 1) c.removeChild(c.lastChild);
+      if (!r || !r.ok) { c.appendChild(el("div", { class: "gris", text: terr((r && r.error) || "xarxa") })); return; }
+      c.appendChild(el("div", { class: r.sessio ? "mw-ses" : "gris", text: r.sessio ? r.sessio.resum : t("mwSenseSes") }));
+      if (r.fet) c.appendChild(el("div", { class: "ok gran", text: "✅ " + t("mwFet").replace("{d}", r.diaWTxt) }));
+      else c.appendChild(el("button", { type: "button", class: "btn", text: "🧘 " + t("mwBtn"), onclick: function () { estat.pestanya = "wmaster"; apunta("wmaster"); pantallaApp(); } }));
+      c.appendChild(el("button", { type: "button", class: "btn3", text: "📈 " + t("mwVeureResum"), onclick: function () { estat.pestanya = "wmaster"; estat.mwResum = true; pantallaApp(); } }));
+    });
+    return c;
+  }
+  function vistaWMaster() {
+    var cont = el("div", { class: "mw" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    var vc = estat.veureCom ? estat.veureCom.id : null;
+    var L = MW_TXT[estat.idioma] || MW_TXT.ca;
+    function xips(vals, labels, multi, sel, onch) {
+      var box = el("div", { class: "re-chips" });
+      vals.forEach(function (v, i) {
+        var b = el("button", { type: "button", class: "re-ch", "aria-pressed": "false", text: labels[i], onclick: function () {
+          if (multi) sel[v] = !sel[v]; else { Object.keys(sel).forEach(function (k) { sel[k] = false; }); sel[v] = true; }
+          Array.prototype.forEach.call(box.childNodes, function (z, j) { var on = !!sel[vals[j]]; z.classList.toggle("on", on); z.setAttribute("aria-pressed", on ? "true" : "false"); });
+          if (onch) onch();
+        } });
+        box.appendChild(b);
+      });
+      Array.prototype.forEach.call(box.childNodes, function (z, j) { var on = !!sel[vals[j]]; z.classList.toggle("on", on); z.setAttribute("aria-pressed", on ? "true" : "false"); });
+      return box;
+    }
+    function tria(sel) { return Object.keys(sel).filter(function (k) { return sel[k]; }); }
+    function formulari(a) {
+      var f = el("div", { class: "caixa re-f" }, [el("h2", { text: "🧘 " + t("mwTit") }), el("p", { class: "gris", text: t("mwIntro") })]);
+      var ahirK = (function () { var x = new Date(Date.now() - 864e5); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); })();
+      var dia = { avui: a.diaW !== ahirK, ahir: a.diaW === ahirK };
+      f.appendChild(el("label", { text: t("mwQuin") }));
+      f.appendChild(xips(["avui", "ahir"], [t("mwAvui"), t("mwAhir")], false, dia));
+      var S = { arribo: {}, surto: {}, son: {}, entreno: {}, proper: {}, aigua: {}, mol: {}, est: {} };
+      var Q = [["arribo", "mwQ1", a.op.arribo, L.Arribo], ["surto", "mwQ2", a.op.surto, L.Surto]];
+      Q.forEach(function (q) { f.appendChild(el("label", { text: t(q[1]) })); f.appendChild(xips(q[2], q[3], false, S[q[0]])); });
+      f.appendChild(el("label", { text: t("mwQ3") }));
+      f.appendChild(xips(["1", "2", "3", "4", "5"], ["😫 1", "😟 2", "😐 3", "🙂 4", "😌 5"], false, S.est));
+      f.appendChild(el("div", { class: "gris re-pet", text: t("mwQ3b") }));
+      [["son", "mwQ4", a.op.son, L.Son], ["entreno", "mwQ5", a.op.entreno, L.Entreno], ["proper", "mwQ6", a.op.proper, L.Proper], ["aigua", "mwQ7", a.op.aigua, L.Aigua]].forEach(function (q) {
+        f.appendChild(el("label", { text: t(q[1]) })); f.appendChild(xips(q[2], q[3], false, S[q[0]]));
+      });
+      f.appendChild(el("label", { text: t("mwQ8") }));
+      f.appendChild(xips(a.op.mol, L.Mol, true, S.mol));
+      var com = el("textarea", { class: "re-in re-ta", maxlength: "200", rows: "2", placeholder: t("mwQ9ph"), "aria-label": t("mwQ9") });
+      f.appendChild(el("label", { text: t("mwQ9") })); f.appendChild(com);
+      var cons = null;
+      if (!a.consent) {
+        cons = el("input", { type: "checkbox", id: "mwcons" });
+        f.appendChild(el("label", { class: "mw-cons", for: "mwcons" }, [cons, el("span", { text: t("mwCons") })]));
+      }
+      var err = el("div", { class: "err" }); f.appendChild(err);
+      var env = el("button", { type: "button", class: "btn", text: t("mwEnviar"), onclick: function () {
+        var o = { arribo: tria(S.arribo)[0], surto: tria(S.surto)[0], son: tria(S.son)[0], entreno: tria(S.entreno)[0], estres: Number(tria(S.est)[0] || 0),
+          proper: tria(S.proper)[0] || "", aigua: tria(S.aigua)[0] || "", mol: tria(S.mol), comentari: com.value, dia: dia.ahir ? ahirK : "avui" };
+        if (!o.arribo || !o.surto || !o.son || !o.entreno || !o.estres) { err.textContent = t("mwFalta"); return; }
+        if (cons && !cons.checked) { err.textContent = t("mwFaltaCons"); return; }
+        if (cons) o.consent = true;
+        err.textContent = ""; env.disabled = true;
+        crida("masterWellness", Object.assign({ token: estat.token, veureCom: vc }, o)).then(function (r) {
+          env.disabled = false;
+          if (r.ok && r.prova) { window.alert(t("reProva")); return; }
+          if (!r.ok) { err.textContent = terr(r.error); return; }
+          window.alert(t("mwGracies")); estat.mwResum = true; carrega();
+        });
+      } });
+      f.appendChild(env);
+      return f;
+    }
+    function resumMeu(r) {
+      var c = el("div", { class: "caixa" }, [el("h2", { text: "📈 " + t("mwResumTit") })]);
+      if (r.prova) { c.appendChild(el("div", { class: "gris", text: t("reProva") })); return c; }
+      if (!r.n) { c.appendChild(el("div", { class: "gris", text: t("mwResumBuit") })); return c; }
+      c.appendChild(el("div", { class: "mw-big", text: t("mwResumMillor").replace("{p}", r.millor) }));
+      [[t("mwRArribo"), r.esgotat + " %"], [t("mwRSon"), r.bonSon + " %"], [t("mwRCap"), String(r.estres).replace(".", ",") + " / 5"], [t("mwRN"), String(r.n)]].forEach(function (x) {
+        c.appendChild(el("div", { class: "q-r" }, [el("span", { text: x[0] }), el("span", { text: x[1] })]));
+      });
+      (r.ultims || []).forEach(function (x) { c.appendChild(el("div", { class: "gris mw-ult", text: x.diaTxt + " · " + x.arribo + " → " + x.surto + " · " + t("mwCapC") + " " + x.estres + "/5" })); });
+      return c;
+    }
+    function resumTec(r) {
+      var c = el("div", {}, [el("h2", { class: "q-h", text: "🧘 " + t("mwTecTit") })]);
+      if (!(r.sessions || []).length) { c.appendChild(el("div", { class: "caixa gris", text: t("mwResumBuit") })); return c; }
+      r.sessions.forEach(function (s) {
+        var cx = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: s.diaTxt }), el("span", { class: "re-et re-pr", text: s.n + " " + t("mwResp") })])]);
+        [[t("mwTArriben"), s.esgotats], [t("mwTMillor"), s.millor], [t("mwTPitjor"), s.pitjor], [t("mwTDur"), s.dur], [t("mwTSuau"), s.suau],
+         [t("mwTInt"), s.mesInt], [t("mwTMet"), s.mesMetres], [t("mwTTec"), s.mesTec], [t("mwTInseg"), s.insegurs]].forEach(function (x) {
+          if (x[1]) cx.appendChild(el("div", { class: "q-r" }, [el("span", { text: x[0] }), el("span", { text: String(x[1]) })]));
+        });
+        cx.appendChild(el("div", { class: "q-r" }, [el("span", { text: t("mwRCap") }), el("span", { text: String(s.estres).replace(".", ",") + " / 5" })]));
+        var det = el("details", { class: "re-hist" }, [el("summary", { text: t("mwPersones") })]);
+        s.persones.forEach(function (p) {
+          det.appendChild(el("div", { class: "mw-p" }, [el("b", { text: p.nom }),
+            el("div", { class: "gris", text: [p.arribo + " → " + p.surto, t("mwCapC") + " " + p.estres + "/5", p.son, p.entreno, p.proper, p.aigua, p.mol ? "🩹 " + p.mol : ""].filter(Boolean).join(" · ") }),
+            p.com ? el("div", { class: "re-nota", text: "«" + p.com + "»" }) : null]));
+        });
+        cx.appendChild(det);
+        c.appendChild(cx);
+      });
+      return c;
+    }
+    function carrega() {
+      Promise.all([crida("masterAvui", { token: estat.token, veureCom: vc }), crida("masterResum", { token: estat.token, veureCom: vc })]).then(function (rr) {
+        if (estat.pestanya !== "wmaster") return;
+        cont.textContent = "";
+        var a = rr[0], r = rr[1];
+        if (!a || !a.ok) { cont.appendChild(el("div", { class: "err", text: terr((a && a.error) || "xarxa") })); return; }
+        if (a.sessio) cont.appendChild(el("div", { class: "caixa" }, [el("h2", { text: "🏊 " + t("mwAvuiTit") }), el("div", { class: "mw-ses", text: a.sessio.resum })]));
+        var esMas = !a.tecnic || a.prova;
+        if (r && r.ok && r.tecnic) cont.appendChild(resumTec(r));
+        if (esMas) {
+          if (a.fet && !estat.mwRefer) {
+            cont.appendChild(el("div", { class: "caixa" }, [el("div", { class: "ok gran", text: "✅ " + t("mwFet").replace("{d}", a.diaWTxt) }),
+              el("button", { type: "button", class: "btn3", text: "✏️ " + t("mwRefer"), onclick: function () { estat.mwRefer = true; carrega(); } })]));
+          } else cont.appendChild(formulari(a));
+          estat.mwRefer = false;
+          if (r && r.ok && !r.tecnic) cont.appendChild(resumMeu(r));
+        }
+        if (estat.mwResum) { estat.mwResum = false; var ult = cont.lastChild; if (ult && ult.scrollIntoView) setTimeout(function () { ult.scrollIntoView({ behavior: "smooth" }); }, 50); }
+      });
+    }
+    carrega();
+    return cont;
+  }
+
   // 🤝 Reunions amb l'equip tècnic (v83)
   function vistaReunions() {
     var cont = el("div", { class: "reu" }, [el("div", { class: "carrega", text: t("carregant") })]);
@@ -2184,6 +2353,45 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function dataLlarga(k) { var x = dObj(k); return dCurt(k) + " " + MESOS[estat.idioma][x.getMonth()]; }
 
   // Competicions de diversos dies: proves agrupades per dia (dia, convocatòria i escalfament llegits de les notes «Dv 04/12 - conv. 07:30, esc. 07:45; final 17:26 si es classifica»)
+  // v88 · convocatòries: dia de cada prova (de les notes «Dj 10/12» o de l'hora «2026-12-10 10:08»), ordre de prova i nom curt
+  function diaProva(c, p) {
+    var anyC = Number(String(c.data || "").slice(0, 4)) || new Date().getFullYear(), mesC = Number(String(c.data || "").slice(5, 7)) || 1;
+    var h = String(p.hora || ""), iso = /(\d{4})-(\d{2})-(\d{2})/.exec(h);
+    if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+    var d = /(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/.exec(h) || /\b(?:Dl|Dt|Dc|Dj|Dv|Ds|Dg|Lu|Ma|Mi|Ju|Vi|Sá|Sa|Do)\.?\s*(\d{1,2})\/(\d{1,2})/i.exec(String(p.notes || "")) || /\b(\d{1,2})\/(\d{1,2})\b/.exec(String(p.notes || ""));
+    if (!d) return "";
+    var mes = Number(d[2]), any = d[3] ? Number(d[3]) : (mes < mesC - 6 ? anyC + 1 : anyC);
+    return any + "-" + ("0" + mes).slice(-2) + "-" + ("0" + d[1]).slice(-2);
+  }
+  function horaProva(p) { var m = /(\d{1,2}):(\d{2})/.exec(String(p.hora || "")); return m ? ("0" + m[1]).slice(-2) + ":" + m[2] : String(p.hora || ""); }
+  function ordreProves(a, b) {
+    var na = parseInt(a.num, 10), nb = parseInt(b.num, 10);
+    if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+    return horaProva(a).localeCompare(horaProva(b));
+  }
+  function curtProva(s) {
+    var x = String(s || "");
+    var rel = /relleu|relevo/i.test(x);
+    x = x.replace(/relleu|relevo/ig, "").replace(/\s*m\b/g, "").replace(/×/g, "x");
+    var E = [[/lliure|libre/i, "LL"], [/esquena|espalda/i, "ESQ"], [/bra[çc]a|braza/i, "BRA"], [/papallona|mariposa/i, "PAP"], [/estils|estilos/i, "EST"]];
+    E.forEach(function (e) { x = x.replace(e[0], e[1]); });
+    x = x.replace(/\s+/g, " ").trim();
+    return (rel ? "R " : "") + x;
+  }
+  function blocProvesDies(c, proves) {   // llista compacta agrupada per dies
+    var dies = {}, ordre = [];
+    proves.forEach(function (p) { var k = diaProva(c, p) || "—"; if (!dies[k]) { dies[k] = []; ordre.push(k); } dies[k].push(p); });
+    ordre.sort();
+    var out = [], variosDies = ordre.length > 1;
+    ordre.forEach(function (k) {
+      if (variosDies && k !== "—") out.push(el("div", { class: "conv-dia", text: "📅 " + nomDia(k) + " " + Number(k.slice(8, 10)) + "/" + Number(k.slice(5, 7)) }));
+      dies[k].sort(ordreProves).forEach(function (p) {
+        out.push(el("div", { class: "conv-ll-p conv-ll-c" }, [el("strong", { class: "conv-nom-p", text: curtProva(p.prova) }),
+          el("span", { class: "gris conv-det-p", text: [horaProva(p), p.serie ? "S" + p.serie : "", p.carrer ? "C" + p.carrer : "", p.num ? "#" + p.num : ""].filter(Boolean).join(" · ") })]));
+      });
+    });
+    return out;
+  }
   function provesPerDia(c, proves) {
     var anyC = Number(String(c.data || "").slice(0, 4)) || new Date().getFullYear(), mesC = Number(String(c.data || "").slice(5, 7)) || 1;
     var dies = {}, ordre = [];
@@ -2209,7 +2417,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var out = [];
     ordre.forEach(function (k) {
       var o = dies[k];
-      o.mati.sort(function (a, b) { return String(a.p.hora || "").localeCompare(String(b.p.hora || "")); });
+      o.mati.sort(function (a, b) { return ordreProves(a.p, b.p); });
       o.tarda.sort(function (a, b) { return a.hora.localeCompare(b.hora); });
       var cos = [el("div", { class: "cd-cap" }, [el("strong", { text: "📅 " + nomDia(k) + " " + Number(k.slice(8, 10)) + " " + MESOS[estat.idioma][Number(k.slice(5, 7)) - 1] })])];
       if (o.conv || o.esc) cos.push(el("div", { class: "cd-arr" }, [
@@ -2278,7 +2486,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var bloc = [el("h2", { text: m.nom }), m.llic ? el("span", { class: "gris", text: t("convLlic") + ": " + m.llic }) : null];
       var perDia = provesPerDia(c, m.proves);
       if (perDia) bloc = bloc.concat(perDia);
-      else m.proves.forEach(function (p) {
+      else m.proves.slice().sort(ordreProves).forEach(function (p) {
         bloc.push(el("div", { class: "conv-prova" }, [
           el("div", { class: "conv-pl" }, [el("strong", { text: p.prova }), p.hora ? el("span", { class: "conv-hora", text: p.hora }) : null]),
           el("div", { class: "gris", text: [p.num ? t("convNum") + " " + p.num : "", p.serie ? t("convSerie") + " " + p.serie : "", p.carrer ? t("convCarrer") + " " + p.carrer : ""].filter(Boolean).join(" · ") }),
@@ -2365,9 +2573,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       f.push(el("div", { class: "caixa" }, [el("h2", { text: t("convLlista") + " (" + c.llista.length + ")" }), el("span", { class: "gris", text: t("convLlistaTxt") })].concat(c.llista.map(function (x) {
         var det = el("div", { class: "conv-ll-det" });
         if (x.llic) det.appendChild(el("div", { class: "conv-ll-p" }, [el("span", { text: t("convLlic") }), el("strong", { text: x.llic })]));
-        (x.proves || []).forEach(function (p) {
-          det.appendChild(el("div", { class: "conv-ll-p" }, [el("span", { text: p.prova }), el("span", { class: "gris", text: [p.hora, p.serie ? t("convSerie") + " " + p.serie : "", p.carrer ? t("convCarrer") + " " + p.carrer : ""].filter(Boolean).join(" · ") })]));
-        });
+        blocProvesDies(c, x.proves || []).forEach(function (n) { det.appendChild(n); });
+        if ((x.proves || []).length) det.appendChild(el("div", { class: "gris conv-llegenda", text: t("convLlegenda") }));
         var fila = el("button", { type: "button", class: "conv-ll " + (x.sexe === "F" ? "f" : (x.sexe === "M" ? "m" : "")), "aria-expanded": "false" }, [
           el("div", { class: "conv-ll-cap" }, [el("span", { text: x.nom }), el("span", { class: "gris", text: [x.any, x.cat].filter(Boolean).join(" · ") + ((x.proves || []).length ? "  ▾" : "") })]), det]);
         fila.addEventListener("click", function () { var o = fila.classList.toggle("obert"); fila.setAttribute("aria-expanded", o ? "true" : "false"); });
@@ -2549,6 +2756,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       veuPolar(dades() || {}) ? item("❤️", t("plTit"), function () { estat.pestanya = "polar"; apunta("polar"); pantallaApp(); }) : null,
       modul("botiga", "🛍️", t("botiga")),
       (dades() || {}).eixUrl && !estat.veureCom ? item("🏊", t("eixTit"), pantallaEix) : null,
+      modul("wmaster", "🧘", t("wmaster")),
       modul("reunions", "🤝", t("reunio")),
       modul("quotes", "💶", t("quotes")),
       (function () { var d0 = dades() || {}; return (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?

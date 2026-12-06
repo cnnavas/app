@@ -572,3 +572,17 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .re-frs{display:flex;flex-direction:column;gap:8px}
 .re-fr{background:#111;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .re-fr b{text-transform:capitalize}
+/* v87 · Màsters */
+.mw{display:flex;flex-direction:column;gap:12px}
+.mw-ses{font-size:16px;line-height:1.45;color:#fff;background:#111;border-radius:10px;padding:10px 12px}
+.mw-cons{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:14px;color:#D6D6D6;margin-top:8px}
+.mw-cons input{width:24px;height:24px;flex:none;accent-color:#F1C332}
+.mw-big{font-size:20px;font-weight:800;color:#F1C332;line-height:1.25}
+.mw-ult{font-size:13px}
+.mw-p{border-top:1px solid #2A2A2A;padding:8px 0;display:flex;flex-direction:column;gap:2px}
+/* v88 · convocatòria compacta */
+.conv-dia{margin:8px 0 2px;font-weight:800;color:#F1C332;font-size:14px;text-transform:capitalize}
+.conv-ll-c{align-items:baseline}
+.conv-nom-p{white-space:nowrap;flex:none}
+.conv-det-p{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.conv-llegenda{font-size:11px;margin-top:6px}
