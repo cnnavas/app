@@ -597,3 +597,6 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .mc-ok{font-weight:800;color:#7BE0A0;background:#0F3320;border-radius:10px;padding:10px 12px}
 .mc-ok.no{color:#D6D6D6;background:#2A2A2A}
 .ham.mode{font-size:20px}.ham.mode.on{background:#F1C332;color:#111}
+/* v93 · botó de perfil (Màster / Família) */
+.mode-pill{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #F1C332;background:#111;color:#F1C332;font-weight:800;font-size:14px;white-space:nowrap;align-self:center}
+.mode-pill.on{background:#F1C332;color:#111}

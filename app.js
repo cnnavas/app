@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "92";
+var VERSIO_APP = "93";
 (function () {
   "use strict";
 
@@ -354,8 +354,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   Object.assign(T.es, { mcQ: "¿Hoy nos vemos?", mcBTot: "Físico y agua", mcBAigua: "Solo agua", mcBFisic: "Solo físico", mcBNo: "Hoy no puedo",
     mcTot: "✅ ¡Hoy nos vemos en el físico (19:30) y en el agua (20:30)!", mcAigua: "✅ ¡Hoy nos vemos en el agua (20:30)!", mcFisic: "✅ ¡Hoy nos vemos en el físico (19:30)!", mcNo: "🙅 Hoy no vienes. ¡Hasta la próxima!",
     mcCanviar: "Cambiar la respuesta", mcTecTit: "Asistencia confirmada hoy", mcTFisic: "💪 Físico", mcTAigua: "🏊 Agua", mcTNo: "🙅 No vienen", mcNoDia: "Hoy no es día de entreno de másters." });
-  Object.assign(T.ca, { modeMaster: "Passar al meu perfil de màster", modePare: "Tornar al perfil de pare/mare", modeEt: "Màster" });
-  Object.assign(T.es, { modeMaster: "Pasar a mi perfil de máster", modePare: "Volver al perfil de padre/madre", modeEt: "Máster" });
+  Object.assign(T.ca, { modeMaster: "Passar al meu perfil de màster", modePare: "Tornar al perfil de pare/mare", modeEt: "Màster", modeBtMas: "Màster", modeBtFam: "Família" });
+  Object.assign(T.es, { modeMaster: "Pasar a mi perfil de máster", modePare: "Volver al perfil de padre/madre", modeEt: "Máster", modeBtMas: "Máster", modeBtFam: "Familia" });
   // v87 · textos Màsters
   Object.assign(T.ca, { wmaster: "Wellness màster", mwAvuiTit: "L'entreno d'avui", mwSenseSes: "Avui encara no hi ha el resum de l'entreno.", mwFet: "Wellness de {d} fet. Gràcies!",
     mwBtn: "Com ha anat l'entreno? (30 s)", mwVeureResum: "Com vaig", mwTit: "Com ha anat l'entreno?", mwIntro: "30 segons. Ens ajuda a fer-te els entrenos a mida. Només ho veu l'equip tècnic.",
@@ -795,7 +795,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("h1", { text: t(pes) })
       ]),
       el("div", { class: "cap-bt" }, [
-        (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "ham mode" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "👨‍👧" : "🏊", onclick: canviaMode }) : null,
+        (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "mode-pill" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "↩ " + t("modeBtFam") : "🏊 " + t("modeBtMas"), onclick: canviaMode }) : null,
         d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
           [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
         el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
