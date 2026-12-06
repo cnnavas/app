@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "89";
+var VERSIO_APP = "91";
 (function () {
   "use strict";
 
@@ -334,6 +334,25 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   T.ca.convFinal = "Final a les {h} (si es classifica)"; T.es.convFinal = "Final a las {h} (si se clasifica)";
   T.ca.convLlegenda = "S = sèrie · C = carrer · # = nº de prova · LL lliure · ESQ esquena · BRA braça · PAP papallona · EST estils · R relleu";
   T.es.convLlegenda = "S = serie · C = calle · # = nº de prueba · LL libre · ESQ espalda · BRA braza · PAP mariposa · EST estilos · R relevo";
+  Object.assign(T.ca, { quedades: "Quedades", qdProxima: "Pròxima quedada", qdTens: "Has respost: {r}", qdNoResp: "Encara no has respost.", qdVeure: "Veure-la", qdApunta: "Apunta't",
+    qdIntro: "Sopars, sortides i altres plans del grup. Apunta't i digues si portes acompanyants.", qdBuit: "Ara mateix no hi ha cap quedada. Aviat n'hi haurà! 😉",
+    qdOberta: "Oberta", qdTancada: "Tancada", qdHiVan: "Hi van (amb acompanyants)", qdPotser: "Potser", qdNoPuc: "No puc", qdHiVaig: "M'hi apunto", qdTu: "I tu?",
+    qdAcomp: "Acompanyants", qdNova: "Nova quedada", qdEditar: "Editar", qdTitol: "Títol", qdTitPh: "Sopar de Nadal", qdLlocPh: "Restaurant…", qdDesc: "Descripció", qdDescPh: "Què farem, què cal portar…",
+    qdPer: "Per a", qdPagament: "Si hi ha cap cost, es paga en persona o al lloc: mai per l'app.", qdDesar: "Desar els canvis", qdCrear: "Crear i avisar el grup", qdFalta: "Posa el títol i el dia.",
+    qdTancar: "Tancar les inscripcions", qdObrir: "Tornar a obrir", qdCancel: "Cancel·lar la quedada", qdCancelSeg: "Segur? S'avisarà els apuntats." });
+  Object.assign(T.es, { quedades: "Quedadas", qdProxima: "Próxima quedada", qdTens: "Has respondido: {r}", qdNoResp: "Aún no has respondido.", qdVeure: "Verla", qdApunta: "Apúntate",
+    qdIntro: "Cenas, salidas y otros planes del grupo. Apúntate y di si traes acompañantes.", qdBuit: "Ahora mismo no hay ninguna quedada. ¡Pronto habrá! 😉",
+    qdOberta: "Abierta", qdTancada: "Cerrada", qdHiVan: "Van (con acompañantes)", qdPotser: "Quizás", qdNoPuc: "No puedo", qdHiVaig: "Me apunto", qdTu: "¿Y tú?",
+    qdAcomp: "Acompañantes", qdNova: "Nueva quedada", qdEditar: "Editar", qdTitol: "Título", qdTitPh: "Cena de Navidad", qdLlocPh: "Restaurante…", qdDesc: "Descripción", qdDescPh: "Qué haremos, qué hay que traer…",
+    qdPer: "Para", qdPagament: "Si hay algún coste, se paga en persona o en el lugar: nunca por la app.", qdDesar: "Guardar los cambios", qdCrear: "Crear y avisar al grupo", qdFalta: "Pon el título y el día.",
+    qdTancar: "Cerrar las inscripciones", qdObrir: "Volver a abrir", qdCancel: "Cancelar la quedada", qdCancelSeg: "¿Seguro? Se avisará a los apuntados." });
+  T.ca.errors.tancada = "Les inscripcions d'aquesta quedada estan tancades."; T.es.errors.tancada = "Las inscripciones de esta quedada están cerradas.";
+  Object.assign(T.ca, { mcQ: "Avui ens veiem?", mcBTot: "Físic i aigua", mcBAigua: "Només aigua", mcBFisic: "Només físic", mcBNo: "Avui no puc",
+    mcTot: "✅ Avui ens veiem al físic (19:30) i a l'aigua (20:30)!", mcAigua: "✅ Avui ens veiem a l'aigua (20:30)!", mcFisic: "✅ Avui ens veiem al físic (19:30)!", mcNo: "🙅 Avui no vens. Fins la propera!",
+    mcCanviar: "Canviar la resposta", mcTecTit: "Assistència confirmada avui", mcTFisic: "💪 Físic", mcTAigua: "🏊 Aigua", mcTNo: "🙅 No vénen", mcNoDia: "Avui no és dia d'entreno de màsters." });
+  Object.assign(T.es, { mcQ: "¿Hoy nos vemos?", mcBTot: "Físico y agua", mcBAigua: "Solo agua", mcBFisic: "Solo físico", mcBNo: "Hoy no puedo",
+    mcTot: "✅ ¡Hoy nos vemos en el físico (19:30) y en el agua (20:30)!", mcAigua: "✅ ¡Hoy nos vemos en el agua (20:30)!", mcFisic: "✅ ¡Hoy nos vemos en el físico (19:30)!", mcNo: "🙅 Hoy no vienes. ¡Hasta la próxima!",
+    mcCanviar: "Cambiar la respuesta", mcTecTit: "Asistencia confirmada hoy", mcTFisic: "💪 Físico", mcTAigua: "🏊 Agua", mcTNo: "🙅 No vienen", mcNoDia: "Hoy no es día de entreno de másters." });
   // v87 · textos Màsters
   Object.assign(T.ca, { wmaster: "Wellness màster", mwAvuiTit: "L'entreno d'avui", mwSenseSes: "Avui encara no hi ha el resum de l'entreno.", mwFet: "Wellness de {d} fet. Gràcies!",
     mwBtn: "Com ha anat l'entreno? (30 s)", mwVeureResum: "Com vaig", mwTit: "Com ha anat l'entreno?", mwIntro: "30 segons. Ens ajuda a fer-te els entrenos a mida. Només ho veu l'equip tècnic.",
@@ -815,6 +834,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         cos.appendChild(el("div", { class: "caixa" }, fills));
       }
       if (d.rol === "MASTER" && estatModul("wmaster") === "on") cos.appendChild(targetaMasterAvui());
+      if (d.rol === "MASTER" && estatModul("quedades") === "on") cos.appendChild(targetaQuedadaAvui());
       if (d.sessions && d.sessions.length) {
         cos.appendChild(el("div", { class: "caixa" }, [el("h2", { text: t("entrenoTit") })].concat(d.sessions.map(function (s) { return botoSessio(s, false); }))));
       }
@@ -871,6 +891,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     } else if (pes === "quotes" && (estatModul("quotes") === "on" || (d.rol === "ADMIN" && estatModul("quotes") !== "no"))) {
       if (estatModul("quotes") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaQuotes());
+    } else if (pes === "quedades" && (estatModul("quedades") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("quedades") !== "no"))) {
+      if (estatModul("quedades") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
+      cos.appendChild(vistaQuedades());
     } else if (pes === "wmaster" && (estatModul("wmaster") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("wmaster") !== "no"))) {
       if (estatModul("wmaster") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaWMaster());
@@ -1825,6 +1848,98 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Assistència ----------
   // ---------- 💶 Quotes (v76): només informatiu ----------
+  // 🍽️ Quedades (v90)
+  function targetaQuedadaAvui() {
+    var c = el("div", { class: "caixa qd-ocult" });
+    crida("quedades", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) {
+      if (!r || !r.ok || !(r.quedades || []).length) return;
+      var q = r.quedades.filter(function (x) { return x.estat !== "Cancel·lada"; })[0]; if (!q) return;
+      c.classList.remove("qd-ocult");
+      c.appendChild(el("h2", { text: "🍽️ " + t("qdProxima") }));
+      c.appendChild(el("div", { class: "re-quan", text: q.titol + " · " + q.diaTxt + (q.hora ? " · " + q.hora : "") }));
+      c.appendChild(el("div", { class: "gris", text: q.meva ? t("qdTens").replace("{r}", q.meva.resp) : t("qdNoResp") }));
+      c.appendChild(el("button", { type: "button", class: q.meva ? "btn3" : "btn", text: q.meva ? t("qdVeure") : "🙋 " + t("qdApunta"), onclick: function () { estat.pestanya = "quedades"; apunta("quedades"); pantallaApp(); } }));
+    });
+    return c;
+  }
+  function vistaQuedades() {
+    var cont = el("div", { class: "reu" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    var vc = estat.veureCom ? estat.veureCom.id : null;
+    function accio(o) {
+      return crida("quedadaAccio", Object.assign({ token: estat.token, veureCom: vc }, o)).then(function (r) {
+        if (r.ok && r.prova) { window.alert(t("reProva")); return false; }
+        if (!r.ok) { window.alert(terr(r.error)); return false; }
+        carrega(); return true;
+      });
+    }
+    function formNova(r, q) {
+      var f = el("div", { class: "caixa re-f" + (q ? "" : "") }, [el("h2", { text: q ? "✏️ " + t("qdEditar") : "➕ " + t("qdNova") })]);
+      var ti = el("input", { type: "text", class: "re-in", maxlength: "80", value: q ? q.titol : "", placeholder: t("qdTitPh"), "aria-label": t("qdTitol") });
+      var da = el("input", { type: "date", class: "re-in", value: q ? q.data : "", "aria-label": t("reData") });
+      var ho = el("input", { type: "time", class: "re-in", value: q ? q.hora : "", step: "900", "aria-label": t("reHora") });
+      var ll = el("input", { type: "text", class: "re-in", maxlength: "80", value: q ? q.lloc : "", placeholder: t("qdLlocPh"), "aria-label": t("reLloc") });
+      var de = el("textarea", { class: "re-in re-ta", maxlength: "400", rows: "3", placeholder: t("qdDescPh"), "aria-label": t("qdDesc") });
+      if (q) de.value = q.desc;
+      var pe = el("select", { class: "re-in", "aria-label": t("qdPer") });
+      (r.pers || ["Màsters"]).forEach(function (x) { var o = el("option", { value: x, text: x }); if (q && q.per === x) o.selected = true; pe.appendChild(o); });
+      var err = el("div", { class: "err" });
+      [el("label", {}, [t("qdTitol"), ti]), el("div", { class: "re-2" }, [el("label", {}, [t("reData"), da]), el("label", {}, [t("reHora"), ho])]),
+       el("label", {}, [t("reLloc"), ll]), el("label", {}, [t("qdDesc"), de]), el("label", {}, [t("qdPer"), pe]), err,
+       el("div", { class: "re-av re-avb", text: "ℹ️ " + t("qdPagament") }),
+       el("button", { type: "button", class: "btn", text: q ? t("qdDesar") : t("qdCrear"), onclick: function () {
+         if (!ti.value.trim() || !da.value) { err.textContent = t("qdFalta"); return; }
+         accio({ op: q ? "editar" : "crear", id: q ? q.id : "", titol: ti.value, data: da.value, hora: ho.value, lloc: ll.value, desc: de.value, per: pe.value });
+       } })].forEach(function (x) { f.appendChild(x); });
+      return f;
+    }
+    function targeta(q, r) {
+      var c = el("div", { class: "caixa re-c" }, [el("div", { class: "re-top" }, [el("b", { text: q.titol }),
+        el("span", { class: "re-et " + (q.estat === "Oberta" ? "re-ok" : "re-ft"), text: q.estat === "Oberta" ? t("qdOberta") : (q.estat === "Tancada" ? t("qdTancada") : t("reECanc")) })]),
+        el("div", { class: "re-quan", text: "📅 " + q.diaTxt + (q.hora ? " · " + q.hora : "") + (q.lloc ? " · " + q.lloc : "") })]);
+      if (q.desc) c.appendChild(el("div", { class: "mw-ses", text: q.desc }));
+      c.appendChild(el("div", { class: "q-r" }, [el("span", { text: t("qdHiVan") }), el("strong", { text: String(q.n) })]));
+      if (q.va.length) c.appendChild(el("div", { class: "gris", text: "🙋 " + q.va.join(", ") }));
+      if (q.potser.length) c.appendChild(el("div", { class: "gris", text: "🤔 " + t("qdPotser") + ": " + q.potser.join(", ") }));
+      if (r.tecnic && q.noPuc.length) c.appendChild(el("div", { class: "gris", text: "🙅 " + t("qdNoPuc") + ": " + q.noPuc.join(", ") }));
+      if (q.estat === "Oberta" && !(r.tecnic && !r.prova && !q.permetre)) {
+        var acomp = q.meva ? q.meva.acomp : 0;
+        var nAc = el("span", { class: "qd-n", text: String(acomp) });
+        var box = el("div", { class: "re-chips" });
+        [["Hi vaig", "🙋 " + t("qdHiVaig")], ["Potser", "🤔 " + t("qdPotser")], ["No puc", "🙅 " + t("qdNoPuc")]].forEach(function (o) {
+          box.appendChild(el("button", { type: "button", class: "re-ch" + (q.meva && q.meva.resp === o[0] ? " on" : ""), text: o[1], onclick: function () { accio({ op: "respondre", id: q.id, resp: o[0], acomp: acomp }); } }));
+        });
+        c.appendChild(el("label", { text: t("qdTu") })); c.appendChild(box);
+        c.appendChild(el("div", { class: "qd-acomp" }, [el("span", { text: t("qdAcomp") }),
+          el("button", { type: "button", class: "re-ch", text: "−", "aria-label": "−", onclick: function () { if (acomp > 0) { acomp--; nAc.textContent = acomp; if (q.meva && q.meva.resp !== "No puc") accio({ op: "respondre", id: q.id, resp: q.meva.resp, acomp: acomp }); } } }), nAc,
+          el("button", { type: "button", class: "re-ch", text: "+", "aria-label": "+", onclick: function () { if (acomp < 4) { acomp++; nAc.textContent = acomp; if (q.meva && q.meva.resp !== "No puc") accio({ op: "respondre", id: q.id, resp: q.meva.resp, acomp: acomp }); } } })]));
+      }
+      if (r.tecnic) {
+        var bt = el("div", { class: "re-bt" });
+        var ed = el("div", { class: "qd-ocult" });
+        bt.appendChild(el("button", { type: "button", class: "btn3", text: "✏️ " + t("qdEditar"), onclick: function () { if (!ed.firstChild) ed.appendChild(formNova(r, q)); ed.classList.toggle("qd-ocult"); } }));
+        if (q.estat === "Oberta") bt.appendChild(el("button", { type: "button", class: "btn3", text: "🔒 " + t("qdTancar"), onclick: function () { accio({ op: "tancar", id: q.id }); } }));
+        else if (q.estat === "Tancada") bt.appendChild(el("button", { type: "button", class: "btn3", text: "🔓 " + t("qdObrir"), onclick: function () { accio({ op: "obrir", id: q.id }); } }));
+        if (q.estat !== "Cancel·lada") bt.appendChild(el("button", { type: "button", class: "btn2", text: t("qdCancel"), onclick: function () { if (window.confirm(t("qdCancelSeg"))) accio({ op: "cancellar", id: q.id }); } }));
+        c.appendChild(bt); c.appendChild(ed);
+      }
+      return c;
+    }
+    function carrega() {
+      crida("quedades", { token: estat.token, veureCom: vc }).then(function (r) {
+        if (estat.pestanya !== "quedades") return;
+        cont.textContent = "";
+        if (!r || !r.ok) { cont.appendChild(el("div", { class: "err", text: terr((r && r.error) || "xarxa") })); return; }
+        cont.appendChild(el("h1", { class: "re-h1", text: "🍽️ " + t("quedades") }));
+        cont.appendChild(el("p", { class: "gris", text: t("qdIntro") }));
+        if (!(r.quedades || []).length) cont.appendChild(el("div", { class: "caixa gris", text: t("qdBuit") }));
+        (r.quedades || []).forEach(function (q) { q.permetre = true; cont.appendChild(targeta(q, r)); });
+        if (r.tecnic && !r.prova) cont.appendChild(formNova(r, null));
+      });
+    }
+    carrega();
+    return cont;
+  }
+
   // 🧘 Màsters · fase A (v87): sessió curta a Avui + wellness màster + resums
   var MW_TXT = {
     ca: { Arribo: ["🔋 Amb energia", "😐 Normal", "🪫 Esgotat/da"], Surto: ["😀 Millor que he entrat", "😐 Igual", "😓 Més cansat/da"], Son: ["Bé", "Regular", "Malament"],
@@ -1834,11 +1949,39 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       Entreno: ["Demasiado suave", "Bien", "Demasiado duro"], Proper: ["Más técnica", "Así está bien", "Más intensidad", "Más metros"], Aigua: ["😟 Con miedo o inseguro/a", "🙂 Tranquilo/a", "😎 Muy seguro/a"],
       Mol: ["Hombro", "Cuello", "Espalda", "Rodilla", "Otras"] }
   };
+  function blocConfirma(r) {   // v91 · «Avui ens veiem?» (físic 19:30 · aigua 20:30)
+    var b = el("div", { class: "mc" });
+    function pinta(conf, canviant) {
+      b.textContent = "";
+      if (conf && !canviant) {
+        var txt = conf.fisic && conf.aigua ? t("mcTot") : (conf.aigua ? t("mcAigua") : (conf.fisic ? t("mcFisic") : t("mcNo")));
+        b.appendChild(el("div", { class: "mc-ok" + (conf.fisic || conf.aigua ? "" : " no"), text: txt }));
+        if (r.potConfirmar) b.appendChild(el("button", { type: "button", class: "btn3", text: t("mcCanviar"), onclick: function () { pinta(conf, true); } }));
+        return;
+      }
+      if (!r.potConfirmar) return;
+      b.appendChild(el("div", { class: "mc-q", text: t("mcQ") }));
+      [["tot", "💪🏊 " + t("mcBTot")], ["aigua", "🏊 " + t("mcBAigua")], ["fisic", "💪 " + t("mcBFisic")], ["no", "🙅 " + t("mcBNo")]].forEach(function (o) {
+        b.appendChild(el("button", { type: "button", class: o[0] === "no" ? "btn2" : (o[0] === "tot" ? "btn" : "btn3"), text: o[1], onclick: function (ev) {
+          ev.currentTarget.disabled = true;
+          crida("masterConfirma", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, op: o[0] }).then(function (x) {
+            if (x.ok && x.prova) { window.alert(t("reProva")); pinta(conf, false); return; }
+            if (!x.ok) { window.alert(terr(x.error)); pinta(conf, false); return; }
+            var nc = { fisic: o[0] === "tot" || o[0] === "fisic", aigua: o[0] === "tot" || o[0] === "aigua" };
+            r.conf = nc; pinta(nc, false);
+          });
+        } }));
+      });
+    }
+    pinta(r.conf, false);
+    return b;
+  }
   function targetaMasterAvui() {
     var c = el("div", { class: "caixa" }, [el("h2", { text: "🏊 " + t("mwAvuiTit") }), el("div", { class: "carrega", text: t("carregant") })]);
     crida("masterAvui", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) {
       while (c.childNodes.length > 1) c.removeChild(c.lastChild);
       if (!r || !r.ok) { c.appendChild(el("div", { class: "gris", text: terr((r && r.error) || "xarxa") })); return; }
+      if (r.esDia) c.appendChild(blocConfirma(r));
       c.appendChild(el("div", { class: r.sessio ? "mw-ses" : "gris", text: r.sessio ? r.sessio.resum : t("mwSenseSes") }));
       if (r.fet) c.appendChild(el("div", { class: "ok gran", text: "✅ " + t("mwFet").replace("{d}", r.diaWTxt) }));
       else c.appendChild(el("button", { type: "button", class: "btn", text: "🧘 " + t("mwBtn"), onclick: function () { estat.pestanya = "wmaster"; apunta("wmaster"); pantallaApp(); } }));
@@ -1946,6 +2089,15 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (!a || !a.ok) { cont.appendChild(el("div", { class: "err", text: terr((a && a.error) || "xarxa") })); return; }
         if (a.sessio) cont.appendChild(el("div", { class: "caixa" }, [el("h2", { text: "🏊 " + t("mwAvuiTit") }), el("div", { class: "mw-ses", text: a.sessio.resum })]));
         var esMas = !a.tecnic || a.prova;
+        if (a.confs) {
+          var cf = el("div", { class: "caixa" }, [el("h2", { text: "🏊 " + t("mcTecTit") })]);
+          [[t("mcTFisic"), a.confs.fisic], [t("mcTAigua"), a.confs.aigua], [t("mcTNo"), a.confs.no]].forEach(function (x) {
+            cf.appendChild(el("div", { class: "q-r" }, [el("span", { text: x[0] }), el("strong", { text: String(x[1].length) })]));
+            if (x[1].length) cf.appendChild(el("div", { class: "gris", text: x[1].join(", ") }));
+          });
+          if (!a.esDia) cf.appendChild(el("div", { class: "gris", text: t("mcNoDia") }));
+          cont.appendChild(cf);
+        }
         if (r && r.ok && r.tecnic) cont.appendChild(resumTec(r));
         if (esMas) {
           if (a.fet && !estat.mwRefer) {
@@ -2760,6 +2912,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       modul("botiga", "🛍️", t("botiga")),
       (dades() || {}).eixUrl && !estat.veureCom ? item("🏊", t("eixTit"), pantallaEix) : null,
       modul("wmaster", "🧘", t("wmaster")),
+      modul("quedades", "🍽️", t("quedades")),
       modul("reunions", "🤝", t("reunio")),
       modul("quotes", "💶", t("quotes")),
       (function () { var d0 = dades() || {}; return (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?

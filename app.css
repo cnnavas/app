@@ -587,3 +587,12 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .conv-det-p{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .conv-llegenda{font-size:11px;margin-top:6px}
 .conv-final{font-size:13px;color:#F1C332;text-align:right;margin:-2px 0 4px}
+/* v90 · Quedades */
+.qd-ocult{display:none!important}
+.qd-acomp{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qd-n{min-width:24px;text-align:center;font-weight:800;font-size:18px}
+/* v91 · confirmació màsters */
+.mc{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.mc-q{font-weight:800;font-size:17px}
+.mc-ok{font-weight:800;color:#7BE0A0;background:#0F3320;border-radius:10px;padding:10px 12px}
+.mc-ok.no{color:#D6D6D6;background:#2A2A2A}
