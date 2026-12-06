@@ -586,3 +586,4 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .conv-nom-p{white-space:nowrap;flex:none}
 .conv-det-p{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .conv-llegenda{font-size:11px;margin-top:6px}
+.conv-final{font-size:13px;color:#F1C332;text-align:right;margin:-2px 0 4px}

@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "88";
+var VERSIO_APP = "89";
 (function () {
   "use strict";
 
@@ -331,6 +331,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     reGPend: "Por responder", reGProp: "Propuestas (esperando a la familia)", reGConf: "Confirmadas", reCap: "Ninguna", reHist: "Hechas y canceladas (últimos 30 días)" });
   T.ca.errors.reunioOberta = "Ja hi ha una sol·licitud de reunió oberta per a aquesta persona.";
   T.es.errors.reunioOberta = "Ya hay una solicitud de reunión abierta para esta persona.";
+  T.ca.convFinal = "Final a les {h} (si es classifica)"; T.es.convFinal = "Final a las {h} (si se clasifica)";
   T.ca.convLlegenda = "S = sèrie · C = carrer · # = nº de prova · LL lliure · ESQ esquena · BRA braça · PAP papallona · EST estils · R relleu";
   T.es.convLlegenda = "S = serie · C = calle · # = nº de prueba · LL libre · ESQ espalda · BRA braza · PAP mariposa · EST estilos · R relevo";
   // v87 · textos Màsters
@@ -2388,6 +2389,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       dies[k].sort(ordreProves).forEach(function (p) {
         out.push(el("div", { class: "conv-ll-p conv-ll-c" }, [el("strong", { class: "conv-nom-p", text: curtProva(p.prova) }),
           el("span", { class: "gris conv-det-p", text: [horaProva(p), p.serie ? "S" + p.serie : "", p.carrer ? "C" + p.carrer : "", p.num ? "#" + p.num : ""].filter(Boolean).join(" · ") })]));
+        var fin = /final[^0-9]*(\d{1,2}):(\d{2})/i.exec(String(p.notes || ""));
+        if (fin) out.push(el("div", { class: "conv-final", text: "🏁 " + t("convFinal").replace("{h}", ("0" + fin[1]).slice(-2) + ":" + fin[2]) }));
       });
     });
     return out;
