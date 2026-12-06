@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "91";
+var VERSIO_APP = "92";
 (function () {
   "use strict";
 
@@ -297,6 +297,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function escriu(k, v) { try { if (v === null) localStorage.removeItem("cnn_" + k); else localStorage.setItem("cnn_" + k, v); } catch (e) {} }
 
   var estat = {
+    modeMaster: (function () { try { return localStorage.getItem("cnnMode") === "M"; } catch (e) { return false; } })(),
     idioma: llegeix("idioma") || ((navigator.language || "ca").slice(0, 2) === "es" ? "es" : "ca"),
     token: llegeix("token"),
     inici: null,
@@ -353,6 +354,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   Object.assign(T.es, { mcQ: "¿Hoy nos vemos?", mcBTot: "Físico y agua", mcBAigua: "Solo agua", mcBFisic: "Solo físico", mcBNo: "Hoy no puedo",
     mcTot: "✅ ¡Hoy nos vemos en el físico (19:30) y en el agua (20:30)!", mcAigua: "✅ ¡Hoy nos vemos en el agua (20:30)!", mcFisic: "✅ ¡Hoy nos vemos en el físico (19:30)!", mcNo: "🙅 Hoy no vienes. ¡Hasta la próxima!",
     mcCanviar: "Cambiar la respuesta", mcTecTit: "Asistencia confirmada hoy", mcTFisic: "💪 Físico", mcTAigua: "🏊 Agua", mcTNo: "🙅 No vienen", mcNoDia: "Hoy no es día de entreno de másters." });
+  Object.assign(T.ca, { modeMaster: "Passar al meu perfil de màster", modePare: "Tornar al perfil de pare/mare", modeEt: "Màster" });
+  Object.assign(T.es, { modeMaster: "Pasar a mi perfil de máster", modePare: "Volver al perfil de padre/madre", modeEt: "Máster" });
   // v87 · textos Màsters
   Object.assign(T.ca, { wmaster: "Wellness màster", mwAvuiTit: "L'entreno d'avui", mwSenseSes: "Avui encara no hi ha el resum de l'entreno.", mwFet: "Wellness de {d} fet. Gràcies!",
     mwBtn: "Com ha anat l'entreno? (30 s)", mwVeureResum: "Com vaig", mwTit: "Com ha anat l'entreno?", mwIntro: "30 segons. Ens ajuda a fer-te els entrenos a mida. Només ho veu l'equip tècnic.",
@@ -399,8 +402,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function pinta(node) { var a = document.getElementById("app"); a.textContent = ""; a.appendChild(node); window.scrollTo(0, 0); }
 
   // ---------- Servidor ----------
+  var SENSE_MODE = { sortir: 1, entrar: 1, activar: 1, canviarContrasenya: 1, pushGuardar: 1, pushTreure: 1, acceptarPrivacitat: 1, consentimentWellness: 1 };
   function crida(accio, dades) {
     var cos = Object.assign({ accio: accio }, dades || {});
+    if (estat.modeMaster && estat.token && cos.token === estat.token && !SENSE_MODE[accio]) cos.token = estat.token + "|M";   // v92 · perfil extra màster
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(cos), redirect: "follow", credentials: "omit", cache: "no-store" })
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, error: "xarxa" }; });
@@ -675,7 +680,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Inici ----------
   function guardaInici(r) {
-    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp };
+    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp, perfilExtra: r.perfilExtra || "", modeExtra: !!r.modeExtra };
     escriu("inici", JSON.stringify(estat.inici));
     estat.inici.convs = r.convs || [];   // les convocatòries no es desen al mòbil
   }
@@ -694,6 +699,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     crida("inici", { token: estat.token }).then(function (r) {
       if (r.ok) {
         estat.offline = false;
+        if (estat.modeMaster && !r.modeExtra) { estat.modeMaster = false; try { localStorage.removeItem("cnnMode"); } catch (e) {} }
         guardaInici(r);
         if (r.privacitat && r.privacitat.obligatoria && !r.privacitat.acceptada) { pantallaPrivacitat(true); return; }
         pantallaApp();
@@ -785,10 +791,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var pes = estat.pestanya;
     var cap = el("div", { class: "cap" }, [
       el("div", {}, [
-        el("div", { class: "nom", text: t("hola") + ", " + (d.alies || String(d.nom || "").split(" ")[0]) }),
+        el("div", { class: "nom", text: t("hola") + ", " + (d.alies || String(d.nom || "").split(" ")[0]) + (estat.modeMaster ? " · 🏊 " + t("modeEt") : "") }),
         el("h1", { text: t(pes) })
       ]),
       el("div", { class: "cap-bt" }, [
+        (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "ham mode" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "👨‍👧" : "🏊", onclick: canviaMode }) : null,
         d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
           [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
         el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
@@ -2883,6 +2890,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   // 🧑‍🏫 App Monitors amb passi d'un sol ús (sense PIN)
+  function canviaMode() {   // v92 · passar de pare/mare a màster i al revés
+    estat.modeMaster = !estat.modeMaster;
+    try { if (estat.modeMaster) localStorage.setItem("cnnMode", "M"); else localStorage.removeItem("cnnMode"); } catch (e) {}
+    Object.keys(estat).forEach(function (k) { if (/^cache/.test(k)) estat[k] = null; });
+    estat.inici = null; estat.pestanya = "avui";
+    carregaInici();
+  }
   function obreMonitors() {
     var w = null;
     try { w = window.open("", "_blank"); } catch (e) { w = null; }
