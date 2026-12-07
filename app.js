@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "93";
+var VERSIO_APP = "94";
 (function () {
   "use strict";
 
@@ -359,8 +359,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // v87 · textos Màsters
   Object.assign(T.ca, { wmaster: "Wellness màster", mwAvuiTit: "L'entreno d'avui", mwSenseSes: "Avui encara no hi ha el resum de l'entreno.", mwFet: "Wellness de {d} fet. Gràcies!",
     mwBtn: "Com ha anat l'entreno? (30 s)", mwVeureResum: "Com vaig", mwTit: "Com ha anat l'entreno?", mwIntro: "30 segons. Ens ajuda a fer-te els entrenos a mida. Només ho veu l'equip tècnic.",
-    mwQuin: "Quin entreno?", mwAvui: "El d'avui", mwAhir: "El d'ahir", mwQ1: "Com has arribat a l'entreno?", mwQ2: "I com en surts?", mwQ3: "Com tens el cap avui?",
-    mwQ3b: "1 = molt estressat/da · 5 = tranquil/la", mwQ4: "Com has dormit aquesta nit?", mwQ5: "L'entreno t'ha semblat…", mwQ6: "La propera vegada t'agradaria… (opcional)",
+    mwQuin: "Quin entreno?", mwAvui: "El d'avui", mwAhir: "El d'ahir", mwQ1: "Com has arribat a l'entreno?", mwQ2: "I com en surts?", mwQ3: "Nivell d'estrès del dia",
+    mwQ3b: "1 = molt estressat/da · 5 = tranquil/la", mwQ3a: "1 · Molt estressat/da", mwQ3z: "5 · Molt tranquil/la", mwQ8b: "Com és la molèstia?", mwQ4: "Com has dormit aquesta nit?", mwQ5: "L'entreno t'ha semblat…", mwQ6: "La propera vegada t'agradaria… (opcional)",
     mwQ7: "Com t'has sentit a l'aigua? (opcional)", mwQ8: "Alguna molèstia? (opcional)", mwQ9: "Vols dir-nos alguna cosa? (opcional)", mwQ9ph: "El millor de l'entreno, o alguna cosa per a l'entrenador",
     mwCons: "Accepto que el club desi aquestes respostes (inclouen dades de salut) només per adaptar els entrenos. Les veu només l'equip tècnic i puc demanar que s'esborrin quan vulgui.",
     mwEnviar: "Enviar", mwFalta: "Respon les 5 primeres preguntes.", mwFaltaCons: "Per desar-ho cal que acceptis el consentiment.", mwGracies: "Gràcies! 💛",
@@ -371,8 +371,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     mwTInseg: "Amb por o insegurs a l'aigua", mwPersones: "Veure les respostes" });
   Object.assign(T.es, { wmaster: "Wellness máster", mwAvuiTit: "El entreno de hoy", mwSenseSes: "Hoy aún no está el resumen del entreno.", mwFet: "Wellness de {d} hecho. ¡Gracias!",
     mwBtn: "¿Cómo ha ido el entreno? (30 s)", mwVeureResum: "Cómo voy", mwTit: "¿Cómo ha ido el entreno?", mwIntro: "30 segundos. Nos ayuda a hacerte los entrenos a medida. Solo lo ve el equipo técnico.",
-    mwQuin: "¿Qué entreno?", mwAvui: "El de hoy", mwAhir: "El de ayer", mwQ1: "¿Cómo has llegado al entreno?", mwQ2: "¿Y cómo sales?", mwQ3: "¿Cómo tienes la cabeza hoy?",
-    mwQ3b: "1 = muy estresado/a · 5 = tranquilo/a", mwQ4: "¿Cómo has dormido esta noche?", mwQ5: "El entreno te ha parecido…", mwQ6: "La próxima vez te gustaría… (opcional)",
+    mwQuin: "¿Qué entreno?", mwAvui: "El de hoy", mwAhir: "El de ayer", mwQ1: "¿Cómo has llegado al entreno?", mwQ2: "¿Y cómo sales?", mwQ3: "Nivel de estrés del día",
+    mwQ3b: "1 = muy estresado/a · 5 = tranquilo/a", mwQ3a: "1 · Muy estresado/a", mwQ3z: "5 · Muy tranquilo/a", mwQ8b: "¿Cómo es la molestia?", mwQ4: "¿Cómo has dormido esta noche?", mwQ5: "El entreno te ha parecido…", mwQ6: "La próxima vez te gustaría… (opcional)",
     mwQ7: "¿Cómo te has sentido en el agua? (opcional)", mwQ8: "¿Alguna molestia? (opcional)", mwQ9: "¿Quieres decirnos algo? (opcional)", mwQ9ph: "Lo mejor del entreno, o algo para el entrenador",
     mwCons: "Acepto que el club guarde estas respuestas (incluyen datos de salud) solo para adaptar los entrenos. Solo las ve el equipo técnico y puedo pedir que se borren cuando quiera.",
     mwEnviar: "Enviar", mwFalta: "Responde las 5 primeras preguntas.", mwFaltaCons: "Para guardarlo tienes que aceptar el consentimiento.", mwGracies: "¡Gracias! 💛",
@@ -1948,13 +1948,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   // 🧘 Màsters · fase A (v87): sessió curta a Avui + wellness màster + resums
-  var MW_TXT = {
-    ca: { Arribo: ["🔋 Amb energia", "😐 Normal", "🪫 Esgotat/da"], Surto: ["😀 Millor que he entrat", "😐 Igual", "😓 Més cansat/da"], Son: ["Bé", "Regular", "Malament"],
-      Entreno: ["Massa suau", "Bé", "Massa dur"], Proper: ["Més tècnica", "Així ja està bé", "Més intensitat", "Més metres"], Aigua: ["😟 Amb por o insegur/a", "🙂 Tranquil/la", "😎 Molt segur/a"],
-      Mol: ["Espatlla", "Coll", "Esquena", "Genoll", "Altres"] },
-    es: { Arribo: ["🔋 Con energía", "😐 Normal", "🪫 Agotado/a"], Surto: ["😀 Mejor que al entrar", "😐 Igual", "😓 Más cansado/a"], Son: ["Bien", "Regular", "Mal"],
-      Entreno: ["Demasiado suave", "Bien", "Demasiado duro"], Proper: ["Más técnica", "Así está bien", "Más intensidad", "Más metros"], Aigua: ["😟 Con miedo o inseguro/a", "🙂 Tranquilo/a", "😎 Muy seguro/a"],
-      Mol: ["Hombro", "Cuello", "Espalda", "Rodilla", "Otras"] }
+  var MW_TXT = {   // v94: sense emoticones (públic adult)
+    ca: { Arribo: ["Amb energia", "Normal", "Esgotat/da"], Surto: ["Millor que he entrat", "Igual", "Més cansat/da"], Son: ["Bé", "Regular", "Malament"],
+      Entreno: ["Massa suau", "Bé", "Massa dur"], Proper: ["Més tècnica", "Així ja està bé", "Més intensitat", "Més metres"], Aigua: ["Amb por o insegur/a", "Tranquil/la", "Molt segur/a"],
+      Mol: ["Coll", "Espatlla", "Colze / canell", "Esquena alta", "Lumbars", "Maluc", "Genoll", "Turmell / peu", "Altres"], Grau: ["Lleu", "Molesta", "Em limita"] },
+    es: { Arribo: ["Con energía", "Normal", "Agotado/a"], Surto: ["Mejor que al entrar", "Igual", "Más cansado/a"], Son: ["Bien", "Regular", "Mal"],
+      Entreno: ["Demasiado suave", "Bien", "Demasiado duro"], Proper: ["Más técnica", "Así está bien", "Más intensidad", "Más metros"], Aigua: ["Con miedo o inseguro/a", "Tranquilo/a", "Muy seguro/a"],
+      Mol: ["Cuello", "Hombro", "Codo / muñeca", "Espalda alta", "Lumbares", "Cadera", "Rodilla", "Tobillo / pie", "Otras"], Grau: ["Leve", "Molesta", "Me limita"] }
   };
   function blocConfirma(r) {   // v91 · «Avui ens veiem?» (físic 19:30 · aigua 20:30)
     var b = el("div", { class: "mc" });
@@ -2024,13 +2024,18 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var Q = [["arribo", "mwQ1", a.op.arribo, L.Arribo], ["surto", "mwQ2", a.op.surto, L.Surto]];
       Q.forEach(function (q) { f.appendChild(el("label", { text: t(q[1]) })); f.appendChild(xips(q[2], q[3], false, S[q[0]])); });
       f.appendChild(el("label", { text: t("mwQ3") }));
-      f.appendChild(xips(["1", "2", "3", "4", "5"], ["😫 1", "😟 2", "😐 3", "🙂 4", "😌 5"], false, S.est));
-      f.appendChild(el("div", { class: "gris re-pet", text: t("mwQ3b") }));
+      var esc = xips(["1", "2", "3", "4", "5"], ["1", "2", "3", "4", "5"], false, S.est);
+      esc.classList.add("mw-esc");
+      f.appendChild(esc);
+      f.appendChild(el("div", { class: "mw-esc-l" }, [el("span", { text: t("mwQ3a") }), el("span", { text: t("mwQ3z") })]));
       [["son", "mwQ4", a.op.son, L.Son], ["entreno", "mwQ5", a.op.entreno, L.Entreno], ["proper", "mwQ6", a.op.proper, L.Proper], ["aigua", "mwQ7", a.op.aigua, L.Aigua]].forEach(function (q) {
         f.appendChild(el("label", { text: t(q[1]) })); f.appendChild(xips(q[2], q[3], false, S[q[0]]));
       });
       f.appendChild(el("label", { text: t("mwQ8") }));
-      f.appendChild(xips(a.op.mol, L.Mol, true, S.mol));
+      S.grau = {};
+      var grauBox = el("div", { class: "qd-ocult" }, [el("label", { text: t("mwQ8b") }), xips(a.op.grau || ["Lleu", "Molesta", "Em limita"], L.Grau, false, S.grau)]);
+      f.appendChild(xips(a.op.mol, L.Mol, true, S.mol, function () { grauBox.classList.toggle("qd-ocult", !tria(S.mol).length); }));
+      f.appendChild(grauBox);
       var com = el("textarea", { class: "re-in re-ta", maxlength: "200", rows: "2", placeholder: t("mwQ9ph"), "aria-label": t("mwQ9") });
       f.appendChild(el("label", { text: t("mwQ9") })); f.appendChild(com);
       var cons = null;
@@ -2041,7 +2046,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var err = el("div", { class: "err" }); f.appendChild(err);
       var env = el("button", { type: "button", class: "btn", text: t("mwEnviar"), onclick: function () {
         var o = { arribo: tria(S.arribo)[0], surto: tria(S.surto)[0], son: tria(S.son)[0], entreno: tria(S.entreno)[0], estres: Number(tria(S.est)[0] || 0),
-          proper: tria(S.proper)[0] || "", aigua: tria(S.aigua)[0] || "", mol: tria(S.mol), comentari: com.value, dia: dia.ahir ? ahirK : "avui" };
+          proper: tria(S.proper)[0] || "", aigua: tria(S.aigua)[0] || "", mol: tria(S.mol), grau: tria(S.grau)[0] || "", comentari: com.value, dia: dia.ahir ? ahirK : "avui" };
         if (!o.arribo || !o.surto || !o.son || !o.entreno || !o.estres) { err.textContent = t("mwFalta"); return; }
         if (cons && !cons.checked) { err.textContent = t("mwFaltaCons"); return; }
         if (cons) o.consent = true;
