@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "96";
+var VERSIO_APP = "99";
 (function () {
   "use strict";
 
@@ -1948,13 +1948,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   // 🧘 Màsters · fase A (v87): sessió curta a Avui + wellness màster + resums
-  var MW_TXT = {   // v94: sense emoticones (públic adult)
-    ca: { Arribo: ["Amb energia", "Normal", "Esgotat/da"], Surto: ["Millor que he entrat", "Igual", "Més cansat/da"], Son: ["Bé", "Regular", "Malament"],
-      Entreno: ["Massa suau", "Bé", "Massa dur"], Proper: ["Més tècnica", "Així ja està bé", "Més intensitat", "Més metres"], Aigua: ["Amb por o insegur/a", "Tranquil/la", "Molt segur/a"],
-      Mol: ["Coll", "Espatlla", "Colze / canell", "Esquena alta", "Lumbars", "Maluc", "Genoll", "Turmell / peu", "Altres"], Grau: ["Lleu", "Molesta", "Em limita"] },
-    es: { Arribo: ["Con energía", "Normal", "Agotado/a"], Surto: ["Mejor que al entrar", "Igual", "Más cansado/a"], Son: ["Bien", "Regular", "Mal"],
-      Entreno: ["Demasiado suave", "Bien", "Demasiado duro"], Proper: ["Más técnica", "Así está bien", "Más intensidad", "Más metros"], Aigua: ["Con miedo o inseguro/a", "Tranquilo/a", "Muy seguro/a"],
-      Mol: ["Cuello", "Hombro", "Codo / muñeca", "Espalda alta", "Lumbares", "Cadera", "Rodilla", "Tobillo / pie", "Otras"], Grau: ["Leve", "Molesta", "Me limita"] }
+  var MW_TXT = {   // v99: estil C (gris i, en triar, s'omple del color) amb emoticones adultes
+    ca: { Arribo: ["🔋 Amb energia", "😐 Normal", "🪫 Esgotat/da"], Surto: ["👍 Millor que he entrat", "➖ Igual", "👎 Més cansat/da"], Son: ["👍 Bé", "➖ Regular", "👎 Malament"],
+      Entreno: ["🐢 Massa suau", "👌 Bé", "🔥 Massa dur"], Proper: ["🎯 Més tècnica", "👌 Així ja està bé", "⚡ Més intensitat", "📏 Més metres"], Aigua: ["😬 Amb por o insegur/a", "🙂 Tranquil/la", "💪 Molt segur/a"],
+      Mol: ["Coll", "Espatlla", "Colze / canell", "Esquena alta", "Lumbars", "Maluc", "Genoll", "Turmell / peu", "Altres"], Grau: ["Lleu", "⚠️ Molesta", "⛔ Em limita"] },
+    es: { Arribo: ["🔋 Con energía", "😐 Normal", "🪫 Agotado/a"], Surto: ["👍 Mejor que al entrar", "➖ Igual", "👎 Más cansado/a"], Son: ["👍 Bien", "➖ Regular", "👎 Mal"],
+      Entreno: ["🐢 Demasiado suave", "👌 Bien", "🔥 Demasiado duro"], Proper: ["🎯 Más técnica", "👌 Así está bien", "⚡ Más intensidad", "📏 Más metros"], Aigua: ["😬 Con miedo o inseguro/a", "🙂 Tranquilo/a", "💪 Muy seguro/a"],
+      Mol: ["Cuello", "Hombro", "Codo / muñeca", "Espalda alta", "Lumbares", "Cadera", "Rodilla", "Tobillo / pie", "Otras"], Grau: ["Leve", "⚠️ Molesta", "⛔ Me limita"] }
   };
   function blocConfirma(r) {   // v91 · «Avui ens veiem?» (físic 19:30 · aigua 20:30)
     var b = el("div", { class: "mc" });

@@ -604,11 +604,10 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .mw-esc{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))}
 .mw-esc .re-ch{padding:0;font-size:17px}
 .mw-esc-l{display:flex;justify-content:space-between;font-size:12px;color:#BDBDBD;margin-top:2px}
-/* v95 · colors del wellness màster */
-.re-ch.mwc.c-ok{border-color:#2f9e5a}.re-ch.mwc.c-mig{border-color:#C9A227}.re-ch.mwc.c-ko{border-color:#D9503F}.re-ch.mwc.c-neu{border-color:#4A86C5}
-.re-ch.mwc.c-s1{border-color:#2f9e5a}.re-ch.mwc.c-s2{border-color:#7DBF4A}.re-ch.mwc.c-s3{border-color:#C9A227}.re-ch.mwc.c-s4{border-color:#E07B2E}.re-ch.mwc.c-s5{border-color:#D9503F}
-.re-ch.mwc.on.c-ok,.re-ch.mwc.on.c-s1{background:#2f9e5a;color:#fff}.re-ch.mwc.on.c-s2{background:#7DBF4A;color:#111}
-.re-ch.mwc.on.c-mig,.re-ch.mwc.on.c-s3{background:#C9A227;color:#111}.re-ch.mwc.on.c-s4{background:#E07B2E;color:#111}
+/* v99 · wellness màster, estil C: gris i, en triar, s'omple del seu color */
+.re-ch.mwc{border:0;background:#2a2a2a;color:#fff;font-weight:700}
+.re-ch.mwc.on.c-ok,.re-ch.mwc.on.c-s1{background:#2f9e5a;color:#fff}.re-ch.mwc.on.c-s2{background:#8BC34A;color:#111}
+.re-ch.mwc.on.c-mig,.re-ch.mwc.on.c-s3{background:#E0B92E;color:#111}.re-ch.mwc.on.c-s4{background:#EF8A2E;color:#111}
 .re-ch.mwc.on.c-ko,.re-ch.mwc.on.c-s5{background:#D9503F;color:#fff}.re-ch.mwc.on.c-neu{background:#4A86C5;color:#fff}
 .mw-bar{margin:6px 0}.mw-bar-f{height:10px;border-radius:5px;background:#2A2A2A;overflow:hidden;margin-top:4px}
 .mw-bar-f i{display:block;height:100%;border-radius:5px}
