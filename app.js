@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "100";
+var VERSIO_APP = "101";
 (function () {
   "use strict";
 
@@ -708,6 +708,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function guardaInici(r) {
     estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp, perfilExtra: r.perfilExtra || "", modeExtra: !!r.modeExtra };
     escriu("inici", JSON.stringify(estat.inici));
+    estat.iniciA = Date.now();
     estat.inici.convs = r.convs || [];   // les convocatòries no es desen al mòbil
   }
 
@@ -3836,5 +3837,14 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       if (p && estat.token && ["avui", "setmana", "calendari", "temps", "equip", "wmeu", "assistencia", "botiga", "polar"].indexOf(p) >= 0) { estat.pestanya = p; estat.veureCom = null; estat.dadesVC = null; carregaInici(); }
     });
   }
+  // v101 · si l'app torna a primer pla després d'una estona (p. ex. oberta des d'ahir), es refà «Avui»
+  // (abans es quedava amb l'estat vell: wellness del dia anterior «fet», sense poder fer el d'avui)
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !estat.token || estat.veureCom) return;
+    if (Date.now() - (estat.iniciA || 0) < 10 * 60000) return;
+    if (estat.pestanya !== "avui" || !document.querySelector("#app .cap")) return;
+    var f = document.activeElement; if (f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) return;
+    carregaInici();
+  });
   if (estat.token) carregaInici(); else pantallaAlta();
 })();
