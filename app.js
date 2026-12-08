@@ -3661,6 +3661,18 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       return fbMessaging().then(function (x) { return x.m.getToken(x.msg, { vapidKey: FB_VAPID, serviceWorkerRegistration: reg }); });
     });
   }
+  // v102 · token NOU: s'esborra el vell (Firebase i subscripció del navegador) i se'n demana un de nou.
+  // Abans, en tornar a activar, Firebase podia retornar un token caducat: el servidor el desava, el primer avís donava error i quedava FALSE.
+  function pushTokenNou() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return fbMessaging().then(function (x) {
+        return x.m.deleteToken(x.msg).catch(function () {})
+          .then(function () { return reg.pushManager.getSubscription(); })
+          .then(function (sub) { return sub ? sub.unsubscribe().catch(function () {}) : null; })
+          .then(function () { return x.m.getToken(x.msg, { vapidKey: FB_VAPID, serviceWorkerRegistration: reg }); });
+      });
+    });
+  }
   function nomDispositiu() {
     var ua = navigator.userAgent;
     return esIOS() ? "iPhone/iPad" : (/Android/.test(ua) ? "Android" : (/Windows/.test(ua) ? "Windows" : (/Mac/.test(ua) ? "Mac" : "Altres")));
@@ -3674,7 +3686,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function activarPush() {
     return Notification.requestPermission().then(function (perm) {
       if (perm !== "granted") return { ok: false, error: "push_no" };
-      return pushToken().then(function (tk) { if (!tk) return { ok: false, error: "push_err" }; return desaPush(tk); });
+      return pushTokenNou().then(function (tk) { if (!tk) return { ok: false, error: "push_err" }; return desaPush(tk); });
     }).catch(function () { return { ok: false, error: "push_err" }; });
   }
   function desactivarPush() {
@@ -3689,8 +3701,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     try {
       if (estat.veureCom || llegeix("pushOff") || !("Notification" in window) || Notification.permission !== "granted" || !("PushManager" in window)) return;
       // Permís ja donat però el mòbil no recorda el token (p. ex. després de sortir): es torna a registrar en silenci
-      if (llegeix("push") && Date.now() - Number(llegeix("pushData") || 0) < 7 * 864e5) return;
-      pushToken().then(function (tk) { if (tk) desaPush(tk); }).catch(function () {});
+      // v102: si el servidor diu que no té cap mòbil actiu (p. ex. token caducat), se'n fa un de nou encara que sigui recent
+      var mort = estat.inici && estat.inici.pushActiu === false && !!llegeix("push");
+      if (!mort && llegeix("push") && Date.now() - Number(llegeix("pushData") || 0) < 7 * 864e5) return;
+      (mort ? pushTokenNou() : pushToken()).then(function (tk) { if (tk) desaPush(tk); }).catch(function () {});
     } catch (e) {}
   }
   function targetaPush() {
@@ -3723,7 +3737,15 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     if (e === "inactiu") fills.push(boto(t("pushActivar"), "btn", function (b) { activarPush().then(function (r) { b.disabled = false; if (r.ok) pantallaAvisos(); else res.textContent = t(r.error === "push_no" ? "pushNoPerm" : "pushErr"); }); }));
     if (e === "actiu") {
       fills.push(boto(t("pushProvar"), "btn", function (b) {
-        crida("pushProva", { token: estat.token }).then(function (r) { b.disabled = false; if (r.ok && r.enviats) { res.className = "ok"; res.textContent = t("pushProvat"); } else res.textContent = t("pushErr"); });
+        var prova = function (reintent) {
+          return crida("pushProva", { token: estat.token }).then(function (r) {
+            if (r.ok && r.enviats) { b.disabled = false; res.className = "ok"; res.textContent = t("pushProvat"); return; }
+            // v102: no ha arribat a cap mòbil → es renova el token d'aquest mòbil i es torna a provar un cop
+            if (!reintent && r.ok) return pushTokenNou().then(function (tk) { return tk ? desaPush(tk) : null; }).then(function () { return prova(true); }).catch(function () { b.disabled = false; res.textContent = t("pushErr"); });
+            b.disabled = false; res.textContent = t("pushErr");
+          });
+        };
+        prova(false);
       }));
       fills.push(boto(t("pushDesactivar"), "btn2", function () { desactivarPush().then(function () { pantallaAvisos(); }); }));
     }
