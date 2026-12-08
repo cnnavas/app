@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "101";
+var VERSIO_APP = "102";
 (function () {
   "use strict";
 
@@ -11,6 +11,7 @@ var VERSIO_APP = "101";
   // ---------- Textos ----------
   var T = {
     ca: {
+      jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
       benvinguda: "Benvingut/da a l'app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Només ho veus tu: aquest apartat encara està tancat per als nedadors (MÒDULS).",
@@ -192,6 +193,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       }
     },
     es: {
+      jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
       benvinguda: "Bienvenido/a a la app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Solo lo ves tú: este apartado todavía está cerrado para los nadadores (MÒDULS).",
@@ -856,6 +858,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { class: "tit", text: "🎂 " + t("anivAvuiTit") }),
         el("div", { text: t("anivAvuiTxt").replace("{n}", d.anivAvui.join(", ")) }),
         estatModul("equip") === "no" ? null : el("button", { type: "button", class: "btn2", text: "💬 " + t("anivFelicita"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "xat"; pantallaApp(); } })]));
+      if (veuLlancJoc()) cos.appendChild(targetaJocDemo(true));
       if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no)) {
         var w = d.wellness || { prova: true };
         var enllac = el("a", { href: FORM_WELLNESS, target: "_blank", rel: "noopener noreferrer", class: "wform", text: t("wellForm") });
@@ -3140,7 +3143,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // ---------- Equip interactiu: reptes + xat ----------
   function vistaEquipTot() {
     var cont = el("div", { class: "eq" });
-    if ((dades() || {}).rol === "PARE") { cont.appendChild(el("div", { class: "gris jc-fam", text: t("jcFamTxt") })); cont.appendChild(vistaJoc()); return cont; }
+    if ((dades() || {}).rol === "PARE") { cont.appendChild(el("div", { class: "gris jc-fam", text: t("jcFamTxt") })); cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont; }
     var dEq = dades() || {};
     var esMas = dEq.rol === "MASTER", esTec = dEq.rol === "ADMIN" || dEq.rol === "TECNIC";
     var tabs = [["joc", "🎯 " + t("eqJoc")], ["forca", "🏋️ " + t("eqForca")], ["reptes", "🏆 " + t("eqReptes")], ["xat", "💬 " + t("eqXat")], ["equip", "👥 " + t("eqGent")]];
@@ -3161,7 +3164,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     if (estat.xatTimer) { clearInterval(estat.xatTimer); estat.xatTimer = null; }
     if (tab === "xat") cont.appendChild(vistaXat());
     else if (tab === "equip") cont.appendChild(vistaEquip());
-    else if (tab === "joc") cont.appendChild(vistaJoc());
+    else if (tab === "joc") { cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); }
     else if (tab === "forca") cont.appendChild(vistaForca());
     else cont.appendChild(vistaReptes());
     return cont;
@@ -3229,6 +3232,25 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   // ---------- 🎯 Joc: pregunta del dia ----------
+  // v102 · Demo del joc «Navàs Swim Pro» (a Equip › Joc i, com a llançament, a «Avui» fins que es tanca o fins a JOC_LLANC_FINS)
+  var JOC_DEMO = "https://cnnavas.github.io/joc/demo.html";
+  var JOC_VIDEO = "https://cnnavas.github.io/joc/promo.mp4";     // si el vídeo no hi és, no surt res
+  var JOC_POSTER = "https://cnnavas.github.io/joc/promo.jpg";    // portada del vídeo (si no hi és, es veu el primer fotograma)
+  var JOC_LLANC_FINS = "2027-01-10";
+  function targetaJocDemo(llanc) {
+    var v = el("video", { controls: "", preload: "metadata", playsinline: "", poster: JOC_POSTER, src: JOC_VIDEO, class: "jd-video" });
+    var vbox = el("div", { class: "jd-vbox" }, [el("div", { class: "gris", text: t("jdVideo") }), v]);
+    v.addEventListener("error", function () { vbox.style.display = "none"; });
+    return el("div", { class: "caixa jd" }, [
+      llanc ? el("div", { class: "jd-nou", text: t("jdNou") }) : null,
+      el("h2", { text: "🏊 " + t("jdTit") }),
+      el("div", { text: t("jdTxt") }),
+      vbox,
+      el("a", { href: JOC_DEMO, target: "_blank", rel: "noopener", class: "btn", text: "▶ " + t("jdBt") }),
+      llanc ? el("button", { type: "button", class: "btn3", text: t("jdAmaga"), onclick: function () { escriu("jdVist", "1"); pantallaApp(); } }) : null]);
+  }
+  function veuLlancJoc() { var a = new Date(), avui = a.getFullYear() + "-" + ("0" + (a.getMonth() + 1)).slice(-2) + "-" + ("0" + a.getDate()).slice(-2); return llegeix("jdVist") !== "1" && avui <= JOC_LLANC_FINS; }
+
   function vistaJoc() {
     var cont = el("div", { class: "eq" }, [el("div", { class: "carrega", text: t("carregant") })]);
     var rankTab = "setmana";
