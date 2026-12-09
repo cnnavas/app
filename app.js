@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "102";
+var VERSIO_APP = "103";
 (function () {
   "use strict";
 
@@ -11,6 +11,14 @@ var VERSIO_APP = "102";
   // ---------- Textos ----------
   var T = {
     ca: {
+      trT0: "👋 Benvingut/da a l'App del CN Navàs! En 30 segons t'ensenyem on és cada cosa.", trFi: "Ja està! 🎉 Pots tornar a veure aquest tutorial a ☰ › Com funciona l'app.",
+      tr_avui: "🏠 Avui: el més important del dia (avisos, convocatòries, aniversaris…).", tr_setmana: "📅 Setmana: la planificació i la sessió del dia.", tr_calendari: "🗓️ Calendari: les competicions de la temporada i els festius.",
+      tr_temps: "⏱️ Temps: millors marques, historial i els millors temps del club.", tr_equipN: "👥 Equip: reptes, xat del grup, el joc i els companys.", tr_equipP: "👥 Equip: el joc de preguntes, també per a les famílies.", tr_equipM: "👥 Equip: reptes, xat dels màsters i el joc.",
+      tr_menu: "☰ Menú: assistència, botiga, quotes, reunions, avisos al mòbil, idioma… i aquest tutorial.", tr_mode: "🏊 Aquí canvies entre el teu perfil de màster i el de família.", tr_mon: "🧑‍🏫 Accés directe a l'App Monitors, sense PIN.",
+      trSalta: "Saltar", trSeg: "Següent", trFet: "Fet!", trMenu: "Com funciona l'app",
+      asTit: "🎂 Aniversaris d'avui", asProp: "Propers dies:", asNomes: "Només ho veu l'equip tècnic i els monitors.",
+      mcTit: "🏆 Millors marques", mcTotal: "Aquesta temporada ({t}) l'equip porta {n} millors marques! 🚀", mcUlt: "Últims dies:",
+      rcBt: "🏅 Millors temps del club", rcTit: "Millors temps del club", rcTxt: "El millor temps del club a cada prova, per categoria (la que tenia quan va nedar), sexe i piscina. Sense noms. Només temps electrònics, des del {d}: hi poden faltar temps antics.", rcNois: "Nois", rcNoies: "Noies", rcBuit: "Encara no hi ha temps per a aquesta selecció.", rcAny: "any",
       jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
       benvinguda: "Benvingut/da a l'app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
@@ -193,6 +201,14 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       }
     },
     es: {
+      trT0: "👋 ¡Bienvenido/a a la App del CN Navàs! En 30 segundos te enseñamos dónde está cada cosa.", trFi: "¡Listo! 🎉 Puedes volver a ver este tutorial en ☰ › Cómo funciona la app.",
+      tr_avui: "🏠 Hoy: lo más importante del día (avisos, convocatorias, cumpleaños…).", tr_setmana: "📅 Semana: la planificación y la sesión del día.", tr_calendari: "🗓️ Calendario: las competiciones de la temporada y los festivos.",
+      tr_temps: "⏱️ Tiempos: mejores marcas, historial y los mejores tiempos del club.", tr_equipN: "👥 Equipo: retos, chat del grupo, el juego y los compañeros.", tr_equipP: "👥 Equipo: el juego de preguntas, también para las familias.", tr_equipM: "👥 Equipo: retos, chat de los másters y el juego.",
+      tr_menu: "☰ Menú: asistencia, tienda, cuotas, reuniones, avisos en el móvil, idioma… y este tutorial.", tr_mode: "🏊 Aquí cambias entre tu perfil de máster y el de familia.", tr_mon: "🧑‍🏫 Acceso directo a la App Monitors, sin PIN.",
+      trSalta: "Saltar", trSeg: "Siguiente", trFet: "¡Hecho!", trMenu: "Cómo funciona la app",
+      asTit: "🎂 Cumpleaños de hoy", asProp: "Próximos días:", asNomes: "Solo lo ve el equipo técnico y los monitores.",
+      mcTit: "🏆 Mejores marcas", mcTotal: "¡Esta temporada ({t}) el equipo lleva {n} mejores marcas! 🚀", mcUlt: "Últimos días:",
+      rcBt: "🏅 Mejores tiempos del club", rcTit: "Mejores tiempos del club", rcTxt: "El mejor tiempo del club en cada prueba, por categoría (la que tenía cuando nadó), sexo y piscina. Sin nombres. Solo tiempos electrónicos, desde el {d}: pueden faltar tiempos antiguos.", rcNois: "Chicos", rcNoies: "Chicas", rcBuit: "Todavía no hay tiempos para esta selección.", rcAny: "año",
       jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
       benvinguda: "Bienvenido/a a la app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
@@ -708,7 +724,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Inici ----------
   function guardaInici(r) {
-    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp, perfilExtra: r.perfilExtra || "", modeExtra: !!r.modeExtra };
+    estat.inici = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], wellness: r.wellness || null, sessions: r.sessions || [], faltes: r.faltes || [], fills: r.fills || [], privacitat: r.privacitat || null, botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", pushActiu: !!r.pushActiu, anivAvui: r.anivAvui || [], eixPend: r.eixPend || [], baixesPend: r.baixesPend || 0, baixaUrl: r.baixaUrl || "", monitorApp: !!r.monitorApp, perfilExtra: r.perfilExtra || "", modeExtra: !!r.modeExtra, anivStaff: r.anivStaff || null, mmClub: r.mmClub || null };
     escriu("inici", JSON.stringify(estat.inici));
     estat.iniciA = Date.now();
     estat.inici.convs = r.convs || [];   // les convocatòries no es desen al mòbil
@@ -719,7 +735,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     if (estat.veureCom) {
       pinta(el("div", { class: "carrega", text: t("carregant") }));
       crida("inici", { token: estat.token, veureCom: estat.veureCom.id }).then(function (r) {
-        if (r.ok) { estat.dadesVC = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], convs: r.convs || [], botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", anivAvui: r.anivAvui || [] }; pantallaApp(); }
+        if (r.ok) { estat.dadesVC = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], convs: r.convs || [], botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", anivAvui: r.anivAvui || [], mmClub: r.mmClub || null }; pantallaApp(); }
         else { estat.veureCom = null; estat.dadesVC = null; carregaInici(); }
       });
       return;
@@ -859,6 +875,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { text: t("anivAvuiTxt").replace("{n}", d.anivAvui.join(", ")) }),
         estatModul("equip") === "no" ? null : el("button", { type: "button", class: "btn2", text: "💬 " + t("anivFelicita"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "xat"; pantallaApp(); } })]));
       if (veuLlancJoc()) cos.appendChild(targetaJocDemo(true));
+      var tas = targetaAnivStaff(); if (tas) cos.appendChild(tas);
+      var tmc = targetaMillorsClub(); if (tmc) cos.appendChild(tmc);
       if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no)) {
         var w = d.wellness || { prova: true };
         var enllac = el("a", { href: FORM_WELLNESS, target: "_blank", rel: "noopener noreferrer", class: "wform", text: t("wellForm") });
@@ -923,6 +941,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       ]));
     } else if (pes === "temps" && (estatModul("temps") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("temps") !== "no"))) {
       if (estatModul("temps") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
+      cos.appendChild(el("button", { type: "button", class: "btn rc-bt", text: t("rcBt"), onclick: pantallaRecords }));
       cos.appendChild(vistaTemps());
     } else if (pes === "equip" && (modEquip() === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && modEquip() !== "no"))) {
       if (modEquip() !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
@@ -949,7 +968,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var barra = el("nav", { class: "barra", "aria-label": "Navegació" }, [el("div", { class: "in" },
       BARRA.filter(function (b) { return b.clau === "avui" || estatBarra(b.clau) !== "no"; }).map(function (b) {
         var e = b.clau === "avui" ? "on" : estatBarra(b.clau);
-        return el("button", { type: "button", class: (pes === b.clau ? "on" : "") + (e === "aviat" ? " aviat" : ""), "aria-current": pes === b.clau ? "page" : null,
+        return el("button", { type: "button", "data-k": b.clau, class: (pes === b.clau ? "on" : "") + (e === "aviat" ? " aviat" : ""), "aria-current": pes === b.clau ? "page" : null,
           onclick: function () { estat.pestanya = b.clau; apunta(b.clau); pantallaApp(); } },
           [el("span", { class: "ic", "aria-hidden": "true", text: b.ic }), el("span", { text: t(b.clau) })]);
       }))]);
@@ -960,6 +979,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     ]) : null;
     var cont = el("div", { class: "envolt" + (estat.veureCom ? " ambvc" : "") }, [banda, estat.offline ? el("div", { class: "offline", text: t("sense") }) : null, cap, cos, barra]);
     pinta(cont);
+    if (pes === "avui" && !estat.veureCom) setTimeout(function () { tour(false); }, 400);   // v103: tutorial la primera vegada
   }
 
   function textSobre(hex) {
@@ -3000,6 +3020,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       estat.veureCom ? null : item("🔔", t("pushTit"), pantallaAvisos),
       item("🌐", t("idioma"), function () { canviaIdioma(estat.idioma === "ca" ? "es" : "ca"); }),
       estat.veureCom ? null : item("🔒", t("privTit"), function () { pantallaPrivacitat(false); }),
+      item("🧭", t("trMenu"), function () { estat.pestanya = "avui"; pantallaApp(); setTimeout(function () { tour(true); }, 200); }),
       item("❓", t("ajuda"), pantallaAjuda),
       item("🔄", t("actualitzar"), actualitzaApp),
       estat.veureCom ? null : el("hr"),
@@ -3232,6 +3253,101 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   // ---------- 🎯 Joc: pregunta del dia ----------
+  // ---------- v103 · tutorial (bombolles), aniversaris per a l'equip, millors marques i millors temps del club ----------
+  function tourClau() { var d = dades() || {}; return "tour1_" + (d.rol || "") + (estat.modeMaster ? "M" : ""); }
+  function tour(forcat) {
+    var d = dades() || {};
+    if (!forcat && (llegeix(tourClau()) || document.querySelector(".tr-capa") || document.querySelector(".menu"))) return;
+    if (!d.rol) return;
+    var eq = d.rol === "PARE" ? "tr_equipP" : (d.rol === "MASTER" ? "tr_equipM" : "tr_equipN");
+    var passos = [{ txt: t("trT0") }];
+    ["avui", "setmana", "calendari", "temps", "equip"].forEach(function (k) {
+      if (document.querySelector('.barra button[data-k="' + k + '"]')) passos.push({ sel: '.barra button[data-k="' + k + '"]', txt: t(k === "equip" ? eq : "tr_" + k) });
+    });
+    if (document.querySelector(".cap .mode-pill")) passos.push({ sel: ".cap .mode-pill", txt: t("tr_mode") });
+    if (document.querySelector(".cap .ham.mon")) passos.push({ sel: ".cap .ham.mon", txt: t("tr_mon") });
+    passos.push({ sel: ".cap .ham:not(.mon)", txt: t("tr_menu") });
+    passos.push({ txt: t("trFi") });
+    var i = 0, capa = el("div", { class: "tr-capa" }), forat = el("div", { class: "tr-forat" }), bomb = el("div", { class: "tr-bomb" });
+    capa.appendChild(forat); capa.appendChild(bomb); document.body.appendChild(capa);
+    function tanca() { escriu(tourClau(), "1"); if (capa.parentNode) capa.parentNode.removeChild(capa); window.removeEventListener("resize", mostra); }
+    function mostra() {
+      var p = passos[i], o = p.sel ? document.querySelector(p.sel) : null;
+      bomb.innerHTML = "";
+      bomb.appendChild(el("div", { class: "tr-txt", text: p.txt }));
+      bomb.appendChild(el("div", { class: "tr-peu" }, [
+        el("span", { class: "gris", text: (i + 1) + " / " + passos.length }),
+        i < passos.length - 1 ? el("button", { type: "button", class: "btn2 tr-salta", text: t("trSalta"), onclick: tanca }) : null,
+        el("button", { type: "button", class: "btn tr-seg", text: i < passos.length - 1 ? t("trSeg") : t("trFet"), onclick: function () { i++; if (i >= passos.length) tanca(); else mostra(); } })]));
+      if (o) {
+        var r = o.getBoundingClientRect(), m = 6;
+        forat.style.display = "block";
+        forat.style.left = (r.left - m) + "px"; forat.style.top = (r.top - m) + "px"; forat.style.width = (r.width + 2 * m) + "px"; forat.style.height = (r.height + 2 * m) + "px";
+        capa.classList.remove("tr-sense");
+        var dalt = r.top > window.innerHeight / 2;
+        bomb.style.top = dalt ? "" : (r.bottom + 14) + "px"; bomb.style.bottom = dalt ? (window.innerHeight - r.top + 14) + "px" : "";
+      } else {
+        forat.style.display = "none"; capa.classList.add("tr-sense");
+        bomb.style.top = "30%"; bomb.style.bottom = "";
+      }
+    }
+    window.addEventListener("resize", mostra);
+    mostra();
+  }
+  function targetaAnivStaff() {
+    var a = (dades() || {}).anivStaff || (estat.inici && !estat.veureCom ? estat.inici.anivStaff : null);
+    if (estat.veureCom || !a || (!a.avui.length && !a.propers.length)) return null;
+    var fills = [el("div", { class: "tit", text: t("asTit") })];
+    if (a.avui.length) fills.push(el("div", { class: "as-avui", text: a.avui.map(function (x) { return x.nom + (x.mod ? " (" + x.mod + ")" : ""); }).join(" · ") }));
+    if (a.propers.length) fills.push(el("div", { class: "gris", text: t("asProp") + " " + a.propers.map(function (x) { return x.d + " " + x.nom; }).join(" · ") }));
+    fills.push(el("div", { class: "gris as-priv", text: "🔒 " + t("asNomes") }));
+    return el("div", { class: "caixa as" }, fills);
+  }
+  function targetaMillorsClub() {
+    var m = (dades() || {}).mmClub;
+    if (!m || !m.total) return null;
+    var fills = [el("div", { class: "tit", text: t("mcTit") }), el("div", { class: "mc-total", text: t("mcTotal").replace("{t}", m.temporada || "").replace("{n}", m.total) })];
+    if ((m.recents || []).length) {
+      fills.push(el("div", { class: "gris", text: t("mcUlt") }));
+      m.recents.slice(0, 5).forEach(function (x) {
+        fills.push(el("div", { class: "mc-it" }, [el("b", { text: "🎉 " + x.nom }), el("span", { text: " · " + x.proves.map(function (p) { return p.p + " " + p.t; }).join(" · ") })]));
+      });
+    }
+    return el("div", { class: "caixa mc" }, fills);
+  }
+  function pantallaRecords() {
+    var sel = { pisc: estat.rcPisc || "25", sexe: estat.rcSexe || "F", cat: estat.rcCat || "" };
+    var cos = el("div", { class: "rc" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    pinta(el("div", { class: "pant" }, [el("div", { class: "mig" }, [el("h1", { text: "🏅 " + t("rcTit") }), cos]),
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "temps"; pantallaApp(); } })])]));
+    crida("recordsClub", { token: estat.token }).then(function (r) {
+      cos.innerHTML = "";
+      if (!r || !r.ok) { cos.appendChild(el("div", { class: "caixa gris", text: terr((r && r.error) || "xarxa") })); return; }
+      if (!sel.cat || r.cats.indexOf(sel.cat) < 0) sel.cat = r.cats[0] || "";
+      function xips(llista, clau) {
+        return el("div", { class: "rc-xips" }, llista.map(function (o) {
+          return el("button", { type: "button", class: "xip" + (sel[clau] === o[0] ? " on" : ""), text: o[1], onclick: function () { sel[clau] = o[0]; estat["rc" + clau.charAt(0).toUpperCase() + clau.slice(1)] = o[0]; dibuixa(); } });
+        }));
+      }
+      var ESTILS = ["lliure", "esquena", "braça", "papallona", "estils"];
+      function ordre(p) { var n = parseInt(p, 10) || 0, e = ESTILS.findIndex(function (x) { return p.toLowerCase().indexOf(x) >= 0; }); return (e < 0 ? 9 : e) * 10000 + n; }
+      var zona = el("div");
+      function dibuixa() {
+        zona.innerHTML = "";
+        zona.appendChild(xips([["25", "25 m"], ["50", "50 m"]], "pisc"));
+        zona.appendChild(xips([["F", t("rcNoies")], ["M", t("rcNois")]], "sexe"));
+        zona.appendChild(xips(r.cats.map(function (c) { return [c, c]; }), "cat"));
+        var l = r.taula.filter(function (x) { return x.pisc === sel.pisc && x.sexe === sel.sexe && x.cat === sel.cat; }).sort(function (a, b) { return ordre(a.prova) - ordre(b.prova); });
+        zona.appendChild(l.length ? el("div", { class: "caixa rc-taula" }, l.map(function (x) {
+          return el("div", { class: "rc-fila" }, [el("span", { text: x.prova }), el("b", { text: x.t }), el("span", { class: "gris", text: x.any })]);
+        })) : el("div", { class: "caixa gris", text: t("rcBuit") }));
+      }
+      cos.appendChild(el("div", { class: "gris rc-txt", text: t("rcTxt").replace("{d}", r.des ? r.des.split("-").reverse().join("/") : "—") }));
+      cos.appendChild(zona);
+      dibuixa();
+    });
+  }
+
   // v102 · Demo del joc «Navàs Swim Pro» (a Equip › Joc i, com a llançament, a «Avui» fins que es tanca o fins a JOC_LLANC_FINS)
   var JOC_DEMO = "https://cnnavas.github.io/joc/demo.html";
   var JOC_VIDEO = "https://cnnavas.github.io/joc/promo.mp4";     // si el vídeo no hi és, no surt res

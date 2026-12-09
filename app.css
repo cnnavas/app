@@ -629,3 +629,27 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .jd-vbox { margin: 10px 0 4px; }
 .jd-video { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: #000; margin-top: 6px; }
 .caixa.jd .btn { display: block; text-align: center; text-decoration: none; margin-top: 10px; }
+
+/* v103 · tutorial, aniversaris per a l'equip, millors marques, millors temps del club */
+.tr-capa{position:fixed;inset:0;z-index:200}
+.tr-capa.tr-sense{background:rgba(0,0,0,.75)}
+.tr-forat{position:fixed;border:2px solid #F1C332;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.75);pointer-events:none;transition:all .25s}
+.tr-bomb{position:fixed;left:14px;right:14px;max-width:480px;margin:0 auto;background:#1C1C1C;border:1px solid #F1C332;border-radius:16px;padding:16px;color:#EEE;font-size:16px;line-height:1.45}
+.tr-peu{display:flex;align-items:center;gap:10px;margin-top:12px}
+.tr-peu .gris{flex:1}
+.tr-peu .tr-salta{width:auto;padding:0 10px}
+.tr-peu .tr-seg{width:auto;min-height:44px;padding:0 18px;font-size:15px}
+.caixa.as{border-left:6px solid #F1C332}
+.as-avui{font-weight:800;font-size:16px}
+.as-priv{font-size:12px}
+.caixa.mc{border-left:6px solid #2E7D5B}
+.mc-total{font-weight:800}
+.mc-it{font-size:14px}
+.btn.rc-bt{margin-bottom:12px;min-height:48px;font-size:15px;background:#1C1C1C;color:#F1C332;border:1px solid #F1C332}
+.rc-xips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rc-xips .xip{border:1px solid #444;background:#1C1C1C;color:#DDD;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700}
+.rc-xips .xip.on{background:#F1C332;color:#111;border-color:#F1C332}
+.rc-fila{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #2A2A2A;padding:6px 0}
+.rc-fila span:first-child{flex:1}
+.rc-fila b{font-variant-numeric:tabular-nums;color:#F1C332}
+.rc-txt{font-size:13px;margin-bottom:6px}
