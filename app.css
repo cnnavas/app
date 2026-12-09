@@ -653,3 +653,10 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .rc-fila span:first-child{flex:1}
 .rc-fila b{font-variant-numeric:tabular-nums;color:#F1C332}
 .rc-txt{font-size:13px;margin-bottom:6px}
+
+/* v104 · botó gran de l'App Monitors (perfil MONITOR) */
+.mon-gran{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:16px;background:#F1C332;color:#111;padding:16px;text-align:left;margin-bottom:12px;box-shadow:0 3px 0 #B8901A}
+.mon-gran img{width:52px;height:52px;border-radius:12px;background:#111;flex:none}
+.mon-gran b{display:block;font-size:19px;font-weight:900}
+.mon-gran small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
+.mc-rec{text-align:left;color:#F1C332;padding:0;min-height:36px}

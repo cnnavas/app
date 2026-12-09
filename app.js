@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "103";
+var VERSIO_APP = "104";
 (function () {
   "use strict";
 
@@ -15,7 +15,7 @@ var VERSIO_APP = "103";
       tr_avui: "🏠 Avui: el més important del dia (avisos, convocatòries, aniversaris…).", tr_setmana: "📅 Setmana: la planificació i la sessió del dia.", tr_calendari: "🗓️ Calendari: les competicions de la temporada i els festius.",
       tr_temps: "⏱️ Temps: millors marques, historial i els millors temps del club.", tr_equipN: "👥 Equip: reptes, xat del grup, el joc i els companys.", tr_equipP: "👥 Equip: el joc de preguntes, també per a les famílies.", tr_equipM: "👥 Equip: reptes, xat dels màsters i el joc.",
       tr_menu: "☰ Menú: assistència, botiga, quotes, reunions, avisos al mòbil, idioma… i aquest tutorial.", tr_mode: "🏊 Aquí canvies entre el teu perfil de màster i el de família.", tr_mon: "🧑‍🏫 Accés directe a l'App Monitors, sense PIN.",
-      trSalta: "Saltar", trSeg: "Següent", trFet: "Fet!", trMenu: "Com funciona l'app",
+      trSalta: "Saltar", trSeg: "Següent", trFet: "Fet!", trMenu: "Com funciona l'app", tr_equipMon: "👥 Equip: el joc de preguntes, a l'equip dels monitors.", tr_monGran: "🧑‍🏫 L'App Monitors: passar llista, hores, informes… sense PIN.", monGran: "Obrir l'App Monitors", monGranTxt: "Passar llista, hores, informes i despeses", rcVeure: "🏅 Veure els millors temps del club",
       asTit: "🎂 Aniversaris d'avui", asProp: "Propers dies:", asNomes: "Només ho veu l'equip tècnic i els monitors.",
       mcTit: "🏆 Millors marques", mcTotal: "Aquesta temporada ({t}) l'equip porta {n} millors marques! 🚀", mcUlt: "Últims dies:",
       rcBt: "🏅 Millors temps del club", rcTit: "Millors temps del club", rcTxt: "El millor temps del club a cada prova, per categoria (la que tenia quan va nedar), sexe i piscina. Sense noms. Només temps electrònics, des del {d}: hi poden faltar temps antics.", rcNois: "Nois", rcNoies: "Noies", rcBuit: "Encara no hi ha temps per a aquesta selecció.", rcAny: "any",
@@ -205,7 +205,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       tr_avui: "🏠 Hoy: lo más importante del día (avisos, convocatorias, cumpleaños…).", tr_setmana: "📅 Semana: la planificación y la sesión del día.", tr_calendari: "🗓️ Calendario: las competiciones de la temporada y los festivos.",
       tr_temps: "⏱️ Tiempos: mejores marcas, historial y los mejores tiempos del club.", tr_equipN: "👥 Equipo: retos, chat del grupo, el juego y los compañeros.", tr_equipP: "👥 Equipo: el juego de preguntas, también para las familias.", tr_equipM: "👥 Equipo: retos, chat de los másters y el juego.",
       tr_menu: "☰ Menú: asistencia, tienda, cuotas, reuniones, avisos en el móvil, idioma… y este tutorial.", tr_mode: "🏊 Aquí cambias entre tu perfil de máster y el de familia.", tr_mon: "🧑‍🏫 Acceso directo a la App Monitors, sin PIN.",
-      trSalta: "Saltar", trSeg: "Siguiente", trFet: "¡Hecho!", trMenu: "Cómo funciona la app",
+      trSalta: "Saltar", trSeg: "Siguiente", trFet: "¡Hecho!", trMenu: "Cómo funciona la app", tr_equipMon: "👥 Equipo: el juego de preguntas, en el equipo de los monitores.", tr_monGran: "🧑‍🏫 La App Monitors: pasar lista, horas, informes… sin PIN.", monGran: "Abrir la App Monitors", monGranTxt: "Pasar lista, horas, informes y gastos", rcVeure: "🏅 Ver los mejores tiempos del club",
       asTit: "🎂 Cumpleaños de hoy", asProp: "Próximos días:", asNomes: "Solo lo ve el equipo técnico y los monitores.",
       mcTit: "🏆 Mejores marcas", mcTotal: "¡Esta temporada ({t}) el equipo lleva {n} mejores marcas! 🚀", mcUlt: "Últimos días:",
       rcBt: "🏅 Mejores tiempos del club", rcTit: "Mejores tiempos del club", rcTxt: "El mejor tiempo del club en cada prueba, por categoría (la que tenía cuando nadó), sexo y piscina. Sin nombres. Solo tiempos electrónicos, desde el {d}: pueden faltar tiempos antiguos.", rcNois: "Chicos", rcNoies: "Chicas", rcBuit: "Todavía no hay tiempos para esta selección.", rcAny: "año",
@@ -824,7 +824,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // Equip: els pares només hi entren pel Joc (MÒDULS › joc)
   // Sala d'Equip (v59): G = nedadors grans · M = màsters. L'equip tècnic tria; els altres, la seva.
   function salaEq() { var d = dades() || {}; if (d.rol === "MASTER") return "M"; if (d.rol === "ADMIN" || d.rol === "TECNIC") return estat.sala === "M" ? "M" : "G"; return "G"; }
-  function modEquip() { var d = dades(); return d && d.rol === "PARE" ? estatModul("joc") : estatModul("equip"); }
+  function modEquip() { var d = dades(); return d && (d.rol === "PARE" || d.rol === "MONITOR") ? estatModul("joc") : estatModul("equip"); }
   function estatBarra(clau) { return clau === "equip" ? modEquip() : estatModul(clau); }
 
   var BARRA = [
@@ -850,6 +850,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var cos = el("div", { class: "cos" });
 
     if (pes === "avui") {
+      if (d.rol === "MONITOR" && d.monitorApp) cos.appendChild(el("button", { type: "button", class: "mon-gran", onclick: estat.veureCom ? function () {} : obreMonitors },
+        [el("img", { src: "monitors-ico.png", alt: "" }), el("span", {}, [el("b", { text: t("monGran") }), el("small", { text: t("monGranTxt") })])]));
       var tp = targetaPush(); if (tp) cos.appendChild(tp);
       if (!estat.veureCom && estat.inici && (estat.inici.eixPend || []).length && d.eixUrl) {
         var ep = estat.inici.eixPend;
@@ -3164,6 +3166,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // ---------- Equip interactiu: reptes + xat ----------
   function vistaEquipTot() {
     var cont = el("div", { class: "eq" });
+    if ((dades() || {}).rol === "MONITOR") { cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont; }
     if ((dades() || {}).rol === "PARE") { cont.appendChild(el("div", { class: "gris jc-fam", text: t("jcFamTxt") })); cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont; }
     var dEq = dades() || {};
     var esMas = dEq.rol === "MASTER", esTec = dEq.rol === "ADMIN" || dEq.rol === "TECNIC";
@@ -3259,8 +3262,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var d = dades() || {};
     if (!forcat && (llegeix(tourClau()) || document.querySelector(".tr-capa") || document.querySelector(".menu"))) return;
     if (!d.rol) return;
-    var eq = d.rol === "PARE" ? "tr_equipP" : (d.rol === "MASTER" ? "tr_equipM" : "tr_equipN");
+    var eq = d.rol === "PARE" ? "tr_equipP" : (d.rol === "MASTER" ? "tr_equipM" : (d.rol === "MONITOR" ? "tr_equipMon" : "tr_equipN"));
     var passos = [{ txt: t("trT0") }];
+    if (document.querySelector(".mon-gran")) passos.push({ sel: ".mon-gran", txt: t("tr_monGran") });
     ["avui", "setmana", "calendari", "temps", "equip"].forEach(function (k) {
       if (document.querySelector('.barra button[data-k="' + k + '"]')) passos.push({ sel: '.barra button[data-k="' + k + '"]', txt: t(k === "equip" ? eq : "tr_" + k) });
     });
@@ -3313,13 +3317,14 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         fills.push(el("div", { class: "mc-it" }, [el("b", { text: "🎉 " + x.nom }), el("span", { text: " · " + x.proves.map(function (p) { return p.p + " " + p.t; }).join(" · ") })]));
       });
     }
+    fills.push(el("button", { type: "button", class: "btn2 mc-rec", text: t("rcVeure"), onclick: pantallaRecords }));
     return el("div", { class: "caixa mc" }, fills);
   }
   function pantallaRecords() {
     var sel = { pisc: estat.rcPisc || "25", sexe: estat.rcSexe || "F", cat: estat.rcCat || "" };
     var cos = el("div", { class: "rc" }, [el("div", { class: "carrega", text: t("carregant") })]);
     pinta(el("div", { class: "pant" }, [el("div", { class: "mig" }, [el("h1", { text: "🏅 " + t("rcTit") }), cos]),
-      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "temps"; pantallaApp(); } })])]));
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { pantallaApp(); } })])]));
     crida("recordsClub", { token: estat.token }).then(function (r) {
       cos.innerHTML = "";
       if (!r || !r.ok) { cos.appendChild(el("div", { class: "caixa gris", text: terr((r && r.error) || "xarxa") })); return; }
