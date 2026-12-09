@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "104";
+var VERSIO_APP = "105";
 (function () {
   "use strict";
 
@@ -735,7 +735,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     if (estat.veureCom) {
       pinta(el("div", { class: "carrega", text: t("carregant") }));
       crida("inici", { token: estat.token, veureCom: estat.veureCom.id }).then(function (r) {
-        if (r.ok) { estat.dadesVC = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], convs: r.convs || [], botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", anivAvui: r.anivAvui || [], mmClub: r.mmClub || null }; pantallaApp(); }
+        if (r.ok) { estat.dadesVC = { nom: r.nom, alies: r.alies || "", rol: r.rol, moduls: r.moduls || {}, avisos: r.avisos || [], convs: r.convs || [], botigaUrl: r.botigaUrl || "", eixUrl: r.eixUrl || "", anivAvui: r.anivAvui || [], mmClub: r.mmClub || null, monitorApp: !!r.monitorApp, anivStaff: r.anivStaff || null }; pantallaApp(); }
         else { estat.veureCom = null; estat.dadesVC = null; carregaInici(); }
       });
       return;
@@ -3300,7 +3300,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
   function targetaAnivStaff() {
     var a = (dades() || {}).anivStaff || (estat.inici && !estat.veureCom ? estat.inici.anivStaff : null);
-    if (estat.veureCom || !a || (!a.avui.length && !a.propers.length)) return null;
+    if (!a || (!a.avui.length && !a.propers.length)) return null;
     var fills = [el("div", { class: "tit", text: t("asTit") })];
     if (a.avui.length) fills.push(el("div", { class: "as-avui", text: a.avui.map(function (x) { return x.nom + (x.mod ? " (" + x.mod + ")" : ""); }).join(" · ") }));
     if (a.propers.length) fills.push(el("div", { class: "gris", text: t("asProp") + " " + a.propers.map(function (x) { return x.d + " " + x.nom; }).join(" · ") }));
