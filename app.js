@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "105";
+var VERSIO_APP = "106";
 (function () {
   "use strict";
 
@@ -1341,8 +1341,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var llista = el("div", { class: "tm-opcions tec-llista", role: "listbox" });
       function omple() {
         llista.textContent = "";
-        var q = cerca.value.trim().toLowerCase();
-        r.llista.filter(function (x) { return !q || x.nom.toLowerCase().indexOf(q) >= 0; }).forEach(function (x) {
+        // v106: sense accents ni majúscules i per paraules («tania vila» → Tània Vilajosana)
+        var nrm = function (z) { return String(z || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+        var q = nrm(cerca.value.trim()), w = q.split(/\s+/).filter(Boolean);
+        r.llista.filter(function (x) { var n = nrm(x.nom); return !w.length || w.every(function (p) { return n.indexOf(p) >= 0; }); }).forEach(function (x) {
           llista.appendChild(el("button", { type: "button", role: "option", class: "tm-op" + (x.id === actual ? " on" : ""),
             onclick: function () { estat.tecSel = x.id; estat.tecObr = false; if (recarregaTec) recarregaTec(); } },
             [el("span", { text: x.nom }), x.meu ? el("span", { class: "tm-op-n", text: t("tecMeu") }) : null]));
