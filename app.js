@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "108";
+var VERSIO_APP = "109";
 (function () {
   "use strict";
 
@@ -3483,7 +3483,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
         var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
         var out = c.toDataURL("image/jpeg", q);
-        while (out.length > 2000000 && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+        while (out.length > (max > 1000 ? 3800000 : 190000) && q > 0.4) { q -= 0.08; out = c.toDataURL("image/jpeg", q); }
         ok(out);
       };
       im.onerror = ko;
@@ -3502,7 +3502,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       err.textContent = ""; prev.textContent = t("foPreparant"); prev.className = "fo-prev buit";
       var rd = new FileReader();
       rd.onload = function () {
-        Promise.all([foRedueix(rd.result, 1600, 0.82), foRedueix(rd.result, 480, 0.7)]).then(function (a) {
+        Promise.all([foRedueix(rd.result, 2048, 0.88), foRedueix(rd.result, 720, 0.8)]).then(function (a) {
           sel.img = a[0]; sel.mini = a[1];
           prev.textContent = ""; prev.className = "fo-prev"; prev.style.backgroundImage = "url(" + a[1] + ")";
         }).catch(function () { prev.textContent = "📷"; err.textContent = terr("dades"); });
@@ -3614,6 +3614,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         crida("fotoRevisar", { token: estat.token, id: f.id, op: "esborrar" }).then(function (x) { if (x.ok) carrega(); else err.textContent = terr(x.error); });
       } });
       var mini = foImatge(f.mini, "fo-mini fo-rev-img");
+      crida("fotoVeure", { token: estat.token, id: f.id }).then(function (x) { if (x && x.ok && x.img) mini.style.backgroundImage = "url(data:image/jpeg;base64," + x.img + ")"; });   // v109
       mini.addEventListener("click", function () { obreFoto({ id: f.id, mini: f.mini, peu: f.peu, autor: f.autor, data: f.data, vis: f.vis, meva: true }, { admin: false }); });
       pintaVis(); pintaSurten();
       return el("div", { class: "caixa fo-targ" }, [
