@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "109";
+var VERSIO_APP = "110";
 (function () {
   "use strict";
 
@@ -3353,6 +3353,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     foNoDrets: "⚠️ {n} no ha autoritzat el dret d'imatge", foNoDretsTot: "No es pot publicar: hi surt algú sense autorització. Retalla la foto o no la publiquis.", foDretOk: "autoritzat",
     foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motiu (opcional, només el veu l'equip tècnic):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca qui hi surt (o «No hi surt ningú identificable»).",
     foPublicades: "Publicades a l'àlbum: {n}. Per treure'n una, obre-la a l'àlbum.", foTancar: "Tancar",
+    foMTit: "Per què no es publica?", foM_ofensiva: "🚫 Ofensiva o insultant", foM_permis: "🙅 Hi surt algú sense permís", foM_club: "🏊 No és una activitat del club",
+    foM_adequada: "👕 Poc adequada (vestidor, roba, postura…)", foM_dades: "🔒 Es veuen dades personals", foM_qualitat: "📷 Borrosa o repetida", foM_altre: "✏️ Altre",
+    foMAltreTxt: "Escriu el motiu…", foMAltreFalta: "Escriu el motiu.", foMTria: "Tria un motiu.", foMExplicar: "Explicar el motiu a qui l'ha pujat (li arribarà un avís)",
+    foNoConf: "No publicar", foMotiuEt: "Motiu:",
     foRevMenu: "Fotos per revisar", foNoves: "{n} fotos noves a l'àlbum", foNova1: "1 foto nova a l'àlbum", foVeure: "Veure les fotos" });
   Object.assign(T.es, { fotos: "Fotos", foTit: "📷 Fotos del club", foTxt: "Fotos de actividades del club. Solo se ven dentro de la app y no se pueden descargar.",
     foPujar: "➕ Subir una foto", foRevisar: "🛡️ Por revisar", foBuit: "Todavía no hay ninguna foto. ¡Pronto habrá! 📸", foMes: "Ver más",
@@ -3368,6 +3372,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     foNoDrets: "⚠️ {n} no ha autorizado el derecho de imagen", foNoDretsTot: "No se puede publicar: sale alguien sin autorización. Recorta la foto o no la publiques.", foDretOk: "autorizado",
     foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motivo (opcional, solo lo ve el equipo técnico):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca quién sale (o «No sale nadie identificable»).",
     foPublicades: "Publicadas en el álbum: {n}. Para quitar una, ábrela en el álbum.", foTancar: "Cerrar",
+    foMTit: "¿Por qué no se publica?", foM_ofensiva: "🚫 Ofensiva o insultante", foM_permis: "🙅 Sale alguien sin permiso", foM_club: "🏊 No es una actividad del club",
+    foM_adequada: "👕 Poco adecuada (vestuario, ropa, postura…)", foM_dades: "🔒 Se ven datos personales", foM_qualitat: "📷 Borrosa o repetida", foM_altre: "✏️ Otro",
+    foMAltreTxt: "Escribe el motivo…", foMAltreFalta: "Escribe el motivo.", foMTria: "Elige un motivo.", foMExplicar: "Explicar el motivo a quien la ha subido (le llegará un aviso)",
+    foNoConf: "No publicar", foMotiuEt: "Motivo:",
     foRevMenu: "Fotos por revisar", foNoves: "{n} fotos nuevas en el álbum", foNova1: "1 foto nueva en el álbum", foVeure: "Ver las fotos" });
   Object.assign(T.ca.errors, { massa_gran: "La foto és massa gran. Prova'n una altra.", massa_fotos: "Avui ja has pujat moltes fotos. Torna-ho a provar demà.", drets: "Hi surt algú sense autorització d'imatge.", falta_surten: "Marca qui hi surt." });
   Object.assign(T.es.errors, { massa_gran: "La foto es demasiado grande. Prueba con otra.", massa_fotos: "Hoy ya has subido muchas fotos. Vuelve a probarlo mañana.", drets: "Sale alguien sin autorización de imagen.", falta_surten: "Marca quién sale." });
@@ -3424,6 +3432,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         cont.appendChild(el("div", { class: "fo-meves" }, r.meves.map(function (m) {
           return el("div", { class: "fo-meva" }, [foImatge(m.mini, "fo-mini petita"),
             el("div", {}, [el("div", { text: t(m.estat === "REBUTJADA" ? "foERebut" : (m.estat === "AVISADA" ? "foEAvis" : "foEPend")) }),
+              m.motiu ? el("div", { class: "fo-motiu-txt", text: t("foMotiuEt") + " " + (m.motiu.indexOf("altre:") === 0 ? m.motiu.slice(6) : t("foM_" + m.motiu)) }) : null,
               el("div", { class: "gris", text: m.data + " · " + foVisTxt(m.vis) })])]);
         })));
       }
@@ -3605,10 +3614,39 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
           err.textContent = x.error === "drets" ? t("foNoDretsTot") + " (" + (x.noms || []).join(", ") + ")" : terr(x.error);
         });
       });
-      var bNo = el("button", { type: "button", class: "btn3", text: t("foNoPublicar"), onclick: function () {
-        var motiu = window.prompt(t("foMotiu"), ""); if (motiu === null) return;
-        crida("fotoRevisar", { token: estat.token, id: f.id, op: "rebutjar", motiu: motiu }).then(function (x) { if (x.ok) carrega(); else err.textContent = terr(x.error); });
-      } });
+      // v110 · Motius per no publicar: opcions a triar (només s'escriu si és «Altre»)
+      var zonaNo = el("div", { class: "fo-no amagat" });
+      var bNo = el("button", { type: "button", class: "btn3", text: t("foNoPublicar"), onclick: function () { zonaNo.className = "fo-no"; bNo.className = "amagat"; } });
+      (function () {
+        var mt = { k: "", explicar: true };
+        var ops = el("div", { class: "fo-motius" });
+        var txt = el("input", { type: "text", maxlength: "140", class: "tec-cerca amagat", placeholder: t("foMAltreTxt"), "aria-label": t("foMAltreTxt") });
+        var chkE = el("input", { type: "checkbox", id: "fo-e-" + f.id }); chkE.checked = true;
+        chkE.addEventListener("change", function () { mt.explicar = chkE.checked; });
+        var errNo = el("div", { class: "err", role: "alert" });
+        function pintaOps() {
+          ops.textContent = "";
+          ["ofensiva", "permis", "club", "adequada", "dades", "qualitat", "altre"].forEach(function (k) {
+            ops.appendChild(el("button", { type: "button", class: "fo-motiu" + (mt.k === k ? " on" : ""), "aria-pressed": mt.k === k ? "true" : "false", text: t("foM_" + k),
+              onclick: function () { mt.k = k; txt.className = "tec-cerca" + (k === "altre" ? "" : " amagat"); if (k === "altre") txt.focus(); pintaOps(); } }));
+          });
+        }
+        pintaOps();
+        var bConf = el("button", { type: "button", class: "btn fo-btn-no", text: t("foNoConf") });
+        bConf.addEventListener("click", function () {
+          if (!mt.k) { errNo.textContent = t("foMTria"); return; }
+          if (mt.k === "altre" && !txt.value.trim()) { errNo.textContent = t("foMAltreFalta"); return; }
+          bConf.disabled = true; errNo.textContent = "";
+          crida("fotoRevisar", { token: estat.token, id: f.id, op: "rebutjar", motiu: mt.k, text: mt.k === "altre" ? txt.value : "", explicar: mt.explicar }).then(function (x) {
+            if (x.ok) carrega(); else { bConf.disabled = false; errNo.textContent = terr(x.error); }
+          });
+        });
+        [el("h3", { class: "q-h", text: t("foMTit") }), ops, txt,
+         el("label", { class: "fo-chk", for: "fo-e-" + f.id }, [chkE, el("span", { text: t("foMExplicar") })]),
+         errNo, bConf,
+         el("button", { type: "button", class: "btn2", text: t("cancel"), onclick: function () { zonaNo.className = "fo-no amagat"; bNo.className = "btn3"; } })
+        ].forEach(function (n) { zonaNo.appendChild(n); });
+      })();
       var bEsb = el("button", { type: "button", class: "btn2", text: t("foEsborrar"), onclick: function () {
         if (!window.confirm(t("foEsbQ"))) return;
         crida("fotoRevisar", { token: estat.token, id: f.id, op: "esborrar" }).then(function (x) { if (x.ok) carrega(); else err.textContent = terr(x.error); });
@@ -3625,7 +3663,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("h3", { class: "q-h", text: t("foQui") }), zonaVis,
         el("h3", { class: "q-h", text: t("foSurten") }), zonaSurten, cerca, res,
         el("label", { class: "fo-chk", for: "fo-n-" + f.id }, [chk, el("span", { text: t("foNingu") })]),
-        avisDrets, err, bPub, bNo, bEsb]);
+        avisDrets, err, bPub, bNo, zonaNo, bEsb]);
     }
     carrega();
   }

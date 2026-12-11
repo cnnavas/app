@@ -703,3 +703,12 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .fo-noves h2{margin:0;font-size:17px}
 .fo-noves-m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .fo-noves.amagat{display:none}
+
+/* v110 · motius per no publicar */
+.fo-no{display:flex;flex-direction:column;gap:8px;border:2px solid #7A1F1F;border-radius:12px;padding:10px}
+.fo-no.amagat{display:none}
+.fo-motius{display:flex;flex-direction:column;gap:6px}
+.fo-motiu{text-align:left;border:1px solid #3A3A3A;border-radius:10px;background:#111;color:#fff;padding:10px;font-size:14px;font-weight:700}
+.fo-motiu.on{border-color:#F1C332;background:#2A2410}
+.fo-btn-no{background:#B3261E;color:#fff}
+.fo-motiu-txt{color:#FF8787;font-size:13px;font-weight:700}
