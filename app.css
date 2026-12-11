@@ -660,3 +660,37 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .mon-gran b{display:block;font-size:19px;font-weight:900}
 .mon-gran small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
 .mc-rec{text-align:left;color:#F1C332;padding:0;min-height:36px}
+
+/* v107 · Fotos */
+.fo{display:flex;flex-direction:column;gap:10px}
+.fo-txt{margin:0;font-size:13px}
+.fo-bts{display:flex;flex-direction:column;gap:8px}
+.fo-graella{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.fo-mini{aspect-ratio:1/1;background:#222 center/cover no-repeat;border-radius:6px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.fo-mini.petita{width:64px;height:64px;flex:none}
+.fo-meves{display:flex;flex-direction:column;gap:8px}
+.fo-meva{display:flex;gap:10px;align-items:center;font-size:14px}
+.fo-capa{justify-content:center;align-items:center;background:#000}
+.fo-visor{width:100%;max-width:640px;max-height:100vh;overflow:auto;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+.fo-gran{width:100%;height:62vh;background:#000 center/contain no-repeat;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fo-peu{font-size:15px;font-weight:700;color:#fff}
+.fo-info{font-size:13px}
+.fo-avisa{color:#FF8787}
+.fo-prev{width:100%;aspect-ratio:4/3;border-radius:12px;background:#1C1C1C center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-size:40px;color:#777}
+.fo-prev.buit{font-size:15px;border:2px dashed #3A3A3A}
+.amagat{display:none}
+.camp{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.camp input{min-height:46px;border-radius:12px;border:2px solid #3A3A3A;background:#1C1C1C;color:#fff;font:inherit;padding:0 12px}
+.fo-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.fo-chk input{width:22px;height:22px;flex:none;margin-top:1px}
+.fo-rev{display:flex;flex-direction:column;gap:12px}
+.fo-targ .fo-rev-img{width:100%;aspect-ratio:4/3;background-size:contain;background-color:#000}
+.fo-surten{display:flex;flex-wrap:wrap;gap:6px}
+.fo-pers{border:0;border-radius:999px;padding:8px 12px;background:#244D2A;color:#fff;font-size:14px;font-weight:700}
+.fo-pers.no{background:#7A1F1F}
+.fo-res{display:flex;flex-direction:column;gap:4px}
+.fo-pers-op{text-align:left;border:1px solid #3A3A3A;border-radius:10px;background:#111;color:#fff;padding:10px;font-size:14px}
+.fo-pers-op.no{border-color:#7A1F1F;color:#FF8787}
+.fo-vermell{color:#fff;background:#B3261E;border-radius:10px;padding:8px 10px;font-weight:800;font-size:14px}
+.fo-vermell.petit{font-weight:600;font-size:13px;background:#5A1212}
+.btn:disabled{opacity:.45}

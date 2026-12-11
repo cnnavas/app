@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "106";
+var VERSIO_APP = "107";
 (function () {
   "use strict";
 
@@ -319,7 +319,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     idioma: llegeix("idioma") || ((navigator.language || "ca").slice(0, 2) === "es" ? "es" : "ca"),
     token: llegeix("token"),
     inici: null,
-    pestanya: (function () { try { var q = new URLSearchParams(location.search).get("p"); return ["avui", "setmana", "calendari", "temps", "equip", "wmeu", "assistencia", "botiga", "polar"].indexOf(q) >= 0 ? q : "avui"; } catch (e) { return "avui"; } })(),
+    pestanya: (function () { try { var q = new URLSearchParams(location.search).get("p"); return ["avui", "setmana", "calendari", "temps", "equip", "wmeu", "assistencia", "botiga", "polar", "fotos"].indexOf(q) >= 0 ? q : "avui"; } catch (e) { return "avui"; } })(),
     offline: false,
     veureCom: null
   };
@@ -960,6 +960,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     } else if (pes === "reunions" && (estatModul("reunions") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("reunions") !== "no"))) {
       if (estatModul("reunions") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaReunions());
+    } else if (pes === "fotos" && (estatModul("fotos") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("fotos") !== "no"))) {   // v107
+      if (estatModul("fotos") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
+      cos.appendChild(vistaFotos());
     } else if (pes === "assistencia" && (estatModul("assistencia") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("assistencia") !== "no"))) {
       if (estatModul("assistencia") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaAssistencia());
@@ -3010,6 +3013,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       veuWmeu(dades() || {}) ? item("📈", t("wmTit"), function () { estat.pestanya = "wmeu"; apunta("wmeu"); pantallaApp(); }) : null,
       veuPolar(dades() || {}) ? item("❤️", t("plTit"), function () { estat.pestanya = "polar"; apunta("polar"); pantallaApp(); }) : null,
       modul("botiga", "🛍️", t("botiga")),
+      (dades() && dades().moduls && dades().moduls.fotos) ? modul("fotos", "📷", t("fotos")) : null,   // v107
       (dades() || {}).eixUrl && !estat.veureCom ? item("🏊", t("eixTit"), pantallaEix) : null,
       modul("wmaster", "🧘", t("wmaster")),
       modul("quedades", "🍽️", t("quedades")),
@@ -3322,6 +3326,278 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     fills.push(el("button", { type: "button", class: "btn2 mc-rec", text: t("rcVeure"), onclick: pantallaRecords }));
     return el("div", { class: "caixa mc" }, fills);
   }
+
+  // ===================== v107 · FOTOS (àlbum del club) =====================
+  Object.assign(T.ca, { fotos: "Fotos", foTit: "📷 Fotos del club", foTxt: "Fotos d'activitats del club. Només es veuen dins l'app i no es poden descarregar.",
+    foPujar: "➕ Pujar una foto", foRevisar: "🛡️ Per revisar", foBuit: "Encara no hi ha cap foto. Aviat n'hi haurà! 📸", foMes: "Veure'n més",
+    foMeves: "Les teves fotos", foEPend: "⏳ Pendent de revisió", foERebut: "❌ No s'ha publicat", foEAvis: "⚠️ En revisió", foVisG: "🔵 Només grans", foVisT: "🟢 Tot el club", foVisP: "🟡 Només petits",
+    foVisGTxt: "La veuran només els nedadors grans (i l'equip tècnic).", foVisTTxt: "La veuran també les famílies (grans i petits).", foVisPTxt: "La veuran les famílies dels petits.",
+    foAvisar: "⚠️ Avisar d'aquesta foto", foAvisarQ: "Vols avisar els entrenadors d'aquesta foto? S'amagarà fins que la revisin.", foAvisat: "Gràcies. La foto s'ha amagat i els entrenadors la revisaran.",
+    foTreure: "Treure de l'àlbum (tornar a revisió)", foEsborrar: "🗑️ Esborrar la foto", foEsbQ: "Segur que vols esborrar aquesta foto? No es pot desfer.",
+    foTriar: "📷 Triar o fer una foto", foPeu: "Peu de foto (opcional)", foPeuEx: "Ex.: Trofeu de Nadal a Navàs", foQui: "Qui la pot veure?",
+    foAcord: "Totes les persones que hi surten estan d'acord que es publiqui", foNormes: "Només fotos d'activitats del club. Un entrenador la revisarà abans de publicar-la i comprovarà els drets d'imatge.",
+    foEnviar: "Enviar per revisar", foEnviant: "Enviant…", foPreparant: "Preparant la foto…", foEnviada: "Enviada ✅ Un entrenador la revisarà abans de publicar-la.", foFaltaFoto: "Tria una foto.", foFaltaAcord: "Cal marcar que tothom qui hi surt hi està d'acord.",
+    foRevTit: "🛡️ Fotos per revisar", foRevBuit: "No hi ha cap foto per revisar. ✅", foRevTxt: "Marca qui surt a cada foto. Si algú no té autoritzat el dret d'imatge, no es pot publicar.",
+    foDe: "De", foAvisada: "⚠️ Avisada per {n} persona/es", foSurten: "Qui hi surt?", foCerca: "Cerca per nom…", foNingu: "No hi surt ningú identificable (esquena, de lluny…)",
+    foNoDrets: "⚠️ {n} no ha autoritzat el dret d'imatge", foNoDretsTot: "No es pot publicar: hi surt algú sense autorització. Retalla la foto o no la publiquis.", foDretOk: "autoritzat",
+    foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motiu (opcional, només el veu l'equip tècnic):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca qui hi surt (o «No hi surt ningú identificable»).",
+    foPublicades: "Publicades a l'àlbum: {n}. Per treure'n una, obre-la a l'àlbum.", foTancar: "Tancar" });
+  Object.assign(T.es, { fotos: "Fotos", foTit: "📷 Fotos del club", foTxt: "Fotos de actividades del club. Solo se ven dentro de la app y no se pueden descargar.",
+    foPujar: "➕ Subir una foto", foRevisar: "🛡️ Por revisar", foBuit: "Todavía no hay ninguna foto. ¡Pronto habrá! 📸", foMes: "Ver más",
+    foMeves: "Tus fotos", foEPend: "⏳ Pendiente de revisión", foERebut: "❌ No se ha publicado", foEAvis: "⚠️ En revisión", foVisG: "🔵 Solo grandes", foVisT: "🟢 Todo el club", foVisP: "🟡 Solo pequeños",
+    foVisGTxt: "La verán solo los nadadores grandes (y el equipo técnico).", foVisTTxt: "La verán también las familias (grandes y pequeños).", foVisPTxt: "La verán las familias de los pequeños.",
+    foAvisar: "⚠️ Avisar de esta foto", foAvisarQ: "¿Quieres avisar a los entrenadores de esta foto? Se ocultará hasta que la revisen.", foAvisat: "Gracias. La foto se ha ocultado y los entrenadores la revisarán.",
+    foTreure: "Quitar del álbum (volver a revisión)", foEsborrar: "🗑️ Borrar la foto", foEsbQ: "¿Seguro que quieres borrar esta foto? No se puede deshacer.",
+    foTriar: "📷 Elegir o hacer una foto", foPeu: "Pie de foto (opcional)", foPeuEx: "Ej.: Trofeo de Navidad en Navàs", foQui: "¿Quién la puede ver?",
+    foAcord: "Todas las personas que salen están de acuerdo en que se publique", foNormes: "Solo fotos de actividades del club. Un entrenador la revisará antes de publicarla y comprobará los derechos de imagen.",
+    foEnviar: "Enviar para revisar", foEnviant: "Enviando…", foPreparant: "Preparando la foto…", foEnviada: "Enviada ✅ Un entrenador la revisará antes de publicarla.", foFaltaFoto: "Elige una foto.", foFaltaAcord: "Hay que marcar que todos los que salen están de acuerdo.",
+    foRevTit: "🛡️ Fotos por revisar", foRevBuit: "No hay ninguna foto por revisar. ✅", foRevTxt: "Marca quién sale en cada foto. Si alguien no tiene autorizado el derecho de imagen, no se puede publicar.",
+    foDe: "De", foAvisada: "⚠️ Avisada por {n} persona/s", foSurten: "¿Quién sale?", foCerca: "Busca por nombre…", foNingu: "No sale nadie identificable (de espaldas, de lejos…)",
+    foNoDrets: "⚠️ {n} no ha autorizado el derecho de imagen", foNoDretsTot: "No se puede publicar: sale alguien sin autorización. Recorta la foto o no la publiques.", foDretOk: "autorizado",
+    foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motivo (opcional, solo lo ve el equipo técnico):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca quién sale (o «No sale nadie identificable»).",
+    foPublicades: "Publicadas en el álbum: {n}. Para quitar una, ábrela en el álbum.", foTancar: "Cerrar" });
+  Object.assign(T.ca.errors, { massa_gran: "La foto és massa gran. Prova'n una altra.", massa_fotos: "Avui ja has pujat moltes fotos. Torna-ho a provar demà.", drets: "Hi surt algú sense autorització d'imatge.", falta_surten: "Marca qui hi surt." });
+  Object.assign(T.es.errors, { massa_gran: "La foto es demasiado grande. Prueba con otra.", massa_fotos: "Hoy ya has subido muchas fotos. Vuelve a probarlo mañana.", drets: "Sale alguien sin autorización de imagen.", falta_surten: "Marca quién sale." });
+
+  function foVisTxt(v) { return t(v === "TOTS" ? "foVisT" : (v === "PETITS" ? "foVisP" : "foVisG")); }
+  // La foto es pinta com a fons d'un div (no és una <img>): no surt l'opció «Desar la imatge» en mantenir-la premuda
+  function foImatge(b64, cls) {
+    var d = el("div", { class: cls || "fo-mini", role: "img", "aria-label": "Foto" });
+    if (b64) d.style.backgroundImage = "url(data:image/jpeg;base64," + b64 + ")";
+    d.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    return d;
+  }
+
+  function vistaFotos() {
+    var cont = el("div", { class: "fo" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    var vc = estat.veureCom ? estat.veureCom.id : null;
+    var llista = [], des = 0;
+    function carrega(mes) {
+      crida("fotos", { token: estat.token, veureCom: vc, des: mes ? des : 0 }).then(function (r) {
+        if (estat.pestanya !== "fotos" || !cont.isConnected) return;
+        if (!r || !r.ok) { cont.textContent = ""; cont.appendChild(el("div", { class: "caixa gris", text: terr((r && r.error) || "xarxa") })); return; }
+        llista = mes ? llista.concat(r.fotos) : r.fotos; des = llista.length;
+        dibuixa(r);
+      });
+    }
+    function dibuixa(r) {
+      cont.textContent = "";
+      cont.appendChild(el("h1", { class: "re-h1", text: t("foTit") }));
+      cont.appendChild(el("p", { class: "gris fo-txt", text: t("foTxt") }));
+      var bts = [];
+      if (r.admin) bts.push(el("button", { type: "button", class: "btn3" + (r.pend ? " on" : ""), text: t("foRevisar") + (r.pend ? " (" + r.pend + ")" : ""), onclick: pantallaFotosRevisar }));
+      if (r.potPujar) bts.push(el("button", { type: "button", class: "btn", text: t("foPujar"), onclick: function () { pantallaFotoPujar(r.opcions); } }));
+      if (bts.length) cont.appendChild(el("div", { class: "fo-bts" }, bts));
+      if ((r.meves || []).length) {
+        cont.appendChild(el("h3", { class: "q-h", text: t("foMeves") }));
+        cont.appendChild(el("div", { class: "fo-meves" }, r.meves.map(function (m) {
+          return el("div", { class: "fo-meva" }, [foImatge(m.mini, "fo-mini petita"),
+            el("div", {}, [el("div", { text: t(m.estat === "REBUTJADA" ? "foERebut" : (m.estat === "AVISADA" ? "foEAvis" : "foEPend")) }),
+              el("div", { class: "gris", text: m.data + " · " + foVisTxt(m.vis) })])]);
+        })));
+      }
+      if (!llista.length) { cont.appendChild(el("div", { class: "caixa gris", text: t("foBuit") })); return; }
+      cont.appendChild(el("div", { class: "fo-graella" }, llista.map(function (f) {
+        var m = foImatge(f.mini);
+        m.setAttribute("tabindex", "0");
+        m.addEventListener("click", function () { obreFoto(f, r); });
+        return m;
+      })));
+      if (r.mes) cont.appendChild(el("button", { type: "button", class: "btn3", text: t("foMes"), onclick: function () { carrega(true); } }));
+    }
+    carrega(false);
+    return cont;
+  }
+
+  function obreFoto(f, r) {
+    var capa, gran = foImatge(f.mini, "fo-gran");
+    function tanca() { if (capa && capa.parentNode) capa.parentNode.removeChild(capa); }
+    var err = el("div", { class: "err", role: "alert" });
+    var accions = [];
+    if (!estat.veureCom && !f.meva) {
+      var seg = false, bA = el("button", { type: "button", class: "btn2 fo-avisa", text: t("foAvisar") });
+      bA.addEventListener("click", function () {
+        if (!seg) { seg = true; bA.textContent = t("foAvisarQ"); return; }
+        crida("fotoAvisar", { token: estat.token, id: f.id }).then(function (x) { if (x.ok) { tanca(); window.alert(t("foAvisat")); estat.pestanya = "fotos"; pantallaApp(); } else err.textContent = terr(x.error); });
+      });
+      accions.push(bA);
+    }
+    if (r.admin && !estat.veureCom) {
+      accions.push(el("button", { type: "button", class: "btn3", text: t("foTreure"), onclick: function () {
+        crida("fotoRevisar", { token: estat.token, id: f.id, op: "treure" }).then(function (x) { if (x.ok) { tanca(); pantallaApp(); } else err.textContent = terr(x.error); });
+      } }));
+      accions.push(el("button", { type: "button", class: "btn2", text: t("foEsborrar"), onclick: function () {
+        if (!window.confirm(t("foEsbQ"))) return;
+        crida("fotoRevisar", { token: estat.token, id: f.id, op: "esborrar" }).then(function (x) { if (x.ok) { tanca(); pantallaApp(); } else err.textContent = terr(x.error); });
+      } }));
+    }
+    var panell = el("div", { class: "fo-visor", role: "dialog", "aria-label": "Foto" }, [
+      gran,
+      f.peu ? el("div", { class: "fo-peu", text: f.peu }) : null,
+      el("div", { class: "gris fo-info", text: [f.autor, f.data, f.vis ? foVisTxt(f.vis) : ""].filter(Boolean).join(" · ") }),
+      err].concat(accions, [el("button", { type: "button", class: "btn", text: t("foTancar"), onclick: tanca })]));
+    capa = el("div", { class: "menu fo-capa", onclick: function (e) { if (e.target === capa) tanca(); } }, [panell]);
+    document.body.appendChild(capa);
+    crida("fotoVeure", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, id: f.id }).then(function (x) {
+      if (x && x.ok && x.img) gran.style.backgroundImage = "url(data:image/jpeg;base64," + x.img + ")";
+    });
+  }
+
+  // Redueix la foto al mòbil abans d'enviar-la (màx. 1600 px; miniatura 480 px)
+  function foRedueix(dataUrl, max, q) {
+    return new Promise(function (ok, ko) {
+      var im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        var out = c.toDataURL("image/jpeg", q);
+        while (out.length > 2000000 && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+        ok(out);
+      };
+      im.onerror = ko;
+      im.src = dataUrl;
+    });
+  }
+
+  function pantallaFotoPujar(opcions) {
+    var sel = { vis: "GRANS", img: "", mini: "", acord: false };
+    var err = el("div", { class: "err", role: "alert" });
+    var prev = el("div", { class: "fo-prev buit", text: "📷" });
+    var input = el("input", { type: "file", accept: "image/*", class: "amagat", "aria-label": t("foTriar") });
+    var bTria = el("button", { type: "button", class: "btn3", text: t("foTriar"), onclick: function () { input.click(); } });
+    input.addEventListener("change", function () {
+      var fi = input.files && input.files[0]; if (!fi) return;
+      err.textContent = ""; prev.textContent = t("foPreparant"); prev.className = "fo-prev buit";
+      var rd = new FileReader();
+      rd.onload = function () {
+        Promise.all([foRedueix(rd.result, 1600, 0.82), foRedueix(rd.result, 480, 0.7)]).then(function (a) {
+          sel.img = a[0]; sel.mini = a[1];
+          prev.textContent = ""; prev.className = "fo-prev"; prev.style.backgroundImage = "url(" + a[1] + ")";
+        }).catch(function () { prev.textContent = "📷"; err.textContent = terr("dades"); });
+      };
+      rd.readAsDataURL(fi);
+    });
+    var peu = el("input", { type: "text", maxlength: "140", placeholder: t("foPeuEx"), "aria-label": t("foPeu") });
+    var visZona = el("div");
+    function pintaVis() {
+      visZona.textContent = "";
+      visZona.appendChild(el("div", { class: "rc-xips" }, opcions.map(function (v) {
+        return el("button", { type: "button", class: "xip" + (sel.vis === v ? " on" : ""), text: foVisTxt(v), onclick: function () { sel.vis = v; pintaVis(); } });
+      })));
+      visZona.appendChild(el("div", { class: "gris", text: t(sel.vis === "TOTS" ? "foVisTTxt" : (sel.vis === "PETITS" ? "foVisPTxt" : "foVisGTxt")) }));
+    }
+    pintaVis();
+    var chk = el("input", { type: "checkbox", id: "fo-acord" });
+    chk.addEventListener("change", function () { sel.acord = chk.checked; });
+    var bEnv = el("button", { type: "button", class: "btn", text: t("foEnviar") });
+    bEnv.addEventListener("click", function () {
+      if (!sel.img) { err.textContent = t("foFaltaFoto"); return; }
+      if (!sel.acord) { err.textContent = t("foFaltaAcord"); return; }
+      bEnv.disabled = true; bEnv.textContent = t("foEnviant"); err.textContent = "";
+      crida("fotoPujar", { token: estat.token, img: sel.img, mini: sel.mini, vis: sel.vis, peu: peu.value }).then(function (r) {
+        if (r.ok) { pantallaSimple(t("foTit"), [el("div", { class: "caixa", text: t("foEnviada") })]); return; }
+        bEnv.disabled = false; bEnv.textContent = t("foEnviar"); err.textContent = terr(r.error);
+      });
+    });
+    pinta(el("div", { class: "pant" }, [
+      el("div", { class: "mig" }, [el("h1", { text: t("foPujar") }), prev, input, bTria,
+        el("label", { class: "camp" }, [el("span", { text: t("foPeu") }), peu]),
+        el("h3", { class: "q-h", text: t("foQui") }), visZona,
+        el("div", { class: "caixa gris", text: t("foNormes") }),
+        el("label", { class: "fo-chk", for: "fo-acord" }, [chk, el("span", { text: t("foAcord") })]),
+        err, bEnv]),
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "fotos"; pantallaApp(); } })])
+    ]));
+  }
+
+  function pantallaFotosRevisar() {
+    var cos = el("div", { class: "fo-rev" }, [el("div", { class: "carrega", text: t("carregant") })]);
+    pinta(el("div", { class: "pant" }, [el("div", { class: "mig" }, [el("h1", { text: t("foRevTit") }), cos]),
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "fotos"; pantallaApp(); } })])]));
+    var nrm = function (z) { return String(z || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+    function carrega() {
+      crida("fotosPendents", { token: estat.token }).then(function (r) {
+        cos.textContent = "";
+        if (!r || !r.ok) { cos.appendChild(el("div", { class: "caixa gris", text: terr((r && r.error) || "xarxa") })); return; }
+        cos.appendChild(el("p", { class: "gris", text: t("foRevTxt") }));
+        if (r.errDrets) cos.appendChild(el("div", { class: "caixa fo-vermell", text: r.errDrets }));
+        if (!r.fotos.length) cos.appendChild(el("div", { class: "caixa gris", text: t("foRevBuit") }));
+        var perCodi = {}; r.persones.forEach(function (p) { perCodi[p.codi] = p; });
+        r.fotos.forEach(function (f) { cos.appendChild(targeta(f, r, perCodi)); });
+        cos.appendChild(el("div", { class: "gris fo-txt", text: t("foPublicades").replace("{n}", r.publicades) }));
+      });
+    }
+    function targeta(f, r, perCodi) {
+      var s = { vis: f.vis, surten: (f.surten || []).filter(function (c) { return perCodi[c]; }), ningu: false };
+      var err = el("div", { class: "err", role: "alert" });
+      var zonaVis = el("div"), zonaSurten = el("div", { class: "fo-surten" }), avisDrets = el("div");
+      var bPub = el("button", { type: "button", class: "btn", text: t("foPublicar") });
+      function pintaVis() {
+        zonaVis.textContent = "";
+        zonaVis.appendChild(el("div", { class: "rc-xips" }, ["GRANS", "TOTS", "PETITS"].map(function (v) {
+          return el("button", { type: "button", class: "xip" + (s.vis === v ? " on" : ""), text: foVisTxt(v), onclick: function () { s.vis = v; pintaVis(); } });
+        })));
+      }
+      function pintaSurten() {
+        zonaSurten.textContent = ""; avisDrets.textContent = "";
+        var dolents = [];
+        s.surten.forEach(function (c) {
+          var p = perCodi[c]; if (!p) return;
+          if (!p.ok) dolents.push(p.nom);
+          zonaSurten.appendChild(el("button", { type: "button", class: "fo-pers" + (p.ok ? "" : " no"), title: "✕",
+            text: (p.ok ? "✅ " : "⛔ ") + p.nom + "  ✕", onclick: function () { s.surten = s.surten.filter(function (x) { return x !== c; }); pintaSurten(); } }));
+        });
+        dolents.forEach(function (n) { avisDrets.appendChild(el("div", { class: "fo-vermell", text: t("foNoDrets").replace("{n}", n) })); });
+        if (dolents.length) avisDrets.appendChild(el("div", { class: "fo-vermell petit", text: t("foNoDretsTot") }));
+        bPub.disabled = !!dolents.length || (!s.surten.length && !s.ningu);
+      }
+      var cerca = el("input", { type: "search", class: "tec-cerca", placeholder: t("foCerca"), "aria-label": t("foCerca") });
+      var res = el("div", { class: "fo-res" });
+      cerca.addEventListener("input", function () {
+        res.textContent = "";
+        var ps = nrm(cerca.value).split(/\s+/).filter(Boolean); if (!ps.length) return;
+        r.persones.filter(function (p) { var n = " " + nrm(p.nom); return s.surten.indexOf(p.codi) < 0 && ps.every(function (w) { return n.indexOf(" " + w) >= 0; }); })
+          .slice(0, 8).forEach(function (p) {
+            res.appendChild(el("button", { type: "button", class: "fo-pers-op" + (p.ok ? "" : " no"), text: (p.ok ? "✅ " : "⛔ ") + p.nom + (p.ok ? "" : " · " + t("foNoDrets").replace("⚠️ ", "").replace("{n} ", "")),
+              onclick: function () { s.surten.push(p.codi); s.ningu = false; chk.checked = false; cerca.value = ""; res.textContent = ""; pintaSurten(); } }));
+          });
+      });
+      var chk = el("input", { type: "checkbox", id: "fo-n-" + f.id });
+      chk.addEventListener("change", function () { s.ningu = chk.checked; pintaSurten(); });
+      bPub.addEventListener("click", function () {
+        if (!s.surten.length && !s.ningu) { err.textContent = t("foFaltaSurten"); return; }
+        bPub.disabled = true; err.textContent = "";
+        crida("fotoRevisar", { token: estat.token, id: f.id, op: "publicar", vis: s.vis, surten: s.surten, ningu: s.ningu }).then(function (x) {
+          if (x.ok) { carrega(); return; }
+          bPub.disabled = false;
+          err.textContent = x.error === "drets" ? t("foNoDretsTot") + " (" + (x.noms || []).join(", ") + ")" : terr(x.error);
+        });
+      });
+      var bNo = el("button", { type: "button", class: "btn3", text: t("foNoPublicar"), onclick: function () {
+        var motiu = window.prompt(t("foMotiu"), ""); if (motiu === null) return;
+        crida("fotoRevisar", { token: estat.token, id: f.id, op: "rebutjar", motiu: motiu }).then(function (x) { if (x.ok) carrega(); else err.textContent = terr(x.error); });
+      } });
+      var bEsb = el("button", { type: "button", class: "btn2", text: t("foEsborrar"), onclick: function () {
+        if (!window.confirm(t("foEsbQ"))) return;
+        crida("fotoRevisar", { token: estat.token, id: f.id, op: "esborrar" }).then(function (x) { if (x.ok) carrega(); else err.textContent = terr(x.error); });
+      } });
+      var mini = foImatge(f.mini, "fo-mini fo-rev-img");
+      mini.addEventListener("click", function () { obreFoto({ id: f.id, mini: f.mini, peu: f.peu, autor: f.autor, data: f.data, vis: f.vis, meva: true }, { admin: false }); });
+      pintaVis(); pintaSurten();
+      return el("div", { class: "caixa fo-targ" }, [
+        mini,
+        el("div", { class: "gris", text: t("foDe") + " " + f.autor + " · " + f.data }),
+        f.estat === "AVISADA" ? el("div", { class: "fo-vermell", text: t("foAvisada").replace("{n}", f.avisos || 1) }) : null,
+        f.peu ? el("div", { class: "fo-peu", text: "«" + f.peu + "»" }) : null,
+        el("h3", { class: "q-h", text: t("foQui") }), zonaVis,
+        el("h3", { class: "q-h", text: t("foSurten") }), zonaSurten, cerca, res,
+        el("label", { class: "fo-chk", for: "fo-n-" + f.id }, [chk, el("span", { text: t("foNingu") })]),
+        avisDrets, err, bPub, bNo, bEsb]);
+    }
+    carrega();
+  }
+
   function pantallaRecords() {
     var sel = { pisc: estat.rcPisc || "25", sexe: estat.rcSexe || "F", cat: estat.rcCat || "" };
     var cos = el("div", { class: "rc" }, [el("div", { class: "carrega", text: t("carregant") })]);
@@ -4001,7 +4277,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
     navigator.serviceWorker.addEventListener("message", function (ev) {
       var p = ev.data && ev.data.obre;
-      if (p && estat.token && ["avui", "setmana", "calendari", "temps", "equip", "wmeu", "assistencia", "botiga", "polar"].indexOf(p) >= 0) { estat.pestanya = p; estat.veureCom = null; estat.dadesVC = null; carregaInici(); }
+      if (p && estat.token && ["avui", "setmana", "calendari", "temps", "equip", "wmeu", "assistencia", "botiga", "polar", "fotos"].indexOf(p) >= 0) { estat.pestanya = p; estat.veureCom = null; estat.dadesVC = null; carregaInici(); }
     });
   }
   // v101 · si l'app torna a primer pla després d'una estona (p. ex. oberta des d'ahir), es refà «Avui»

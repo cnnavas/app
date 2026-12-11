@@ -1,6 +1,6 @@
 /* CNN App · service worker: només guarda la "carcassa" (disseny i codi), mai dades. */
-const VERSIO = 'cnn-v106';
-const FITXERS = ['./', 'index.html', 'app.css?v=106', 'app.js?v=106', 'cos.js?v=106', 'wellness.js?v=106', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'escut-192.png', 'badge-96.png', 'monitors-ico.png'];
+const VERSIO = 'cnn-v107';
+const FITXERS = ['./', 'index.html', 'app.css?v=107', 'app.js?v=107', 'cos.js?v=107', 'wellness.js?v=107', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'escut-192.png', 'badge-96.png', 'monitors-ico.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIO).then(c => c.addAll(FITXERS.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
 });
 
 // ---------- Avisos (push) ----------
-const PESTANYES_PUSH = ['avui', 'setmana', 'calendari', 'temps', 'equip', 'wmeu', 'assistencia', 'botiga', 'polar'];
+const PESTANYES_PUSH = ['avui', 'setmana', 'calendari', 'temps', 'equip', 'wmeu', 'assistencia', 'botiga', 'polar', 'fotos'];
 self.addEventListener('push', e => {
   let j = {};
   try { j = e.data ? e.data.json() : {}; } catch (x) { j = { data: { text: e.data ? e.data.text() : '' } }; }
