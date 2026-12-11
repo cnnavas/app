@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "107";
+var VERSIO_APP = "108";
 (function () {
   "use strict";
 
@@ -833,6 +833,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   ];
 
   function pantallaApp() {
+    if (estat.pestanya === "fotos") { estat.pestanya = "equip"; estat.eqTab = "fotos"; }   // v108: les fotos són dins d'Equip
     var d = dades() || { nom: "", moduls: {}, avisos: [] };
     var pes = estat.pestanya;
     var cap = el("div", { class: "cap" }, [
@@ -919,6 +920,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (!tecnic && estatModul("assistencia") === "on") fl.push(el("button", { type: "button", class: "btn3", text: t("asVeure"), onclick: function () { estat.pestanya = "assistencia"; apunta("assistencia"); pantallaApp(); } }));
         cos.appendChild(el("div", { class: "caixa" }, fl));
       }
+      var tFotos = targetaFotosNoves(d); if (tFotos) cos.appendChild(tFotos);   // v108
       cos.appendChild(vistaAvisos(d));
     } else if (pes === "setmana" && (estatModul("setmana") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("setmana") !== "no"))) {
       if (estatModul("setmana") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
@@ -960,9 +962,6 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     } else if (pes === "reunions" && (estatModul("reunions") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("reunions") !== "no"))) {
       if (estatModul("reunions") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaReunions());
-    } else if (pes === "fotos" && (estatModul("fotos") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("fotos") !== "no"))) {   // v107
-      if (estatModul("fotos") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
-      cos.appendChild(vistaFotos());
     } else if (pes === "assistencia" && (estatModul("assistencia") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("assistencia") !== "no"))) {
       if (estatModul("assistencia") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaAssistencia());
@@ -3013,7 +3012,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       veuWmeu(dades() || {}) ? item("📈", t("wmTit"), function () { estat.pestanya = "wmeu"; apunta("wmeu"); pantallaApp(); }) : null,
       veuPolar(dades() || {}) ? item("❤️", t("plTit"), function () { estat.pestanya = "polar"; apunta("polar"); pantallaApp(); }) : null,
       modul("botiga", "🛍️", t("botiga")),
-      (dades() && dades().moduls && dades().moduls.fotos) ? modul("fotos", "📷", t("fotos")) : null,   // v107
+      !estat.veureCom && estat.inici && estat.inici.rol === "ADMIN" && (estat.inici.moduls || {}).fotos ? item("🛡️", t("foRevMenu"), pantallaFotosRevisar) : null,   // v108
       (dades() || {}).eixUrl && !estat.veureCom ? item("🏊", t("eixTit"), pantallaEix) : null,
       modul("wmaster", "🧘", t("wmaster")),
       modul("quedades", "🍽️", t("quedades")),
@@ -3172,12 +3171,23 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // ---------- Equip interactiu: reptes + xat ----------
   function vistaEquipTot() {
     var cont = el("div", { class: "eq" });
-    if ((dades() || {}).rol === "MONITOR") { cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont; }
-    if ((dades() || {}).rol === "PARE") { cont.appendChild(el("div", { class: "gris jc-fam", text: t("jcFamTxt") })); cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont; }
+    if ((dades() || {}).rol === "MONITOR" || (dades() || {}).rol === "PARE") {   // v108: Joc + Fotos
+      var esPare = (dades() || {}).rol === "PARE";
+      if (veuFotos()) {
+        var tb = estat.eqTab === "fotos" ? "fotos" : "joc";
+        cont.appendChild(el("div", { class: "cal-zoom c2" }, [["joc", "🎯 " + t("eqJoc")], ["fotos", "📷 " + t("fotos")]].map(function (x) {
+          return el("button", { type: "button", class: x[0] === tb ? "on" : "", "aria-pressed": x[0] === tb ? "true" : "false", text: x[1], onclick: function () { estat.eqTab = x[0]; pantallaApp(); } });
+        })));
+        if (tb === "fotos") { cont.appendChild(vistaFotos()); return cont; }
+      }
+      if (esPare) cont.appendChild(el("div", { class: "gris jc-fam", text: t("jcFamTxt") }));
+      cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); return cont;
+    }
     var dEq = dades() || {};
     var esMas = dEq.rol === "MASTER", esTec = dEq.rol === "ADMIN" || dEq.rol === "TECNIC";
     var tabs = [["joc", "🎯 " + t("eqJoc")], ["forca", "🏋️ " + t("eqForca")], ["reptes", "🏆 " + t("eqReptes")], ["xat", "💬 " + t("eqXat")], ["equip", "👥 " + t("eqGent")]];
     if (esMas || (esTec && salaEq() === "M")) tabs = tabs.filter(function (x) { return x[0] !== "forca"; });   // els màsters no tenen força
+    if (veuFotos()) tabs.push(["fotos", "📷 " + t("fotos")]);   // v108
     var tab = estat.eqTab || "joc";
     if (!tabs.some(function (x) { return x[0] === tab; })) tab = "joc";
     if (esTec) {   // l'equip tècnic tria la sala: grans o màsters (xat, reptes i equip separats)
@@ -3187,7 +3197,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       })));
     }
     cont.appendChild(liniaConnectats());
-    var sel = el("div", { class: "cal-zoom" + (tabs.length === 4 ? " c4" : "") }, tabs.map(function (x) {
+    var sel = el("div", { class: "cal-zoom" + (tabs.length === 4 ? " c4" : (tabs.length === 6 ? " c6" : "")) }, tabs.map(function (x) {
       return el("button", { type: "button", class: x[0] === tab ? "on" : "", "aria-pressed": x[0] === tab ? "true" : "false", text: x[1], onclick: function () { estat.eqTab = x[0]; pantallaApp(); } });
     }));
     cont.appendChild(sel);
@@ -3196,6 +3206,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     else if (tab === "equip") cont.appendChild(vistaEquip());
     else if (tab === "joc") { cont.appendChild(targetaJocDemo(false)); cont.appendChild(vistaJoc()); }
     else if (tab === "forca") cont.appendChild(vistaForca());
+    else if (tab === "fotos") cont.appendChild(vistaFotos());
     else cont.appendChild(vistaReptes());
     return cont;
   }
@@ -3341,7 +3352,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     foDe: "De", foAvisada: "⚠️ Avisada per {n} persona/es", foSurten: "Qui hi surt?", foCerca: "Cerca per nom…", foNingu: "No hi surt ningú identificable (esquena, de lluny…)",
     foNoDrets: "⚠️ {n} no ha autoritzat el dret d'imatge", foNoDretsTot: "No es pot publicar: hi surt algú sense autorització. Retalla la foto o no la publiquis.", foDretOk: "autoritzat",
     foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motiu (opcional, només el veu l'equip tècnic):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca qui hi surt (o «No hi surt ningú identificable»).",
-    foPublicades: "Publicades a l'àlbum: {n}. Per treure'n una, obre-la a l'àlbum.", foTancar: "Tancar" });
+    foPublicades: "Publicades a l'àlbum: {n}. Per treure'n una, obre-la a l'àlbum.", foTancar: "Tancar",
+    foRevMenu: "Fotos per revisar", foNoves: "{n} fotos noves a l'àlbum", foNova1: "1 foto nova a l'àlbum", foVeure: "Veure les fotos" });
   Object.assign(T.es, { fotos: "Fotos", foTit: "📷 Fotos del club", foTxt: "Fotos de actividades del club. Solo se ven dentro de la app y no se pueden descargar.",
     foPujar: "➕ Subir una foto", foRevisar: "🛡️ Por revisar", foBuit: "Todavía no hay ninguna foto. ¡Pronto habrá! 📸", foMes: "Ver más",
     foMeves: "Tus fotos", foEPend: "⏳ Pendiente de revisión", foERebut: "❌ No se ha publicado", foEAvis: "⚠️ En revisión", foVisG: "🔵 Solo grandes", foVisT: "🟢 Todo el club", foVisP: "🟡 Solo pequeños",
@@ -3355,7 +3367,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     foDe: "De", foAvisada: "⚠️ Avisada por {n} persona/s", foSurten: "¿Quién sale?", foCerca: "Busca por nombre…", foNingu: "No sale nadie identificable (de espaldas, de lejos…)",
     foNoDrets: "⚠️ {n} no ha autorizado el derecho de imagen", foNoDretsTot: "No se puede publicar: sale alguien sin autorización. Recorta la foto o no la publiques.", foDretOk: "autorizado",
     foPublicar: "✅ Publicar", foNoPublicar: "❌ No publicar", foMotiu: "Motivo (opcional, solo lo ve el equipo técnico):", foFetPub: "Publicada ✅", foFaltaSurten: "Marca quién sale (o «No sale nadie identificable»).",
-    foPublicades: "Publicadas en el álbum: {n}. Para quitar una, ábrela en el álbum.", foTancar: "Cerrar" });
+    foPublicades: "Publicadas en el álbum: {n}. Para quitar una, ábrela en el álbum.", foTancar: "Cerrar",
+    foRevMenu: "Fotos por revisar", foNoves: "{n} fotos nuevas en el álbum", foNova1: "1 foto nueva en el álbum", foVeure: "Ver las fotos" });
   Object.assign(T.ca.errors, { massa_gran: "La foto és massa gran. Prova'n una altra.", massa_fotos: "Avui ja has pujat moltes fotos. Torna-ho a provar demà.", drets: "Hi surt algú sense autorització d'imatge.", falta_surten: "Marca qui hi surt." });
   Object.assign(T.es.errors, { massa_gran: "La foto es demasiado grande. Prueba con otra.", massa_fotos: "Hoy ya has subido muchas fotos. Vuelve a probarlo mañana.", drets: "Sale alguien sin autorización de imagen.", falta_surten: "Marca quién sale." });
 
@@ -3368,13 +3381,31 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     return d;
   }
 
+  function veuFotos() { var d = dades() || {}; var e = estatModul("fotos"); return !!(d.moduls && d.moduls.fotos) && (e === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && e !== "no")); }
+  // v108 · Targeta d'«Avui»: fotos noves des de l'última vegada que es va obrir l'àlbum
+  function targetaFotosNoves(d) {
+    if (estat.veureCom || !veuFotos()) return null;
+    var caixa = el("div", { class: "caixa fo-noves amagat" });
+    function pintaT(r) {
+      caixa.textContent = "";
+      if (!r || !r.ok || !r.n) { caixa.className = "caixa fo-noves amagat"; return; }
+      caixa.className = "caixa fo-noves";
+      caixa.appendChild(el("h2", { text: "📷 " + (r.n === 1 ? t("foNova1") : t("foNoves").replace("{n}", r.n > 99 ? "99+" : r.n)) }));
+      caixa.appendChild(el("div", { class: "fo-noves-m" }, (r.minis || []).map(function (m) { return foImatge(m, "fo-mini"); })));
+      caixa.appendChild(el("button", { type: "button", class: "btn3", text: t("foVeure"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "fotos"; apunta("equip"); pantallaApp(); } }));
+    }
+    if (estat.fotosNoves) pintaT(estat.fotosNoves);
+    else crida("fotos", { token: estat.token, nomesNoves: true, des: Number(llegeix("fotosVist") || 0) }).then(function (r) { estat.fotosNoves = r; if (caixa.isConnected) pintaT(r); });
+    return caixa;
+  }
   function vistaFotos() {
     var cont = el("div", { class: "fo" }, [el("div", { class: "carrega", text: t("carregant") })]);
     var vc = estat.veureCom ? estat.veureCom.id : null;
     var llista = [], des = 0;
     function carrega(mes) {
       crida("fotos", { token: estat.token, veureCom: vc, des: mes ? des : 0 }).then(function (r) {
-        if (estat.pestanya !== "fotos" || !cont.isConnected) return;
+        if (!cont.isConnected) return;
+        if (r && r.ok && !estat.veureCom && r.ultima) { escriu("fotosVist", String(r.ultima)); estat.fotosNoves = null; }
         if (!r || !r.ok) { cont.textContent = ""; cont.appendChild(el("div", { class: "caixa gris", text: terr((r && r.error) || "xarxa") })); return; }
         llista = mes ? llista.concat(r.fotos) : r.fotos; des = llista.length;
         dibuixa(r);
@@ -3418,7 +3449,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var seg = false, bA = el("button", { type: "button", class: "btn2 fo-avisa", text: t("foAvisar") });
       bA.addEventListener("click", function () {
         if (!seg) { seg = true; bA.textContent = t("foAvisarQ"); return; }
-        crida("fotoAvisar", { token: estat.token, id: f.id }).then(function (x) { if (x.ok) { tanca(); window.alert(t("foAvisat")); estat.pestanya = "fotos"; pantallaApp(); } else err.textContent = terr(x.error); });
+        crida("fotoAvisar", { token: estat.token, id: f.id }).then(function (x) { if (x.ok) { tanca(); window.alert(t("foAvisat")); pantallaApp(); } else err.textContent = terr(x.error); });
       });
       accions.push(bA);
     }
@@ -3507,14 +3538,14 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { class: "caixa gris", text: t("foNormes") }),
         el("label", { class: "fo-chk", for: "fo-acord" }, [chk, el("span", { text: t("foAcord") })]),
         err, bEnv]),
-      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "fotos"; pantallaApp(); } })])
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "fotos"; pantallaApp(); } })])
     ]));
   }
 
   function pantallaFotosRevisar() {
     var cos = el("div", { class: "fo-rev" }, [el("div", { class: "carrega", text: t("carregant") })]);
     pinta(el("div", { class: "pant" }, [el("div", { class: "mig" }, [el("h1", { text: t("foRevTit") }), cos]),
-      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "fotos"; pantallaApp(); } })])]));
+      el("div", { class: "botons" }, [el("button", { type: "button", class: "btn2", text: t("enrere"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "fotos"; pantallaApp(); } })])]));
     var nrm = function (z) { return String(z || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
     function carrega() {
       crida("fotosPendents", { token: estat.token }).then(function (r) {
