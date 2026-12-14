@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "110";
+var VERSIO_APP = "111";
 (function () {
   "use strict";
 
@@ -4146,8 +4146,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var ua = navigator.userAgent;
     return esIOS() ? "iPhone/iPad" : (/Android/.test(ua) ? "Android" : (/Windows/.test(ua) ? "Windows" : (/Mac/.test(ua) ? "Mac" : "Altres")));
   }
-  function desaPush(tk) {
+  // v111 · Si el servidor diu que el token és mort (Firebase el va donar de baixa), se'n demana un de nou UNA vegada.
+  // Ja no s'esborren tokens d'entrada: esborrar-lo tallava els avisos dels altres comptes del mateix mòbil (mare i filla, compte de prova…).
+  function desaPush(tk, reintent) {
     return crida("pushGuardar", { token: estat.token, push: tk, disp: nomDispositiu() }).then(function (r) {
+      if (!r.ok && r.error === "token_mort" && !reintent) return pushTokenNou().then(function (tk2) { return tk2 ? desaPush(tk2, true) : r; });
       if (r.ok) { escriu("push", tk); escriu("pushData", String(Date.now())); escriu("pushOff", null); escriu("pushVist", "1"); if (estat.inici) estat.inici.pushActiu = true; }
       return r;
     });
@@ -4155,14 +4158,14 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function activarPush() {
     return Notification.requestPermission().then(function (perm) {
       if (perm !== "granted") return { ok: false, error: "push_no" };
-      return pushTokenNou().then(function (tk) { if (!tk) return { ok: false, error: "push_err" }; return desaPush(tk); });
+      return pushToken().then(function (tk) { if (!tk) return { ok: false, error: "push_err" }; return desaPush(tk); });   // v111
     }).catch(function () { return { ok: false, error: "push_err" }; });
   }
   function desactivarPush() {
     var tk = llegeix("push");
     escriu("push", null); escriu("pushData", null); escriu("pushOff", "1");
     if (!tk) return Promise.resolve({ ok: true });
-    fbMessaging().then(function (x) { return x.m.deleteToken(x.msg); }).catch(function () {});
+    // v111: no s'esborra el token de Firebase (el comparteixen tots els comptes d'aquest mòbil); només es treu d'aquest compte
     return estat.token ? crida("pushTreure", { token: estat.token, push: tk }) : Promise.resolve({ ok: true });
   }
   // Un cop per setmana es renova el token en silenci
@@ -4173,7 +4176,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       // v102: si el servidor diu que no té cap mòbil actiu (p. ex. token caducat), se'n fa un de nou encara que sigui recent
       var mort = estat.inici && estat.inici.pushActiu === false && !!llegeix("push");
       if (!mort && llegeix("push") && Date.now() - Number(llegeix("pushData") || 0) < 7 * 864e5) return;
-      (mort ? pushTokenNou() : pushToken()).then(function (tk) { if (tk) desaPush(tk); }).catch(function () {});
+      pushToken().then(function (tk) { if (tk) desaPush(tk); }).catch(function () {});   // v111: si és mort, desaPush en demana un de nou
     } catch (e) {}
   }
   function targetaPush() {
@@ -4210,7 +4213,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
           return crida("pushProva", { token: estat.token }).then(function (r) {
             if (r.ok && r.enviats) { b.disabled = false; res.className = "ok"; res.textContent = t("pushProvat"); return; }
             // v102: no ha arribat a cap mòbil → es renova el token d'aquest mòbil i es torna a provar un cop
-            if (!reintent && r.ok) return pushTokenNou().then(function (tk) { return tk ? desaPush(tk) : null; }).then(function () { return prova(true); }).catch(function () { b.disabled = false; res.textContent = t("pushErr"); });
+            if (!reintent && r.ok) return pushToken().then(function (tk) { return tk ? desaPush(tk) : null; }).then(function () { return prova(true); }).catch(function () { b.disabled = false; res.textContent = t("pushErr"); });
             b.disabled = false; res.textContent = t("pushErr");
           });
         };
