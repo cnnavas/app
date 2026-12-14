@@ -47,7 +47,7 @@ var VERSIO_APP = "114";
       calPassades: "Veure competicions passades", calProperes: "← Tornar a les properes", calBuit: "No hi ha res al calendari.", calAra: "Ara!", calDema: "Demà", calFalten: "Falten {n} dies", senseCategoria: "El teu perfil encara no té categoria. Parla amb el Jaime.",
       convTit: "Convocatòria", convVeure: "Veure la convocatòria", convFalta: "⚠️ Falta respondre", convRespost: "✅ Respost",
       convHores: "Horaris", convHConv: "Convocatòria", convHEscalf: "Escalfament", convHInici: "Inici de la competició",
-      convAvisos: "Avisos", convMaps: "📍 Com arribar", visorNed: "📊 On i quan nedo (en directe)", visorMenu: "Competicions en directe", visorTit: "🏊 Competicions", visorObrir: "Obrir a part ↗", admTit: "Per aprovar", admRes: "No hi ha res pendent ✅", admConvs: "📣 Convocatòries sense publicar", admVisor: "🔄 Canvis del visor (convocatòries ja publicades)", admPublicar: "✅ Publicar", admSegur: "Segur? Toca un altre cop per publicar-la", admAplicar: "🔄 Aplicar els canvis", admSegurAp: "Segur? Toca un altre cop per aplicar-los", admDescartar: "Descartar", admFalta: "⚠️ Falta: ", admProves: "{p} proves · {n} nedadors", admPublicada: "Publicada ✅ Les famílies rebran l'avís en pocs minuts.", admAplicat: "Fet ✅ {n} actualitzada.", admVeure: "Veure la convocatòria", admTxt: "Revisa-ho abans: en publicar, les famílies reben l'avís.", admSede: "sede", admHora: "hora de convocatòria", convLlistat: "📄 Llistat de sortides", convResultats: "🏁 Resultats",
+      convAvisos: "Avisos", convMaps: "📍 Com arribar", visorNed: "📊 On i quan nedo (en directe)", directe: "EN DIRECTE", directeTxt: "Mira quan neden els del club i els resultats al moment ›", visorMenu: "Competicions en directe", visorTit: "🏊 Competicions", visorObrir: "Obrir a part ↗", admTit: "Per aprovar", admRes: "No hi ha res pendent ✅", admConvs: "📣 Convocatòries sense publicar", admVisor: "🔄 Canvis del visor (convocatòries ja publicades)", admPublicar: "✅ Publicar", admSegur: "Segur? Toca un altre cop per publicar-la", admAplicar: "🔄 Aplicar els canvis", admSegurAp: "Segur? Toca un altre cop per aplicar-los", admDescartar: "Descartar", admFalta: "⚠️ Falta: ", admProves: "{p} proves · {n} nedadors", admPublicada: "Publicada ✅ Les famílies rebran l'avís en pocs minuts.", admAplicat: "Fet ✅ {n} actualitzada.", admVeure: "Veure la convocatòria", admTxt: "Revisa-ho abans: en publicar, les famílies reben l'avís.", admSede: "sede", admHora: "hora de convocatòria", convLlistat: "📄 Llistat de sortides", convResultats: "🏁 Resultats",
       convProves: "Proves", convProva: "Prova", convHora: "Hora", convNum: "Nº", convSerie: "Sèrie", convCarrer: "Carrer",
       convPreAvis: "És una preconvocatòria: les hores, sèries i carrers encara poden canviar.",
       convLlista: "Llista de convocats", convLlistaTxt: "Del més petit al més gran. Toca un nom per veure què neda i quan.",
@@ -237,7 +237,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       calPassades: "Ver competiciones pasadas", calProperes: "← Volver a las próximas", calBuit: "No hay nada en el calendario.", calAra: "¡Ahora!", calDema: "Mañana", calFalten: "Faltan {n} días", senseCategoria: "Tu perfil todavía no tiene categoría. Habla con Jaime.",
       convTit: "Convocatoria", convVeure: "Ver la convocatoria", convFalta: "⚠️ Falta responder", convRespost: "✅ Respondido",
       convHores: "Horarios", convHConv: "Convocatoria", convHEscalf: "Calentamiento", convHInici: "Inicio de la competición",
-      convAvisos: "Avisos", convMaps: "📍 Cómo llegar", visorNed: "📊 Dónde y cuándo nado (en directo)", visorMenu: "Competiciones en directo", visorTit: "🏊 Competiciones", visorObrir: "Abrir aparte ↗", admTit: "Para aprobar", admRes: "No hay nada pendiente ✅", admConvs: "📣 Convocatorias sin publicar", admVisor: "🔄 Cambios del visor (convocatorias ya publicadas)", admPublicar: "✅ Publicar", admSegur: "¿Seguro? Toca otra vez para publicarla", admAplicar: "🔄 Aplicar los cambios", admSegurAp: "¿Seguro? Toca otra vez para aplicarlos", admDescartar: "Descartar", admFalta: "⚠️ Falta: ", admProves: "{p} pruebas · {n} nadadores", admPublicada: "Publicada ✅ Las familias recibirán el aviso en pocos minutos.", admAplicat: "Hecho ✅ {n} actualizada.", admVeure: "Ver la convocatoria", admTxt: "Revísalo antes: al publicar, las familias reciben el aviso.", admSede: "sede", admHora: "hora de convocatoria", convLlistat: "📄 Listado de salidas", convResultats: "🏁 Resultados",
+      convAvisos: "Avisos", convMaps: "📍 Cómo llegar", visorNed: "📊 Dónde y cuándo nado (en directo)", directe: "EN DIRECTO", directeTxt: "Mira cuándo nadan los del club y los resultados al momento ›", visorMenu: "Competiciones en directo", visorTit: "🏊 Competiciones", visorObrir: "Abrir aparte ↗", admTit: "Para aprobar", admRes: "No hay nada pendiente ✅", admConvs: "📣 Convocatorias sin publicar", admVisor: "🔄 Cambios del visor (convocatorias ya publicadas)", admPublicar: "✅ Publicar", admSegur: "¿Seguro? Toca otra vez para publicarla", admAplicar: "🔄 Aplicar los cambios", admSegurAp: "¿Seguro? Toca otra vez para aplicarlos", admDescartar: "Descartar", admFalta: "⚠️ Falta: ", admProves: "{p} pruebas · {n} nadadores", admPublicada: "Publicada ✅ Las familias recibirán el aviso en pocos minutos.", admAplicat: "Hecho ✅ {n} actualizada.", admVeure: "Ver la convocatoria", admTxt: "Revísalo antes: al publicar, las familias reciben el aviso.", admSede: "sede", admHora: "hora de convocatoria", convLlistat: "📄 Listado de salidas", convResultats: "🏁 Resultados",
       convProves: "Pruebas", convProva: "Prueba", convHora: "Hora", convNum: "Nº", convSerie: "Serie", convCarrer: "Calle",
       convPreAvis: "Es una preconvocatoria: las horas, series y calles todavía pueden cambiar.",
       convLlista: "Lista de convocados", convLlistaTxt: "Del más pequeño al más mayor. Toca un nombre para ver qué nada y cuándo.",
@@ -879,12 +879,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "mode-pill" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "↩ " + t("modeBtFam") : "🏊 " + t("modeBtMas"), onclick: canviaMode }) : null,
         d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
           [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
-        (d.monitorApp || d.rol === "ADMIN" || d.rol === "TECNIC") && !estat.veureCom ? el("button", { type: "button", class: "ham", "aria-label": t("visorMenu"), title: t("visorMenu"), text: "🏊", onclick: function () { pantallaVisor(VISOR_URL); } }) : null,   // v114
+        !estat.veureCom ? el("button", { type: "button", class: "ham", id: "bt-visor", "aria-label": t("visorMenu"), title: t("visorMenu"), text: "⏱️", onclick: function () { obreDirecte(); } }) : null,   // v114
         el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
     ]);
     var cos = el("div", { class: "cos" });
 
     if (pes === "avui") {
+      if (!estat.veureCom) cos.appendChild(el("div", { id: "directe" }));   // v114: «EN DIRECTE» quan hi ha competició
       if (d.rol === "MONITOR" && d.monitorApp) cos.appendChild(el("button", { type: "button", class: "mon-gran", onclick: estat.veureCom ? function () {} : obreMonitors },
         [el("img", { src: "monitors-ico.png", alt: "" }), el("span", {}, [el("b", { text: t("monGran") }), el("small", { text: t("monGranTxt") })])]));
       var tp = targetaPush(); if (tp) cos.appendChild(tp);
@@ -1017,6 +1018,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     ]) : null;
     var cont = el("div", { class: "envolt" + (estat.veureCom ? " ambvc" : "") }, [banda, estat.offline ? el("div", { class: "offline", text: t("sense") }) : null, cap, cos, barra]);
     pinta(cont);
+    pintaDirecte(); carregaDirecte();   // v114
     if (pes === "avui" && !estat.veureCom) setTimeout(function () { tour(false); }, 400);   // v103: tutorial la primera vegada
   }
 
@@ -3054,7 +3056,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       modul("quedades", "🍽️", t("quedades")),
       modul("reunions", "🤝", t("reunio")),
       modul("quotes", "💶", t("quotes")),
-      item("🏊", t("visorMenu"), function () { pantallaVisor(VISOR_URL); }),                                     // v113
+      item("⏱️", t("visorMenu"), function () { obreDirecte(); }),                                     // v113
       !estat.veureCom && estat.inici && estat.inici.rol === "ADMIN" ? item("✅", t("admTit"), pantallaAprovar) : null,
       (function () { var d0 = dades() || {}; return (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?
         item("👋", t("baixa"), function () { tanca(); pantallaBaixa(); }) : null; })(),
@@ -3097,6 +3099,51 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     pant.style.display = "flex"; pant.style.flexDirection = "column"; pant.style.height = "100vh"; pant.style.height = "100dvh";
     pinta(pant);
   }
+
+  // ---------- v114 · «EN DIRECTE» (com Twitter): competició en marxa avui ----------
+  var DIRECTE = null, DIRECTE_T = 0;
+  function avuiIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function carregaDirecte() {
+    if (Date.now() - DIRECTE_T < 300000) return;            // com a molt cada 5 min
+    DIRECTE_T = Date.now();
+    fetch(VISOR_URL + "dades/competicions.json", { cache: "no-cache", credentials: "omit" }).then(function (r) { return r.json(); }).then(function (j) {
+      var a = avuiIso();
+      var ara = (j.competicions || []).filter(function (c) { return c.inici && c.inici <= a && (c.fi || c.inici) >= a; })
+        .sort(function (x, y) { return String(y.updated || "").localeCompare(String(x.updated || "")); })[0] || false;
+      DIRECTE = ara; pintaDirecte();
+    }).catch(function () {});
+  }
+  function puntViu(mida, color) {
+    var p = el("span", { "aria-hidden": "true" });
+    p.style.display = "inline-block"; p.style.width = p.style.height = mida + "px"; p.style.borderRadius = "50%"; p.style.background = color;
+    try { p.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0.35, transform: "scale(0.8)" }], { duration: 900, iterations: Infinity, direction: "alternate" }); } catch (e) {}
+    return p;
+  }
+  function pintaDirecte() {
+    var bt = document.getElementById("bt-visor"), cx = document.getElementById("directe");
+    if (bt) {
+      var vell = bt.querySelector(".viu"); if (vell) vell.remove();
+      if (DIRECTE) {
+        bt.style.position = "relative";
+        var d = puntViu(10, "#e0245e"); d.className = "viu";
+        d.style.position = "absolute"; d.style.top = "2px"; d.style.right = "2px"; d.style.boxShadow = "0 0 0 2px #111";
+        bt.appendChild(d);
+      }
+    }
+    if (cx) {
+      cx.textContent = "";
+      if (!DIRECTE) return;
+      var pill = el("span", {}, [puntViu(8, "#fff"), el("span", { text: t("directe") })]);
+      pill.style.display = "inline-flex"; pill.style.alignItems = "center"; pill.style.gap = "6px"; pill.style.background = "#e0245e"; pill.style.color = "#fff";
+      pill.style.fontWeight = "800"; pill.style.fontSize = ".75rem"; pill.style.letterSpacing = ".04em"; pill.style.padding = "4px 10px"; pill.style.borderRadius = "999px";
+      var b = el("button", { type: "button", class: "caixa", onclick: function () { obreDirecte(); } }, [
+        pill, el("strong", { text: DIRECTE.nom || "" }), el("span", { class: "gris", text: t("directeTxt") })]);
+      b.style.display = "flex"; b.style.flexDirection = "column"; b.style.alignItems = "flex-start"; b.style.gap = "4px"; b.style.width = "100%"; b.style.textAlign = "left";
+      b.style.borderLeft = "5px solid #e0245e"; b.style.cursor = "pointer";
+      cx.appendChild(b);
+    }
+  }
+  function obreDirecte() { pantallaVisor(VISOR_URL + (DIRECTE && DIRECTE.id ? "#" + encodeURIComponent(DIRECTE.id) : "")); }
 
   // ---------- v113 · Admin: aprovar des del mòbil ----------
   function botoPublicar(k, despres) {
