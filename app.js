@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "113";
+var VERSIO_APP = "114";
 (function () {
   "use strict";
 
@@ -879,6 +879,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "mode-pill" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "↩ " + t("modeBtFam") : "🏊 " + t("modeBtMas"), onclick: canviaMode }) : null,
         d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
           [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
+        (d.monitorApp || d.rol === "ADMIN" || d.rol === "TECNIC") && !estat.veureCom ? el("button", { type: "button", class: "ham", "aria-label": t("visorMenu"), title: t("visorMenu"), text: "🏊", onclick: function () { pantallaVisor(VISOR_URL); } }) : null,   // v114
         el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
     ]);
     var cos = el("div", { class: "cos" });
