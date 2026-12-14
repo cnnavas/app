@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "111";
+var VERSIO_APP = "112";
 (function () {
   "use strict";
 
@@ -423,12 +423,45 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
 
   // ---------- Servidor ----------
   var SENSE_MODE = { sortir: 1, entrar: 1, activar: 1, canviarContrasenya: 1, pushGuardar: 1, pushTreure: 1, acceptarPrivacitat: 1, consentimentWellness: 1 };
+  // v112 · MEMÒRIA RÀPIDA A LA TORRE: les lectures van a la torre del club (molt més ràpida);
+  // les escriptures continuen anant directament a Apps Script. Si la torre no respon, tot va a Apps Script com abans.
+  var TORRE = "https://torre-cnn.tailadfdc2.ts.net";
+  var LECTURA = { inici: 1, setmana: 1, calendari: 1, convocatories: 1, assistencia: 1, temps: 1, wellnessMeu: 1, wellnessInici: 1,
+    equip: 1, equipReptes: 1, millors: 1, recordsClub: 1, joc: 1, polar: 1, perfil: 1, quotes: 1, reunions: 1, quedades: 1,
+    fotos: 1, eix: 1, masterAvui: 1, masterResum: 1, perfils: 1, pushPrefs: 1, forca: 1 };
+  var NO_INVALIDA = { vista: 1, connectatPing: 1, connectats: 1, xat: 1, mirarCodi: 1, fotoVeure: 1, sessioPdf: 1, polarPdf: 1, fotosPendents: 1 };
+  var torreOk = null, torreProva = null;
+  function provaTorre() {
+    if (torreOk !== null) return Promise.resolve(torreOk);
+    if (torreProva) return torreProva;
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 1500);
+    torreProva = fetch(TORRE + "/salut", { cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(tm); torreOk = r.ok; return torreOk; })
+      .catch(function () { clearTimeout(tm); return torreKo(); })
+      .then(function (x) { torreProva = null; return x; });
+    return torreProva;
+  }
+  function torreKo() { torreOk = false; setTimeout(function () { torreOk = null; }, 60000); return false; }
+  function postJson(url, cos) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(cos), redirect: "follow", credentials: "omit", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  }
+  function cridaApps(cos) { return postJson(API, cos).catch(function () { return { ok: false, error: "xarxa" }; }); }
   function crida(accio, dades) {
     var cos = Object.assign({ accio: accio }, dades || {});
     if (estat.modeMaster && estat.token && cos.token === estat.token && !SENSE_MODE[accio]) cos.token = estat.token + "|M";   // v92 · perfil extra màster
-    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(cos), redirect: "follow", credentials: "omit", cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .catch(function () { return { ok: false, error: "xarxa" }; });
+    if (!LECTURA[accio]) {
+      // Escriptura: directament a Apps Script (com sempre). Després, la torre oblida el que tenia d'aquest usuari.
+      return cridaApps(cos).then(function (r) {
+        if (!cos.token || NO_INVALIDA[accio] || !torreOk) return r;
+        return postJson(TORRE + "/api", { accio: "_invalida", token: cos.token }).catch(function () {}).then(function () { return r; });
+      });
+    }
+    return provaTorre().then(function (ok) {
+      if (!ok) return cridaApps(cos);
+      return postJson(TORRE + "/api", cos).catch(function () { torreKo(); return cridaApps(cos); });
+    });
   }
 
   // ---------- Primer accés (activar) ----------
