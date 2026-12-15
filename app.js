@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "114";
+var VERSIO_APP = "115";
 (function () {
   "use strict";
 
@@ -879,7 +879,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         (d.perfilExtra === "MASTER" || estat.modeMaster) && !estat.veureCom ? el("button", { type: "button", class: "mode-pill" + (estat.modeMaster ? " on" : ""), "aria-label": estat.modeMaster ? t("modePare") : t("modeMaster"), title: estat.modeMaster ? t("modePare") : t("modeMaster"), text: estat.modeMaster ? "↩ " + t("modeBtFam") : "🏊 " + t("modeBtMas"), onclick: canviaMode }) : null,
         d.monitorApp && !estat.veureCom ? el("button", { type: "button", class: "ham mon", "aria-label": t("monApp"), title: t("monApp"), onclick: obreMonitors },
           [el("img", { src: "monitors-ico.png", alt: "" })]) : null,
-        !estat.veureCom ? el("button", { type: "button", class: "ham", id: "bt-visor", "aria-label": t("visorMenu"), title: t("visorMenu"), text: "⏱️", onclick: function () { obreDirecte(); } }) : null,   // v114
+        !estat.veureCom ? el("button", { type: "button", class: "ham mon", id: "bt-visor", "aria-label": t("visorMenu"), title: t("visorMenu"), onclick: function () { obreDirecte(); } },
+          [el("img", { src: "comp-ico.png", alt: "" })]) : null,   // v115: logo de l'app de resultats
         el("button", { type: "button", class: "ham", "aria-label": t("menu"), text: "☰", onclick: obreMenu })])
     ]);
     var cos = el("div", { class: "cos" });
@@ -3122,12 +3123,20 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function pintaDirecte() {
     var bt = document.getElementById("bt-visor"), cx = document.getElementById("directe");
     if (bt) {
-      var vell = bt.querySelector(".viu"); if (vell) vell.remove();
+      var vell = bt.querySelectorAll(".viu"); for (var i = 0; i < vell.length; i++) vell[i].remove();
+      if (bt._anell) { try { bt._anell.cancel(); } catch (e) {} bt._anell = null; bt.style.boxShadow = ""; }
       if (DIRECTE) {
-        bt.style.position = "relative";
-        var d = puntViu(10, "#e0245e"); d.className = "viu";
-        d.style.position = "absolute"; d.style.top = "2px"; d.style.right = "2px"; d.style.boxShadow = "0 0 0 2px #111";
+        // v115: punt vermell que parpelleja + anell vermell al voltant del logo + etiqueta «EN DIRECTE»
+        bt.style.position = "relative"; bt.style.borderRadius = "12px";
+        var d = puntViu(11, "#e0245e"); d.className = "viu";
+        d.style.position = "absolute"; d.style.top = "-2px"; d.style.right = "-2px"; d.style.boxShadow = "0 0 0 2px #111";
         bt.appendChild(d);
+        var et = el("span", { class: "viu", text: t("directe") });
+        et.style.position = "absolute"; et.style.left = "50%"; et.style.bottom = "-9px"; et.style.transform = "translateX(-50%)";
+        et.style.background = "#e0245e"; et.style.color = "#fff"; et.style.font = "800 8px system-ui,sans-serif"; et.style.letterSpacing = ".04em";
+        et.style.padding = "1px 4px"; et.style.borderRadius = "4px"; et.style.whiteSpace = "nowrap"; et.style.pointerEvents = "none";
+        bt.appendChild(et);
+        try { bt._anell = bt.animate([{ boxShadow: "0 0 0 0 rgba(224,36,94,.9)" }, { boxShadow: "0 0 0 6px rgba(224,36,94,0)" }], { duration: 1300, iterations: Infinity }); } catch (e) {}
       }
     }
     if (cx) {
