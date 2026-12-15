@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "115";
+var VERSIO_APP = "116";
 (function () {
   "use strict";
 
@@ -19,7 +19,7 @@ var VERSIO_APP = "115";
       asTit: "🎂 Aniversaris d'avui", asProp: "Propers dies:", asNomes: "Només ho veu l'equip tècnic i els monitors.",
       mcTit: "🏆 Millors marques", mcTotal: "Aquesta temporada ({t}) l'equip porta {n} millors marques! 🚀", mcUlt: "Últims dies:",
       rcBt: "🏅 Millors temps del club", rcTit: "Millors temps del club", rcTxt: "El millor temps del club a cada prova, per categoria (la que tenia quan va nedar), sexe i piscina. Sense noms. Només temps electrònics, des del {d}: hi poden faltar temps antics.", rcNois: "Nois", rcNoies: "Noies", rcBuit: "Encara no hi ha temps per a aquesta selecció.", rcAny: "any",
-      jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
+      vpNou: "🚀 NOVETAT AL CLUB", vpTit: "Competicions en directe", vpTxt: "Horaris, sèries i carrers, resultats al moment, medalles, millors marques, puntuació del club i rànquings d'accés. Tota la temporada en una app!", vpObrir: "Obrir les competicions", vpInst: "També la pots instal·lar com a app a part: obre-la i, al menú del navegador, toca «Afegir a la pantalla d'inici».", vpVist: "Ja ho he vist", vpTanca: "Tancar", jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
       benvinguda: "Benvingut/da a l'app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Només ho veus tu: aquest apartat encara està tancat per als nedadors (MÒDULS).",
@@ -209,7 +209,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       asTit: "🎂 Cumpleaños de hoy", asProp: "Próximos días:", asNomes: "Solo lo ve el equipo técnico y los monitores.",
       mcTit: "🏆 Mejores marcas", mcTotal: "¡Esta temporada ({t}) el equipo lleva {n} mejores marcas! 🚀", mcUlt: "Últimos días:",
       rcBt: "🏅 Mejores tiempos del club", rcTit: "Mejores tiempos del club", rcTxt: "El mejor tiempo del club en cada prueba, por categoría (la que tenía cuando nadó), sexo y piscina. Sin nombres. Solo tiempos electrónicos, desde el {d}: pueden faltar tiempos antiguos.", rcNois: "Chicos", rcNoies: "Chicas", rcBuit: "Todavía no hay tiempos para esta selección.", rcAny: "año",
-      jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
+      vpNou: "🚀 NOVEDAD EN EL CLUB", vpTit: "Competiciones en directo", vpTxt: "Horarios, series y calles, resultados al momento, medallas, mejores marcas, puntuación del club y rankings de acceso. ¡Toda la temporada en una app!", vpObrir: "Abrir las competiciones", vpInst: "También la puedes instalar como app aparte: ábrela y, en el menú del navegador, toca «Añadir a la pantalla de inicio».", vpVist: "Ya lo he visto", vpTanca: "Cerrar", jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
       benvinguda: "Bienvenido/a a la app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Solo lo ves tú: este apartado todavía está cerrado para los nadadores (MÒDULS).",
@@ -914,6 +914,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { text: t("anivAvuiTxt").replace("{n}", d.anivAvui.join(", ")) }),
         estatModul("equip") === "no" ? null : el("button", { type: "button", class: "btn2", text: "💬 " + t("anivFelicita"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "xat"; pantallaApp(); } })]));
       if (veuLlancJoc()) cos.appendChild(targetaJocDemo(true));
+      llancVisor();
       var tas = targetaAnivStaff(); if (tas) cos.appendChild(tas);
       var tmc = targetaMillorsClub(); if (tmc) cos.appendChild(tmc);
       if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no)) {
@@ -3865,6 +3866,31 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       cos.appendChild(zona);
       dibuixa();
     });
+  }
+
+  // v116 · Llançament del visor de competicions: avís a pantalla completa amb el vídeo, fins que toquen «Ja ho he vist» o fins a VISOR_LLANC_FINS
+  var VISOR_PROMO = VISOR_URL + "promo.mp4", VISOR_POSTER = VISOR_URL + "promo.jpg", VISOR_LLANC_FINS = "2027-01-10", vpMostrat = false;
+  function llancVisor() {
+    var a = new Date(), avui = a.getFullYear() + "-" + ("0" + (a.getMonth() + 1)).slice(-2) + "-" + ("0" + a.getDate()).slice(-2);
+    if (vpMostrat || llegeix("vpVist") === "1" || avui > VISOR_LLANC_FINS || document.getElementById("vp-llanc")) return;
+    vpMostrat = true;
+    function st(n, o) { Object.keys(o).forEach(function (k) { n.style[k] = o[k]; }); return n; }
+    var fora = st(el("div", { id: "vp-llanc", role: "dialog", "aria-modal": "true" }), { position: "fixed", inset: "0", zIndex: "9999", background: "rgba(0,0,0,.94)", overflowY: "auto", display: "flex", flexDirection: "column", alignItems: "center", padding: "14px 14px 24px", boxSizing: "border-box", color: "#fff", textAlign: "center" });
+    function tanca(vist) { if (vist) escriu("vpVist", "1"); try { v.pause(); } catch (e) {} if (fora.parentNode) fora.parentNode.removeChild(fora); document.body.style.overflow = ""; }
+    var v = st(el("video", { controls: "", playsinline: "", preload: "auto", poster: VISOR_POSTER, src: VISOR_PROMO }), { width: "100%", maxWidth: "360px", maxHeight: "62vh", borderRadius: "16px", border: "3px solid #FFD400", background: "#000", margin: "10px 0" });
+    v.addEventListener("error", function () { tanca(false); });
+    var x = st(el("button", { type: "button", "aria-label": t("vpTanca"), text: "✕", onclick: function () { tanca(false); } }), { alignSelf: "flex-end", background: "none", border: "0", color: "#fff", fontSize: "26px", padding: "4px 8px", cursor: "pointer" });
+    var obrir = st(el("button", { type: "button", text: "▶ " + t("vpObrir"), onclick: function () { tanca(true); obreDirecte(); } }), { background: "#FFD400", color: "#000", border: "0", borderRadius: "999px", padding: "14px 22px", fontSize: "17px", fontWeight: "800", width: "100%", maxWidth: "360px", cursor: "pointer" });
+    var vist = st(el("button", { type: "button", text: t("vpVist"), onclick: function () { tanca(true); } }), { background: "none", color: "#bbb", border: "1px solid #555", borderRadius: "999px", padding: "10px 18px", fontSize: "15px", marginTop: "10px", width: "100%", maxWidth: "360px", cursor: "pointer" });
+    fora.appendChild(x);
+    fora.appendChild(st(el("div", { text: t("vpNou") }), { color: "#FFD400", fontWeight: "800", letterSpacing: "1px", fontSize: "14px" }));
+    fora.appendChild(st(el("div", { text: t("vpTit") }), { fontSize: "26px", fontWeight: "900", margin: "4px 0 6px" }));
+    fora.appendChild(st(el("div", { text: t("vpTxt") }), { fontSize: "14px", color: "#ddd", maxWidth: "360px" }));
+    fora.appendChild(v);
+    fora.appendChild(obrir);
+    fora.appendChild(st(el("div", { text: t("vpInst") }), { fontSize: "12px", color: "#aaa", maxWidth: "360px", marginTop: "10px" }));
+    fora.appendChild(vist);
+    document.body.appendChild(fora); document.body.style.overflow = "hidden";
   }
 
   // v102 · Demo del joc «Navàs Swim Pro» (a Equip › Joc i, com a llançament, a «Avui» fins que es tanca o fins a JOC_LLANC_FINS)
