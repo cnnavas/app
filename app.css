@@ -712,3 +712,11 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .fo-motiu.on{border-color:#F1C332;background:#2A2410}
 .fo-btn-no{background:#B3261E;color:#fff}
 .fo-motiu-txt{color:#FF8787;font-size:13px;font-weight:700}
+
+/* v117 · assistència: canvis de l'admin */
+.as-edc{padding:2px 0 10px;border-bottom:1px solid #2A2A2A}
+.as-edt{font-size:12px;margin:2px 0 4px}
+.as-ed{display:flex;flex-wrap:wrap;gap:6px}
+.as-ed button{border:1px solid #3a3a3a;background:#1C1C1C;color:#D6D6D6;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.as-ed button.on{background:#F1C332;color:#111;border-color:#F1C332}
+.as-ed button:disabled{opacity:.5}

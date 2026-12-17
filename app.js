@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "116";
+var VERSIO_APP = "117";
 (function () {
   "use strict";
 
@@ -359,6 +359,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     qdAcomp: "Acompanyants", qdNova: "Nova quedada", qdEditar: "Editar", qdTitol: "Títol", qdTitPh: "Sopar de Nadal", qdLlocPh: "Restaurant…", qdDesc: "Descripció", qdDescPh: "Què farem, què cal portar…",
     qdPer: "Per a", qdPagament: "Si hi ha cap cost, es paga en persona o al lloc: mai per l'app.", qdDesar: "Desar els canvis", qdCrear: "Crear i avisar el grup", qdFalta: "Posa el títol i el dia.",
     qdTancar: "Tancar les inscripcions", qdObrir: "Tornar a obrir", qdCancel: "Cancel·lar la quedada", qdCancelSeg: "Segur? S'avisarà els apuntats." });
+  // v117 · assistència: aigua / físic i canvis de l'admin
+  Object.assign(T.ca, { asAigua: "💧 Aigua", asFisic: "🏋️ Físic", asCanvia: "Canviar (admin):", asDesat: "Desat ✅",
+    asOp_present: "✅ Present", asOp_tard: "⏰ Tard", asOp_abans: "↩️ Abans", asOp_tardabans: "⏰↩️ Tard i abans", asOp_avisat: "📩 No (avisat)", asOp_falta: "❌ No" });
+  Object.assign(T.es, { asAigua: "💧 Agua", asFisic: "🏋️ Físico", asCanvia: "Cambiar (admin):", asDesat: "Guardado ✅",
+    asOp_present: "✅ Presente", asOp_tard: "⏰ Tarde", asOp_abans: "↩️ Antes", asOp_tardabans: "⏰↩️ Tarde y antes", asOp_avisat: "📩 No (avisado)", asOp_falta: "❌ No" });
+  Object.assign(T.ca.errors, { no_trobat: "No he trobat aquesta sessió a la llista d'assistència." });
+  Object.assign(T.es.errors, { no_trobat: "No he encontrado esta sesión en la lista de asistencia." });
   Object.assign(T.es, { quedades: "Quedadas", qdProxima: "Próxima quedada", qdTens: "Has respondido: {r}", qdNoResp: "Aún no has respondido.", qdVeure: "Verla", qdApunta: "Apúntate",
     qdIntro: "Cenas, salidas y otros planes del grupo. Apúntate y di si traes acompañantes.", qdBuit: "Ahora mismo no hay ninguna quedada. ¡Pronto habrá! 😉",
     qdOberta: "Abierta", qdTancada: "Cerrada", qdHiVan: "Van (con acompañantes)", qdPotser: "Quizás", qdNoPuc: "No puedo", qdHiVaig: "Me apunto", qdTu: "¿Y tú?",
@@ -2528,7 +2535,29 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       return (/avisat/i.test(f.punt) || f.app) ? ["as-av", t("asFaltaAv")] : ["as-no", t("asFalta")];
     }
     function pct(a, b) { return b ? Math.round(a / b * 100) + "%" : "—"; }
-    function calAssist(fs, mesos) {
+    // v117 · «💧 Aigua · Federats petits» / «🏋️ Físic · Físic petits»
+    function nomSessio(f) { return (f.tipus === "fisic" ? t("asFisic") : t("asAigua")) + " · " + f.grup.replace(/^(Dl|Dt|Dc|Dj|Dv|Ds|Dg)\s+/, "").replace(/·\s*F[ií]sic\s+/i, "· "); }
+    function clauEstat(f) {
+      if (f.present) return /tard i/i.test(f.punt) ? "tardabans" : (/tard/i.test(f.punt) ? "tard" : (/abans/i.test(f.punt) ? "abans" : "present"));
+      return /avisat/i.test(f.punt) ? "avisat" : "falta";
+    }
+    // v117 · l'admin pot canviar l'estat (es desa a Inscripcions › Assistència)
+    function editor(f, sel) {
+      var ara = clauEstat(f), msgEl = el("div", { class: "gris" });
+      var bts = el("div", { class: "as-ed" }, ["present", "tard", "abans", "tardabans", "avisat", "falta"].map(function (k) {
+        return el("button", { type: "button", class: k === ara ? "on" : "", text: t("asOp_" + k), onclick: function () {
+          if (k === ara) return;
+          Array.prototype.forEach.call(bts.querySelectorAll("button"), function (b) { b.disabled = true; });
+          msgEl.textContent = t("carregant");
+          crida("assistenciaEdita", { token: estat.token, idCnn: sel.id, data: f.data, grup: f.grup, estat: k }).then(function (r) {
+            if (!r.ok) { msgEl.textContent = terr(r.error); Array.prototype.forEach.call(bts.querySelectorAll("button"), function (b) { b.disabled = false; }); return; }
+            msgEl.textContent = t("asDesat"); carrega();
+          });
+        } });
+      }));
+      return el("div", { class: "as-edc" }, [el("div", { class: "gris as-edt", text: t("asCanvia") }), bts, msgEl]);
+    }
+    function calAssist(fs, mesos, sel) {
       if (!estat.asMes || mesos.indexOf(estat.asMes) < 0) estat.asMes = mesos[0];
       var mk = estat.asMes, y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
       var i = mesos.indexOf(mk);
@@ -2560,9 +2589,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var dia = estat.asDia && estat.asDia.slice(0, 7) === mk ? estat.asDia : null;
       if (dia) {
         var caixa = el("div", { class: "caixa" }, [el("h2", { text: dCurt(dia) + " " + MESOS[estat.idioma][m - 1] })]);
-        l.filter(function (f) { return f.data === dia; }).forEach(function (f) {
+        l.filter(function (f) { return f.data === dia; }).sort(function (a, b) { return (a.tipus === "fisic") - (b.tipus === "fisic"); }).forEach(function (f) {
           var e = estatFila(f);
-          caixa.appendChild(el("div", { class: "as-f" }, [el("div", { class: "gris", text: f.grup.replace(/^(Dl|Dt|Dc|Dj|Dv|Ds|Dg)\s+/, "") }), el("span", { class: "as-x " + e[0], text: e[1] })]));
+          caixa.appendChild(el("div", { class: "as-f" }, [el("div", { text: nomSessio(f) }), el("span", { class: "as-x " + e[0], text: e[1] })]));
+          if (ultimaR && ultimaR.admin) caixa.appendChild(editor(f, sel));
         });
         cont.appendChild(caixa);
       } else cont.appendChild(el("div", { class: "gris", text: t("asToca") }));
@@ -2600,14 +2630,14 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         return el("button", { type: "button", class: vista === z[0] ? "on" : "", text: z[1], onclick: function () { estat.asVista = z[0]; dibuixa(r); } });
       }));
       cont.appendChild(tog);
-      if (vista === "cal") { calAssist(fs, mesos); cont.appendChild(el("div", { class: "gris", text: t("asTxt") })); return; }
+      if (vista === "cal") { calAssist(fs, mesos, sel); cont.appendChild(el("div", { class: "gris", text: t("asTxt") })); return; }
       (mostraTot ? mesos : mesos.slice(0, 2)).forEach(function (mk) {
         var l = fs.filter(function (f) { return f.data.slice(0, 7) === mk; });
         var caixa = el("div", { class: "caixa" }, [el("h2", { text: MESOS[estat.idioma][Number(mk.slice(5)) - 1] + " " + mk.slice(0, 4) + " · " + pct(compta(l), l.length) })]);
         l.forEach(function (f) {
           var e = estatFila(f);
           caixa.appendChild(el("div", { class: "as-f" }, [
-            el("div", {}, [el("strong", { text: dCurt(f.data) }), el("div", { class: "gris", text: f.grup.replace(/^(Dl|Dt|Dc|Dj|Dv|Ds|Dg)\s+/, "") })]),
+            el("div", {}, [el("strong", { text: dCurt(f.data) }), el("div", { class: "gris", text: nomSessio(f) })]),
             el("span", { class: "as-x " + e[0], text: e[1] })]));
         });
         cont.appendChild(caixa);
