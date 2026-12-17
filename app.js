@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "118";
+var VERSIO_APP = "119";
 (function () {
   "use strict";
 
@@ -364,6 +364,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     asOp_present: "✅ Present", asOp_tard: "⏰ Tard", asOp_abans: "↩️ Abans", asOp_tardabans: "⏰↩️ Tard i abans", asOp_avisat: "📩 No (avisat)", asOp_falta: "❌ No" });
   Object.assign(T.es, { asAigua: "💧 Agua", asFisic: "🏋️ Físico", asCanvia: "Cambiar (admin):", asDesat: "Guardado ✅",
     asOp_present: "✅ Presente", asOp_tard: "⏰ Tarde", asOp_abans: "↩️ Antes", asOp_tardabans: "⏰↩️ Tarde y antes", asOp_avisat: "📩 No (avisado)", asOp_falta: "❌ No" });
+  Object.assign(T.ca, { wellMostra: "Mostrar el wellness de prova a Avui", wellAmaga: "Amagar el wellness de prova d'Avui" });
+  Object.assign(T.es, { wellMostra: "Mostrar el wellness de prueba en Hoy", wellAmaga: "Ocultar el wellness de prueba de Hoy" });
   Object.assign(T.ca.errors, { no_trobat: "No he trobat aquesta sessió a la llista d'assistència." });
   Object.assign(T.es.errors, { no_trobat: "No he encontrado esta sesión en la lista de asistencia." });
   Object.assign(T.es, { quedades: "Quedadas", qdProxima: "Próxima quedada", qdTens: "Has respondido: {r}", qdNoResp: "Aún no has respondido.", qdVeure: "Verla", qdApunta: "Apúntate",
@@ -924,7 +926,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       llancVisor();
       var tas = targetaAnivStaff(); if (tas) cos.appendChild(tas);
       var tmc = targetaMillorsClub(); if (tmc) cos.appendChild(tmc);
-      if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no)) {
+      if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no) && !avuiNet()) {
         var w = d.wellness || { prova: true };
         var enllac = el("a", { href: FORM_WELLNESS, target: "_blank", rel: "noopener noreferrer", class: "wform", text: t("wellForm") });
         var fills = [el("h2", { text: t("wellTit") + (w.diaTxt ? " · " + t("wellSessio") + " " + w.diaTxt : "") })];
@@ -1606,6 +1608,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     return cont;
   }
 
+  // v119 · Avui net per a l'equip tècnic: la targeta de prova del wellness no surt (es pot tornar a ensenyar des del menú ☰)
+  function esStaff() { var d = estat.inici || {}; return d.rol === "ADMIN" || d.rol === "TECNIC"; }
+  function avuiNet() { return esStaff() && !estat.veureCom && llegeix("veureWell") !== "1"; }
   // ---------- El meu wellness ----------
   function veuWmeu(d) {
     if (!d || d.rol === "PARE" || (d.wellness && d.wellness.no)) return false;
@@ -3112,6 +3117,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       !estat.veureCom && estat.inici && estat.inici.rol === "ADMIN" ? item("👁️", t("veureCom"), pantallaPerfils) : null,
       (!estat.veureCom || (dades() && dades().rol === "NEDADOR")) ? item("🙂", t("elMeuPerfil"), function () { pantallaContrasenya(false); }) : null,
       estat.veureCom ? null : item("🔔", t("pushTit"), pantallaAvisos),
+      !estat.veureCom && esStaff() ? item("🧘", avuiNet() ? t("wellMostra") : t("wellAmaga"), function () { escriu("veureWell", avuiNet() ? "1" : null); tanca(); estat.pestanya = "avui"; pantallaApp(); }) : null,   // v119
       item("🌐", t("idioma"), function () { canviaIdioma(estat.idioma === "ca" ? "es" : "ca"); }),
       estat.veureCom ? null : item("🔒", t("privTit"), function () { pantallaPrivacitat(false); }),
       item("🧭", t("trMenu"), function () { estat.pestanya = "avui"; pantallaApp(); setTimeout(function () { tour(true); }, 200); }),
