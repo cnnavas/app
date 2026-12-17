@@ -724,3 +724,10 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 /* v122 · Les nostres xarxes */
 a.caixa.xx{display:block;text-decoration:none;color:inherit}
 a.caixa.xx strong{font-size:1.05rem}
+/* v123 · barra de xarxes a Avui */
+.xx-barra .xx-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.xx-barra .xx-mes{background:none;border:0;color:inherit;opacity:.7;font:inherit;font-size:.85rem;cursor:pointer;padding:4px}
+.xx-ics{display:flex;justify-content:space-between;gap:6px}
+.xx-ic{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit;min-width:0}
+.xx-ic .xx-e{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45rem;background:#111;border:2px solid #FFD400}
+.xx-ic .xx-n{font-size:.68rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

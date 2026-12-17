@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "122";
+var VERSIO_APP = "123";
 (function () {
   "use strict";
 
@@ -19,7 +19,7 @@ var VERSIO_APP = "122";
       asTit: "🎂 Aniversaris d'avui", asProp: "Propers dies:", asNomes: "Només ho veu l'equip tècnic i els monitors.",
       mcTit: "🏆 Millors marques", mcTotal: "Aquesta temporada ({t}) l'equip porta {n} millors marques! 🚀", mcUlt: "Últims dies:",
       rcBt: "🏅 Millors temps del club", rcTit: "Millors temps del club", rcTxt: "El millor temps del club a cada prova, per categoria (la que tenia quan va nedar), sexe i piscina. Sense noms. Només temps electrònics, des del {d}: hi poden faltar temps antics.", rcNois: "Nois", rcNoies: "Noies", rcBuit: "Encara no hi ha temps per a aquesta selecció.", rcAny: "any",
-      vpNou: "🚀 NOVETAT AL CLUB", vpTit: "Competicions en directe", vpTxt: "Horaris, sèries i carrers, resultats al moment, medalles, millors marques, puntuació del club i rànquings d'accés. Tota la temporada en una app!", vpObrir: "Obrir les competicions", vpInst: "També la pots instal·lar com a app a part: obre-la i, al menú del navegador, toca «Afegir a la pantalla d'inici».", vpVist: "Ja ho he vist", vpTanca: "Tancar", xxTit: "Les nostres xarxes", xxTxt: "Segueix el club i no et perdis res: resultats, fotos, novetats i la botiga.", xxIg: "Fotos, vídeos i el resum de cada competició", xxFb: "Novetats i àlbums de fotos", xxTg: "Canal de Telegram: resultats en directe, medalles i millors marques", xxWa: "Escriu-nos pel WhatsApp del club", xxBot: "Roba i material del club", xxRes: "Horaris i resultats en directe", tgNou: "📣 NOU", tgTit: "El club ja té canal de Telegram!", tgTxt: "Avisos de cada competició, resultats en directe, medalles i millors marques del club. Uneix-t'hi i no et perdis res!", tgBt: "Unir-me al canal", tgTotes: "Veure totes les xarxes", tgAmaga: "Entesos", jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
+      vpNou: "🚀 NOVETAT AL CLUB", vpTit: "Competicions en directe", vpTxt: "Horaris, sèries i carrers, resultats al moment, medalles, millors marques, puntuació del club i rànquings d'accés. Tota la temporada en una app!", vpObrir: "Obrir les competicions", vpInst: "També la pots instal·lar com a app a part: obre-la i, al menú del navegador, toca «Afegir a la pantalla d'inici».", vpVist: "Ja ho he vist", vpTanca: "Tancar", xxTit: "Les nostres xarxes", xxTotes: "Veure-les totes ›", xxTxt: "Segueix el club i no et perdis res: resultats, fotos, novetats i la botiga.", xxIg: "Fotos, vídeos i el resum de cada competició", xxFb: "Novetats i àlbums de fotos", xxTg: "Canal de Telegram: resultats en directe, medalles i millors marques", xxWa: "Escriu-nos pel WhatsApp del club", xxBot: "Roba i material del club", xxRes: "Horaris i resultats en directe", tgNou: "📣 NOU", tgTit: "El club ja té canal de Telegram!", tgTxt: "Avisos de cada competició, resultats en directe, medalles i millors marques del club. Uneix-t'hi i no et perdis res!", tgBt: "Unir-me al canal", tgTotes: "Veure totes les xarxes", tgAmaga: "Entesos", jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
       benvinguda: "Benvingut/da a l'app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Només ho veus tu: aquest apartat encara està tancat per als nedadors (MÒDULS).",
@@ -209,7 +209,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       asTit: "🎂 Cumpleaños de hoy", asProp: "Próximos días:", asNomes: "Solo lo ve el equipo técnico y los monitores.",
       mcTit: "🏆 Mejores marcas", mcTotal: "¡Esta temporada ({t}) el equipo lleva {n} mejores marcas! 🚀", mcUlt: "Últimos días:",
       rcBt: "🏅 Mejores tiempos del club", rcTit: "Mejores tiempos del club", rcTxt: "El mejor tiempo del club en cada prueba, por categoría (la que tenía cuando nadó), sexo y piscina. Sin nombres. Solo tiempos electrónicos, desde el {d}: pueden faltar tiempos antiguos.", rcNois: "Chicos", rcNoies: "Chicas", rcBuit: "Todavía no hay tiempos para esta selección.", rcAny: "año",
-      vpNou: "🚀 NOVEDAD EN EL CLUB", vpTit: "Competiciones en directo", vpTxt: "Horarios, series y calles, resultados al momento, medallas, mejores marcas, puntuación del club y rankings de acceso. ¡Toda la temporada en una app!", vpObrir: "Abrir las competiciones", vpInst: "También la puedes instalar como app aparte: ábrela y, en el menú del navegador, toca «Añadir a la pantalla de inicio».", vpVist: "Ya lo he visto", vpTanca: "Cerrar", xxTit: "Nuestras redes", xxTxt: "Sigue al club y no te pierdas nada: resultados, fotos, novedades y la tienda.", xxIg: "Fotos, vídeos y el resumen de cada competición", xxFb: "Novedades y álbumes de fotos", xxTg: "Canal de Telegram: resultados en directo, medallas y mejores marcas", xxWa: "Escríbenos por el WhatsApp del club", xxBot: "Ropa y material del club", xxRes: "Horarios y resultados en directo", tgNou: "📣 NUEVO", tgTit: "¡El club ya tiene canal de Telegram!", tgTxt: "Avisos de cada competición, resultados en directo, medallas y mejores marcas del club. ¡Únete y no te pierdas nada!", tgBt: "Unirme al canal", tgTotes: "Ver todas las redes", tgAmaga: "Entendido", jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
+      vpNou: "🚀 NOVEDAD EN EL CLUB", vpTit: "Competiciones en directo", vpTxt: "Horarios, series y calles, resultados al momento, medallas, mejores marcas, puntuación del club y rankings de acceso. ¡Toda la temporada en una app!", vpObrir: "Abrir las competiciones", vpInst: "También la puedes instalar como app aparte: ábrela y, en el menú del navegador, toca «Añadir a la pantalla de inicio».", vpVist: "Ya lo he visto", vpTanca: "Cerrar", xxTit: "Nuestras redes", xxTotes: "Verlas todas ›", xxTxt: "Sigue al club y no te pierdas nada: resultados, fotos, novedades y la tienda.", xxIg: "Fotos, vídeos y el resumen de cada competición", xxFb: "Novedades y álbumes de fotos", xxTg: "Canal de Telegram: resultados en directo, medallas y mejores marcas", xxWa: "Escríbenos por el WhatsApp del club", xxBot: "Ropa y material del club", xxRes: "Horarios y resultados en directo", tgNou: "📣 NUEVO", tgTit: "¡El club ya tiene canal de Telegram!", tgTxt: "Avisos de cada competición, resultados en directo, medallas y mejores marcas del club. ¡Únete y no te pierdas nada!", tgBt: "Unirme al canal", tgTotes: "Ver todas las redes", tgAmaga: "Entendido", jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
       benvinguda: "Bienvenido/a a la app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Solo lo ves tú: este apartado todavía está cerrado para los nadadores (MÒDULS).",
@@ -1005,6 +1005,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       }
       var tFotos = targetaFotosNoves(d); if (tFotos) cos.appendChild(tFotos);   // v108
       cos.appendChild(vistaAvisos(d));
+      cos.appendChild(barraXarxes());                                                                    // v122b
     } else if (pes === "setmana" && (estatModul("setmana") === "on" || ((d.rol === "ADMIN" || d.rol === "TECNIC") && estatModul("setmana") !== "no"))) {
       if (estatModul("setmana") !== "on") cos.appendChild(el("div", { class: "caixa gris", text: t("ocultModul") }));
       cos.appendChild(vistaSetmana());
@@ -4011,6 +4012,15 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", {}, [el("strong", { text: x.ic + " " + x.nom })]),
         el("div", { class: "gris", text: t(x.sub) })]);
     })));
+  }
+  function barraXarxes() {
+    return el("div", { class: "caixa xx-barra" }, [
+      el("div", { class: "xx-cap" }, [el("strong", { text: "📲 " + t("xxTit") }),
+        el("button", { type: "button", class: "xx-mes", text: t("xxTotes"), onclick: pantallaXarxes })]),
+      el("div", { class: "xx-ics" }, XARXES.slice(0, 5).map(function (x) {
+        return el("a", { href: x.url, target: "_blank", rel: "noopener", class: "xx-ic", "aria-label": x.nom, title: x.nom },
+          [el("span", { class: "xx-e", "aria-hidden": "true", text: x.ic }), el("span", { class: "xx-n", text: x.nom })]);
+      }))]);
   }
   function veuAvisTelegram() {
     var a = new Date(), avui = a.getFullYear() + "-" + ("0" + (a.getMonth() + 1)).slice(-2) + "-" + ("0" + a.getDate()).slice(-2);
