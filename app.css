@@ -720,3 +720,6 @@ button.conv-ll{width:100%;flex-direction:column;align-items:stretch;color:#fff;f
 .as-ed button{border:1px solid #3a3a3a;background:#1C1C1C;color:#D6D6D6;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
 .as-ed button.on{background:#F1C332;color:#111;border-color:#F1C332}
 .as-ed button:disabled{opacity:.5}
+
+/* v122 · dia de competició */
+.as-cp{background:#12304a;color:#8cc8ff}.cal-gdia.as-cp{background:#12304a;color:#8cc8ff}.as-q.as-cp{background:#3b82c4}
