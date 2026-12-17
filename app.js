@@ -19,7 +19,7 @@ var VERSIO_APP = "122";
       asTit: "🎂 Aniversaris d'avui", asProp: "Propers dies:", asNomes: "Només ho veu l'equip tècnic i els monitors.",
       mcTit: "🏆 Millors marques", mcTotal: "Aquesta temporada ({t}) l'equip porta {n} millors marques! 🚀", mcUlt: "Últims dies:",
       rcBt: "🏅 Millors temps del club", rcTit: "Millors temps del club", rcTxt: "El millor temps del club a cada prova, per categoria (la que tenia quan va nedar), sexe i piscina. Sense noms. Només temps electrònics, des del {d}: hi poden faltar temps antics.", rcNois: "Nois", rcNoies: "Noies", rcBuit: "Encara no hi ha temps per a aquesta selecció.", rcAny: "any",
-      vpNou: "🚀 NOVETAT AL CLUB", vpTit: "Competicions en directe", vpTxt: "Horaris, sèries i carrers, resultats al moment, medalles, millors marques, puntuació del club i rànquings d'accés. Tota la temporada en una app!", vpObrir: "Obrir les competicions", vpInst: "També la pots instal·lar com a app a part: obre-la i, al menú del navegador, toca «Afegir a la pantalla d'inici».", vpVist: "Ja ho he vist", vpTanca: "Tancar", jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
+      vpNou: "🚀 NOVETAT AL CLUB", vpTit: "Competicions en directe", vpTxt: "Horaris, sèries i carrers, resultats al moment, medalles, millors marques, puntuació del club i rànquings d'accés. Tota la temporada en una app!", vpObrir: "Obrir les competicions", vpInst: "També la pots instal·lar com a app a part: obre-la i, al menú del navegador, toca «Afegir a la pantalla d'inici».", vpVist: "Ja ho he vist", vpTanca: "Tancar", xxTit: "Les nostres xarxes", xxTxt: "Segueix el club i no et perdis res: resultats, fotos, novetats i la botiga.", xxIg: "Fotos, vídeos i el resum de cada competició", xxFb: "Novetats i àlbums de fotos", xxTg: "Canal de Telegram: resultats en directe, medalles i millors marques", xxWa: "Escriu-nos pel WhatsApp del club", xxBot: "Roba i material del club", xxRes: "Horaris i resultats en directe", tgNou: "📣 NOU", tgTit: "El club ja té canal de Telegram!", tgTxt: "Avisos de cada competició, resultats en directe, medalles i millors marques del club. Uneix-t'hi i no et perdis res!", tgBt: "Unir-me al canal", tgTotes: "Veure totes les xarxes", tgAmaga: "Entesos", jdTit: "Navàs Swim Pro · el joc de natació del club", jdNou: "🚀 Novetat!", jdTxt: "Mode història: entrena cada setmana, competeix a la lliga i puja de Prebenjamí a Sènior. Prova la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentació:", jdAmaga: "Ja ho he vist", 
       benvinguda: "Benvingut/da a l'app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Només ho veus tu: aquest apartat encara està tancat per als nedadors (MÒDULS).",
@@ -209,7 +209,7 @@ comEtDiemEq: "És el nom que veuran els teus companys a l'apartat Equip (màx. 2
       asTit: "🎂 Cumpleaños de hoy", asProp: "Próximos días:", asNomes: "Solo lo ve el equipo técnico y los monitores.",
       mcTit: "🏆 Mejores marcas", mcTotal: "¡Esta temporada ({t}) el equipo lleva {n} mejores marcas! 🚀", mcUlt: "Últimos días:",
       rcBt: "🏅 Mejores tiempos del club", rcTit: "Mejores tiempos del club", rcTxt: "El mejor tiempo del club en cada prueba, por categoría (la que tenía cuando nadó), sexo y piscina. Sin nombres. Solo tiempos electrónicos, desde el {d}: pueden faltar tiempos antiguos.", rcNois: "Chicos", rcNoies: "Chicas", rcBuit: "Todavía no hay tiempos para esta selección.", rcAny: "año",
-      vpNou: "🚀 NOVEDAD EN EL CLUB", vpTit: "Competiciones en directo", vpTxt: "Horarios, series y calles, resultados al momento, medallas, mejores marcas, puntuación del club y rankings de acceso. ¡Toda la temporada en una app!", vpObrir: "Abrir las competiciones", vpInst: "También la puedes instalar como app aparte: ábrela y, en el menú del navegador, toca «Añadir a la pantalla de inicio».", vpVist: "Ya lo he visto", vpTanca: "Cerrar", jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
+      vpNou: "🚀 NOVEDAD EN EL CLUB", vpTit: "Competiciones en directo", vpTxt: "Horarios, series y calles, resultados al momento, medallas, mejores marcas, puntuación del club y rankings de acceso. ¡Toda la temporada en una app!", vpObrir: "Abrir las competiciones", vpInst: "También la puedes instalar como app aparte: ábrela y, en el menú del navegador, toca «Añadir a la pantalla de inicio».", vpVist: "Ya lo he visto", vpTanca: "Cerrar", xxTit: "Nuestras redes", xxTxt: "Sigue al club y no te pierdas nada: resultados, fotos, novedades y la tienda.", xxIg: "Fotos, vídeos y el resumen de cada competición", xxFb: "Novedades y álbumes de fotos", xxTg: "Canal de Telegram: resultados en directo, medallas y mejores marcas", xxWa: "Escríbenos por el WhatsApp del club", xxBot: "Ropa y material del club", xxRes: "Horarios y resultados en directo", tgNou: "📣 NUEVO", tgTit: "¡El club ya tiene canal de Telegram!", tgTxt: "Avisos de cada competición, resultados en directo, medallas y mejores marcas del club. ¡Únete y no te pierdas nada!", tgBt: "Unirme al canal", tgTotes: "Ver todas las redes", tgAmaga: "Entendido", jdTit: "Navàs Swim Pro · el juego de natación del club", jdNou: "🚀 ¡Novedad!", jdTxt: "Modo historia: entrena cada semana, compite en la liga y sube de Prebenjamín a Sénior. ¡Prueba la demo!", jdBt: "Jugar a la demo", jdVideo: "Mira el vídeo de presentación:", jdAmaga: "Ya lo he visto", 
       benvinguda: "Bienvenido/a a la app del Club Natació Navàs",
       oficial: "App oficial del Club Natació Navàs",
       ocultModul: "👁️ Solo lo ves tú: este apartado todavía está cerrado para los nadadores (MÒDULS).",
@@ -364,7 +364,6 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     asOp_present: "✅ Present", asOp_tard: "⏰ Tard", asOp_abans: "↩️ Abans", asOp_tardabans: "⏰↩️ Tard i abans", asOp_avisat: "📩 No (avisat)", asOp_falta: "❌ No" });
   Object.assign(T.es, { asAigua: "💧 Agua", asFisic: "🏋️ Físico", asCanvia: "Cambiar (admin):", asDesat: "Guardado ✅",
     asOp_present: "✅ Presente", asOp_tard: "⏰ Tarde", asOp_abans: "↩️ Antes", asOp_tardabans: "⏰↩️ Tarde y antes", asOp_avisat: "📩 No (avisado)", asOp_falta: "❌ No" });
-  Object.assign(T.ca, { asComp: "Competició" }); Object.assign(T.es, { asComp: "Competición" });   // v122
   Object.assign(T.ca, { quinaSes: "A quina sessió?", sesTot: "Tot el dia", sesAigua: "💧 Només aigua", sesFisic: "🏋️ Només físic", sesNomesA: "només aigua", sesNomesF: "només físic" });
   Object.assign(T.es, { quinaSes: "¿A qué sesión?", sesTot: "Todo el día", sesAigua: "💧 Solo agua", sesFisic: "🏋️ Solo físico", sesNomesA: "solo agua", sesNomesF: "solo físico" });
   Object.assign(T.ca, { wellMostra: "Mostrar el wellness de prova a Avui", wellAmaga: "Amagar el wellness de prova d'Avui" });
@@ -467,7 +466,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       // Escriptura: directament a Apps Script (com sempre). Després, la torre oblida el que tenia d'aquest usuari.
       return cridaApps(cos).then(function (r) {
         if (!cos.token || NO_INVALIDA[accio] || !torreOk) return r;
-        return postJson(TORRE + "/api", { accio: "_invalida", token: cos.token, de: accio }).catch(function () {}).then(function () { return r; });   // v122: la torre només renova el que canvia aquesta acció
+        return postJson(TORRE + "/api", { accio: "_invalida", token: cos.token }).catch(function () {}).then(function () { return r; });
       });
     }
     return provaTorre().then(function (ok) {
@@ -962,6 +961,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         estatModul("equip") === "no" ? null : el("button", { type: "button", class: "btn2", text: "💬 " + t("anivFelicita"), onclick: function () { estat.pestanya = "equip"; estat.eqTab = "xat"; pantallaApp(); } })]));
       if (veuLlancJoc()) cos.appendChild(targetaJocDemo(true));
       llancVisor();
+      if (veuAvisTelegram()) cos.appendChild(targetaTelegram());                                       // v122
       var tas = targetaAnivStaff(); if (tas) cos.appendChild(tas);
       var tmc = targetaMillorsClub(); if (tmc) cos.appendChild(tmc);
       if (estatModul("wellness") === "on" && d.rol !== "PARE" && !(d.wellness && d.wellness.no) && !avuiNet()) {
@@ -2588,7 +2588,6 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (/abans/i.test(f.punt)) return ["as-t", t("pAbans")];
         return ["as-ok", t("asPresent")];
       }
-      if (f.comp) return ["as-cp", "🏆 " + t("asComp")];   // v122: era en una competició
       return (/avisat/i.test(f.punt) || f.app) ? ["as-av", t("asFaltaAv")] : ["as-no", t("asFalta")];
     }
     function pct(a, b) { return b ? Math.round(a / b * 100) + "%" : "—"; }
@@ -2619,7 +2618,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var mk = estat.asMes, y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
       var i = mesos.indexOf(mk);
       var l = fs.filter(function (f) { return f.data.slice(0, 7) === mk; });
-      function compta(x) { return x.filter(function (f) { return f.present || f.comp; }).length; }
+      function compta(x) { return x.filter(function (f) { return f.present; }).length; }
       cont.appendChild(el("div", { class: "cal-nav" }, [
         el("button", { type: "button", class: "cal-fl", "aria-label": "‹", text: "‹", disabled: i >= mesos.length - 1, onclick: function () { estat.asMes = mesos[i + 1]; estat.asDia = null; dibuixa(ultimaR); } }),
         el("strong", { text: MESOS[estat.idioma][m - 1] + " " + y + " · " + pct(compta(l), l.length) }),
@@ -2635,13 +2634,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         var cls = "";
         if (del.length) {
           var es = del.map(function (f) { return estatFila(f)[0]; });
-          cls = es.indexOf("as-no") >= 0 ? "as-no" : (es.indexOf("as-av") >= 0 ? "as-av" : (es.indexOf("as-t") >= 0 ? "as-t" : (es.indexOf("as-cp") >= 0 ? "as-cp" : "as-ok")));
+          cls = es.indexOf("as-no") >= 0 ? "as-no" : (es.indexOf("as-av") >= 0 ? "as-av" : (es.indexOf("as-t") >= 0 ? "as-t" : "as-ok"));
         }
         g.appendChild(el("button", { type: "button", class: "cal-gdia " + cls + (dk === estat.asDia ? " sel" : ""), disabled: !del.length, "aria-label": dk,
           onclick: function () { estat.asDia = dk; dibuixa(ultimaR); } }, [el("span", { text: String(d) })]));
       })(d);
       cont.appendChild(g);
-      cont.appendChild(el("div", { class: "as-lleg gris" }, [["as-ok", t("asPresent")], ["as-t", "⏰ " + t("asTardC")], ["as-cp", "🏆 " + t("asComp")], ["as-av", t("asFaltaAv")], ["as-no", t("asFalta")]].map(function (x) {
+      cont.appendChild(el("div", { class: "as-lleg gris" }, [["as-ok", t("asPresent")], ["as-t", "⏰ " + t("asTardC")], ["as-av", t("asFaltaAv")], ["as-no", t("asFalta")]].map(function (x) {
         return el("span", {}, [el("span", { class: "as-q " + x[0] }), x[1].replace(/^\S+\s/, "")]); })));
       var dia = estat.asDia && estat.asDia.slice(0, 7) === mk ? estat.asDia : null;
       if (dia) {
@@ -2680,7 +2679,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       if (!fs.length) { cont.appendChild(el("div", { class: "caixa gris", text: t("asBuit") })); return; }
       var mesK = fs[0].data.slice(0, 7);
       var delMes = fs.filter(function (f) { return f.data.slice(0, 7) === mesK; });
-      function compta(l) { return l.filter(function (f) { return f.present || f.comp; }).length; }
+      function compta(l) { return l.filter(function (f) { return f.present; }).length; }
       var tard = fs.filter(function (f) { return f.present && /tard/i.test(f.punt); }).length;
       var abans = fs.filter(function (f) { return f.present && /abans/i.test(f.punt); }).length;
       cont.appendChild(el("div", { class: "as-res" }, [
@@ -3156,6 +3155,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       modul("reunions", "🤝", t("reunio")),
       modul("quotes", "💶", t("quotes")),
       item("⏱️", t("visorMenu"), function () { obreDirecte(); }),                                     // v113
+      item("📲", t("xxTit"), pantallaXarxes),                                                           // v122
       !estat.veureCom && estat.inici && estat.inici.rol === "ADMIN" ? item("✅", t("admTit"), pantallaAprovar) : null,
       (function () { var d0 = dades() || {}; return (d0.rol === "NEDADOR" || d0.rol === "PARE" || d0.rol === "MASTER") ?
         item("👋", t("baixa"), function () { tanca(); pantallaBaixa(); }) : null; })(),
@@ -3996,6 +3996,36 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   var JOC_VIDEO = "https://cnnavas.github.io/joc/promo.mp4";     // si el vídeo no hi és, no surt res
   var JOC_POSTER = "https://cnnavas.github.io/joc/promo.jpg";    // portada del vídeo (si no hi és, es veu el primer fotograma)
   var JOC_LLANC_FINS = "2027-01-10";
+  // v122 · Les nostres xarxes (☰) i avís del canal de Telegram a Avui (del 20/12 fins al 17/1 o fins que toquin «Entesos»)
+  var XARXES = [
+    { ic: "📸", nom: "Instagram", sub: "xxIg", url: "https://www.instagram.com/clubnatacionavas" },
+    { ic: "✈️", nom: "Telegram", sub: "xxTg", url: "https://t.me/clubnatacionavas" },
+    { ic: "📘", nom: "Facebook", sub: "xxFb", url: "https://www.facebook.com/share/1HBvrHNNmP/" },
+    { ic: "💬", nom: "WhatsApp", sub: "xxWa", url: "https://wa.me/34722411723" },
+    { ic: "🛍️", nom: "Botiga", sub: "xxBot", url: "https://cnnavas.github.io/botiga/" },
+    { ic: "⏱️", nom: "Competicions", sub: "xxRes", url: "https://cnnavas.github.io/competicions/" }];
+  var TG_DES_DE = "2026-12-20", TG_FINS = "2027-01-17";
+  function pantallaXarxes() {
+    pantallaSimple("📲 " + t("xxTit"), [el("p", { class: "gris", text: t("xxTxt") })].concat(XARXES.map(function (x) {
+      return el("a", { href: x.url, target: "_blank", rel: "noopener", class: "caixa xx" }, [
+        el("div", {}, [el("strong", { text: x.ic + " " + x.nom })]),
+        el("div", { class: "gris", text: t(x.sub) })]);
+    })));
+  }
+  function veuAvisTelegram() {
+    var a = new Date(), avui = a.getFullYear() + "-" + ("0" + (a.getMonth() + 1)).slice(-2) + "-" + ("0" + a.getDate()).slice(-2);
+    return llegeix("tgVist") !== "1" && avui >= TG_DES_DE && avui <= TG_FINS;
+  }
+  function targetaTelegram() {
+    return el("div", { class: "caixa jd" }, [
+      el("div", { class: "jd-nou", text: t("tgNou") }),
+      el("h2", { text: "✈️ " + t("tgTit") }),
+      el("div", { text: t("tgTxt") }),
+      el("a", { href: "https://t.me/clubnatacionavas", target: "_blank", rel: "noopener", class: "btn", text: "✈️ " + t("tgBt") }),
+      el("button", { type: "button", class: "btn2", text: "📲 " + t("tgTotes"), onclick: pantallaXarxes }),
+      el("button", { type: "button", class: "btn3", text: t("tgAmaga"), onclick: function () { escriu("tgVist", "1"); pantallaApp(); } })]);
+  }
+
   function targetaJocDemo(llanc) {
     var v = el("video", { controls: "", preload: "metadata", playsinline: "", poster: JOC_POSTER, src: JOC_VIDEO, class: "jd-video" });
     var vbox = el("div", { class: "jd-vbox" }, [el("div", { class: "gris", text: t("jdVideo") }), v]);
