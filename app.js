@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "117";
+var VERSIO_APP = "118";
 (function () {
   "use strict";
 
@@ -944,8 +944,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       }
       if (estatModul("setmana") !== "no" && (estatModul("fisic") === "on" || d.rol === "ADMIN" || d.rol === "TECNIC")) cos.appendChild(targetaFisicAvui());
       (d.convs || []).forEach(function (c) { cos.appendChild(targetaConv(c)); });
-      var potAvisar = (d.rol === "NEDADOR" || d.rol === "PARE" || d.rol === "MASTER" || d.rol === "ADMIN") && !estat.veureCom &&
-        (estatModul("avisar") === "on" || d.rol === "ADMIN") && (d.rol === "ADMIN" || (d.fills || []).some(function (f) { return f.entreno; }));
+      var potAvisar = potAvisarD(d);
       if (potAvisar || (d.faltes && d.faltes.length)) {
         var tecnic = d.rol === "ADMIN" || d.rol === "TECNIC";
         var fl = [el("h2", { text: tecnic ? t("faltesTit") : t("avisarTit") })];
@@ -1320,6 +1319,12 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     return cont;
   }
 
+  // v118 · qui pot avisar d'una falta (Avui i Assistència)
+  function potAvisarD(d) {
+    d = d || {};
+    return (d.rol === "NEDADOR" || d.rol === "PARE" || d.rol === "MASTER" || d.rol === "ADMIN") && !estat.veureCom &&
+      (estatModul("avisar") === "on" || d.rol === "ADMIN") && (d.rol === "ADMIN" || (d.fills || []).some(function (f) { return f.entreno; }));
+  }
   function pantallaAvisar() {
     var d = estat.inici || {};
     var fills = (d.fills || []).filter(function (f) { return f.entreno; });
@@ -2602,6 +2607,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       ultimaR = r;
       cont.textContent = "";
       if (!r.ok) { cont.appendChild(el("div", { class: "caixa gris", text: terr(r.error) })); return; }
+      // v118 · també es pot avisar des d'Assistència (no només des d'Avui)
+      var di = estat.inici || {};
+      if (di.rol !== "ADMIN" && di.rol !== "TECNIC" && potAvisarD(di)) {
+        var fa = (di.faltes || []).map(function (f) {
+          return el("div", { class: "falta" }, [el("div", {}, [el("strong", { text: ((di.fills || []).length > 1 ? f.nom + " · " : "") + f.tipus + " · " + dCurt(f.data) }),
+            el("div", { class: "gris", text: f.motiu + (f.perPares ? " (" + t("perPares") + ")" : "") })])]);
+        });
+        cont.appendChild(el("div", { class: "caixa" }, [el("h2", { text: t("avisarTit") })].concat(fa.length ? fa : [el("span", { class: "gris", text: t("avisarTxt") })])
+          .concat([el("button", { type: "button", class: "btn3", text: "📢 " + t("avisarBtn"), onclick: pantallaAvisar })])));
+      }
       if (r.tecnic) { cont.appendChild(el("div", { class: "caixa gris", text: t("asTecnic") })); return; }
       if (r.llista) cont.appendChild(selectorTecnic(r, function () { dibuixa(r); }));
       if (!r.nedadors.length) { cont.appendChild(el("div", { class: "caixa gris", text: r.majors ? t("asMajors") : t("asBuit") })); return; }
