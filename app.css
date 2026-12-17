@@ -731,3 +731,6 @@ a.caixa.xx strong{font-size:1.05rem}
 .xx-ic{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit;min-width:0}
 .xx-ic .xx-e{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45rem;background:#111;border:2px solid #FFD400}
 .xx-ic .xx-n{font-size:.68rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* v122 · dia de competició */
+.as-cp{background:#12304a;color:#8cc8ff}.cal-gdia.as-cp{background:#12304a;color:#8cc8ff}.as-q.as-cp{background:#3b82c4}
