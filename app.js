@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "120";
+var VERSIO_APP = "121";
 (function () {
   "use strict";
 
@@ -475,6 +475,41 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     });
   }
 
+  // v121 · OBRIR AL MOMENT: el mòbil recorda l'última resposta d'algunes pantalles (Setmana, Calendari, Temps, Assistència)
+  // i l'ensenya a l'instant; quan arriba la nova (torre o Apps Script), la torna a pintar si ha canviat.
+  // Res de wellness, convocatòries, quotes ni xat. Es guarda per compte i s'esborra en sortir. Com a molt 7 dies.
+  var RAPID_DIES = 7;
+  function hashCurt(t) { var h = 5381; t = String(t || ""); for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function clauRapida(accio, dades) {
+    var c = Object.assign({ accio: accio }, dades || {}); delete c.token;
+    return "cnnR_" + hashCurt(String(estat.token) + (estat.modeMaster ? "|M" : "")) + "_" + hashCurt(JSON.stringify(c));
+  }
+  function llegeixRapida(k) {
+    try { var x = JSON.parse(localStorage.getItem(k) || "null"); return x && x.r && Date.now() - x.t < RAPID_DIES * 864e5 ? x.r : null; } catch (e) { return null; }
+  }
+  function desaRapida(k, r) {
+    try { var txt = JSON.stringify({ t: Date.now(), r: r }); if (txt.length < 400000) localStorage.setItem(k, txt); }
+    catch (e) { netejaRapida(); }
+  }
+  function netejaRapida() {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("cnnR_") === 0) localStorage.removeItem(k); }); } catch (e) {}
+  }
+  // cb(r) es pot cridar dues vegades: primer amb la còpia del mòbil i després amb la nova (només si ha canviat)
+  function cridaRapida(accio, dades, cb) {
+    if (dades && dades.veureCom) { crida(accio, dades).then(cb); return; }   // «Veure com…»: sense còpia
+    var k = clauRapida(accio, dades), vell = llegeixRapida(k);
+    if (vell) Promise.resolve().then(function () { cb(vell); });   // quan la pantalla ja és a lloc
+    crida(accio, dades).then(function (r) {
+      if (r && r.ok) {
+        if (vell && JSON.stringify(vell) === JSON.stringify(r)) return;
+        desaRapida(k, r); cb(r); return;
+      }
+      if (r && r.error === "sessio") netejaRapida();
+      if (vell && r && r.error === "xarxa") return;        // sense connexió: es queda la còpia
+      cb(r);
+    });
+  }
+
   // ---------- Primer accés (activar) ----------
   var alta = { pas: 1, codi: "", usuari: "", pw1: "", pw2: "", accepta: false };
 
@@ -643,7 +678,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   }
 
   function desaToken(tk) { estat.token = tk; escriu("token", tk); }
-  function oblida() { estat.token = null; estat.inici = null; escriu("token", null); escriu("inici", null); }
+  function oblida() { estat.token = null; estat.inici = null; escriu("token", null); escriu("inici", null); netejaRapida(); }
   // v100 · Diversos comptes al mateix mòbil (p. ex. la mare i la filla que encara no té mòbil). Canvi sense contrasenya.
   function comptes() { try { return JSON.parse(llegeix("comptes") || "[]").filter(function (x) { return x && x.tk; }); } catch (e) { return []; } }
   function desaComptes(l) { escriu("comptes", JSON.stringify(l.slice(0, 5))); }
@@ -1083,7 +1118,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       });
     }
     if (estat.cacheSetmana) dibuixa(estat.cacheSetmana); else cont.appendChild(el("div", { class: "carrega", text: t("carregant") }));
-    crida("setmana", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) {
+    cridaRapida("setmana", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }, function (r) {
       if (r.ok) estat.cacheSetmana = r;
       if (estat.pestanya === "setmana" && cont.isConnected) dibuixa(r.ok || !estat.cacheSetmana ? r : estat.cacheSetmana);
     });
@@ -1308,6 +1343,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       cont.appendChild(selector(rr));
       if (zoom === "temp") vistaTemp(rr); else if (zoom === "dia") vistaDia(rr); else vistaMes(rr);
     }
+    var kCal = estat.veureCom ? null : clauRapida("calendari+", {});                                   // v121
+    if (!estat.cacheCal && kCal) estat.cacheCal = llegeixRapida(kCal);
     if (estat.cacheCal) dibuixa(estat.cacheCal); else cont.appendChild(el("div", { class: "carrega", text: t("carregant") }));
     var reuP = estatModul("reunions") === "no" ? Promise.resolve(null) : crida("reunions", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).catch(function () { return null; });
     Promise.all([crida("calendari", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }), reuP]).then(function (a) {
@@ -1316,7 +1353,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         r.evs.push({ nom: "🤝 " + t("reCalNom").replace("{h}", x.hora) + (rr2.tecnic ? " · " + x.nom : "") + " · " + x.lloc + (x.aten ? " (" + x.aten + ")" : ""), inici: x.data, fi: x.data, cat: t("reCalCat"), color: "#F1C332", per: null });
       });
       if (r.ok && r.evs) r.evs.sort(function (x, y) { return String(x.inici).localeCompare(String(y.inici)); });
-      if (r.ok) estat.cacheCal = r;
+      if (r.ok && estat.cacheCal && JSON.stringify(estat.cacheCal) === JSON.stringify(r)) return;   // v121: res de nou
+      if (r.ok) { estat.cacheCal = r; if (kCal) desaRapida(kCal, r); }
       if (estat.pestanya === "calendari" && cont.isConnected) dibuixa(r.ok || !estat.cacheCal ? r : estat.cacheCal);
     });
     if (!estat.cacheSetmana && estatModul("setmana") !== "no") crida("setmana", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null }).then(function (r) { if (r.ok) estat.cacheSetmana = r; });
@@ -1964,7 +2002,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       cont.appendChild(el("div", { class: "gris", text: t("tmTxt") + " " + t("tmManual") + "." }));
     }
     function carrega() {
-      crida("temps", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, idCnn: estat.tecSel || null }).then(function (r) {
+      cridaRapida("temps", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, idCnn: estat.tecSel || null }, function (r) {
         if (estat.pestanya === "temps" && cont.isConnected) dibuixa(r);
       });
     }
@@ -2673,7 +2711,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       cont.appendChild(el("div", { class: "gris", text: t("asTxt") }));
     }
     function carrega() {
-      crida("assistencia", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, idCnn: estat.tecSel || null }).then(function (r) {
+      cridaRapida("assistencia", { token: estat.token, veureCom: estat.veureCom ? estat.veureCom.id : null, idCnn: estat.tecSel || null }, function (r) {
         if (estat.pestanya === "assistencia" && cont.isConnected) dibuixa(r);
       });
     }
