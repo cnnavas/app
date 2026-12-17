@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "119";
+var VERSIO_APP = "120";
 (function () {
   "use strict";
 
@@ -364,6 +364,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     asOp_present: "✅ Present", asOp_tard: "⏰ Tard", asOp_abans: "↩️ Abans", asOp_tardabans: "⏰↩️ Tard i abans", asOp_avisat: "📩 No (avisat)", asOp_falta: "❌ No" });
   Object.assign(T.es, { asAigua: "💧 Agua", asFisic: "🏋️ Físico", asCanvia: "Cambiar (admin):", asDesat: "Guardado ✅",
     asOp_present: "✅ Presente", asOp_tard: "⏰ Tarde", asOp_abans: "↩️ Antes", asOp_tardabans: "⏰↩️ Tarde y antes", asOp_avisat: "📩 No (avisado)", asOp_falta: "❌ No" });
+  Object.assign(T.ca, { quinaSes: "A quina sessió?", sesTot: "Tot el dia", sesAigua: "💧 Només aigua", sesFisic: "🏋️ Només físic", sesNomesA: "només aigua", sesNomesF: "només físic" });
+  Object.assign(T.es, { quinaSes: "¿A qué sesión?", sesTot: "Todo el día", sesAigua: "💧 Solo agua", sesFisic: "🏋️ Solo físico", sesNomesA: "solo agua", sesNomesF: "solo físico" });
   Object.assign(T.ca, { wellMostra: "Mostrar el wellness de prova a Avui", wellAmaga: "Amagar el wellness de prova d'Avui" });
   Object.assign(T.es, { wellMostra: "Mostrar el wellness de prueba en Hoy", wellAmaga: "Ocultar el wellness de prueba de Hoy" });
   Object.assign(T.ca.errors, { no_trobat: "No he trobat aquesta sessió a la llista d'assistència." });
@@ -952,7 +954,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         var fl = [el("h2", { text: tecnic ? t("faltesTit") : t("avisarTit") })];
         (d.faltes || []).forEach(function (f) {
           fl.push(el("div", { class: "falta" }, [
-            el("div", {}, [el("strong", { text: (tecnic || (d.fills || []).length > 1 ? f.nom + " · " : "") + f.tipus + " · " + dCurt(f.data) }),
+            el("div", {}, [el("strong", { text: (tecnic || (d.fills || []).length > 1 ? f.nom + " · " : "") + f.tipus + (f.sessio ? " (" + t(f.sessio === "fisic" ? "sesNomesF" : "sesNomesA") + ")" : "") + " · " + dCurt(f.data) }),
               el("div", { class: "gris", text: f.motiu + (f.perPares ? " (" + t("perPares") + ")" : "") })]),
             tecnic ? null : el("button", { type: "button", class: "btn2 falta-x", text: t("anullar"), onclick: function () {
               if (!window.confirm(t("anullarSeg"))) return;
@@ -1330,7 +1332,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   function pantallaAvisar() {
     var d = estat.inici || {};
     var fills = (d.fills || []).filter(function (f) { return f.entreno; });
-    var s = { id: fills.length ? fills[0].id : "", data: null, tipus: null };
+    var s = { id: fills.length ? fills[0].id : "", data: null, tipus: null, sessio: "" };
     var err = el("div", { class: "err", role: "alert" });
     var motiu = el("textarea", { class: "wtx", rows: "3", maxlength: "300", placeholder: t("motiuPh") });
     function avuiMes(n) { var x = new Date(Date.now() + n * 864e5); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
@@ -1346,11 +1348,15 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         var val = ["No vinc", "Arribaré tard", "Marxaré abans"][i];
         return el("button", { type: "button", class: "wbtn" + (s.tipus === val ? " on" : ""), text: tx, onclick: function () { s.tipus = val; pinta2(); } });
       }));
+      // v120 · a quina sessió: tot el dia (per defecte), només aigua o només físic
+      var sessio = el("div", { class: "wb" }, [["", t("sesTot")], ["aigua", t("sesAigua")], ["fisic", t("sesFisic")]].map(function (o) {
+        return el("button", { type: "button", class: "wbtn" + (s.sessio === o[0] ? " on" : ""), text: o[1], onclick: function () { s.sessio = o[0]; pinta2(); } });
+      }));
       var bt = el("button", { type: "button", class: "btn", text: t("enviarAvis"), onclick: function () {
         err.textContent = "";
         if (!s.data || !s.tipus || motiu.value.trim().length < 3) { err.textContent = t("avisFalta"); return; }
         bt.disabled = true; bt.textContent = t("carregant");
-        crida("avisarFalta", { token: estat.token, idCnn: s.id, data: s.data, tipus: s.tipus, motiu: motiu.value }).then(function (r) {
+        crida("avisarFalta", { token: estat.token, idCnn: s.id, data: s.data, tipus: s.tipus, motiu: motiu.value, sessio: s.sessio }).then(function (r) {
           if (r.ok) { window.alert(r.prova ? t("avisProva") : t("avisEnviat")); estat.pestanya = "avui"; carregaInici(); }
           else { err.textContent = terr(r.error); bt.disabled = false; bt.textContent = t("enviarAvis"); }
         });
@@ -1360,6 +1366,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         fillsB,
         el("div", { class: "wq" }, [el("div", { class: "wq-t", text: t("quinDia") }), dies]),
         el("div", { class: "wq" }, [el("div", { class: "wq-t", text: t("queFas") }), tipus]),
+        el("div", { class: "wq" }, [el("div", { class: "wq-t", text: t("quinaSes") }), sessio]),
         el("div", { class: "wq" }, [el("div", { class: "wq-t", text: t("motiu") }), motiu, el("div", { class: "gris", text: t("motiuAjuda") })]),
         err, bt
       ]);
@@ -2616,7 +2623,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var di = estat.inici || {};
       if (di.rol !== "ADMIN" && di.rol !== "TECNIC" && potAvisarD(di)) {
         var fa = (di.faltes || []).map(function (f) {
-          return el("div", { class: "falta" }, [el("div", {}, [el("strong", { text: ((di.fills || []).length > 1 ? f.nom + " · " : "") + f.tipus + " · " + dCurt(f.data) }),
+          return el("div", { class: "falta" }, [el("div", {}, [el("strong", { text: ((di.fills || []).length > 1 ? f.nom + " · " : "") + f.tipus + (f.sessio ? " (" + t(f.sessio === "fisic" ? "sesNomesF" : "sesNomesA") + ")" : "") + " · " + dCurt(f.data) }),
             el("div", { class: "gris", text: f.motiu + (f.perPares ? " (" + t("perPares") + ")" : "") })])]);
         });
         cont.appendChild(el("div", { class: "caixa" }, [el("h2", { text: t("avisarTit") })].concat(fa.length ? fa : [el("span", { class: "gris", text: t("avisarTxt") })])
