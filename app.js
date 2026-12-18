@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "124";
+var VERSIO_APP = "125";
 (function () {
   "use strict";
 
@@ -2595,7 +2595,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     }
     function pct(a, b) { return b ? Math.round(a / b * 100) + "%" : "—"; }
     // v117 · «💧 Aigua · Federats petits» / «🏋️ Físic · Físic petits»
-    function nomSessio(f) { return (f.tipus === "fisic" ? t("asFisic") : t("asAigua")) + " · " + f.grup.replace(/^(Dl|Dt|Dc|Dj|Dv|Ds|Dg)\s+/, "").replace(/·\s*F[ií]sic\s+/i, "· "); }
+    function nomSessio(f) { if (f.sint) return "🏆 " + f.comp; return (f.tipus === "fisic" ? t("asFisic") : t("asAigua")) + " · " + f.grup.replace(/^(Dl|Dt|Dc|Dj|Dv|Ds|Dg)\s+/, "").replace(/·\s*F[ií]sic\s+/i, "· "); }
     function clauEstat(f) {
       if (f.present) return /tard i/i.test(f.punt) ? "tardabans" : (/tard/i.test(f.punt) ? "tard" : (/abans/i.test(f.punt) ? "abans" : "present"));
       return /avisat/i.test(f.punt) ? "avisat" : "falta";
@@ -2621,10 +2621,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       var mk = estat.asMes, y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7));
       var i = mesos.indexOf(mk);
       var l = fs.filter(function (f) { return f.data.slice(0, 7) === mk; });
-      function compta(x) { return x.filter(function (f) { return f.present || f.comp; }).length; }
+      function compta(x) { return x.filter(function (f) { return !f.sint && (f.present || f.comp); }).length; }
+      function nReals(x) { return x.filter(function (f) { return !f.sint; }).length; }   // v125: els dies de competició sense sessió no compten
       cont.appendChild(el("div", { class: "cal-nav" }, [
         el("button", { type: "button", class: "cal-fl", "aria-label": "‹", text: "‹", disabled: i >= mesos.length - 1, onclick: function () { estat.asMes = mesos[i + 1]; estat.asDia = null; dibuixa(ultimaR); } }),
-        el("strong", { text: MESOS[estat.idioma][m - 1] + " " + y + " · " + pct(compta(l), l.length) }),
+        el("strong", { text: MESOS[estat.idioma][m - 1] + " " + y + " · " + pct(compta(l), nReals(l)) }),
         el("button", { type: "button", class: "cal-fl", "aria-label": "›", text: "›", disabled: i <= 0, onclick: function () { estat.asMes = mesos[i - 1]; estat.asDia = null; dibuixa(ultimaR); } })
       ]));
       var g = el("div", { class: "cal-graella" });
@@ -2651,7 +2652,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         l.filter(function (f) { return f.data === dia; }).sort(function (a, b) { return (a.tipus === "fisic") - (b.tipus === "fisic"); }).forEach(function (f) {
           var e = estatFila(f);
           caixa.appendChild(el("div", { class: "as-f" }, [el("div", { text: nomSessio(f) }), el("span", { class: "as-x " + e[0], text: e[1] })]));
-          if (ultimaR && ultimaR.admin) caixa.appendChild(editor(f, sel));
+          if (ultimaR && ultimaR.admin && !f.sint) caixa.appendChild(editor(f, sel));
         });
         cont.appendChild(caixa);
       } else cont.appendChild(el("div", { class: "gris", text: t("asToca") }));
@@ -2679,8 +2680,13 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         return el("button", { type: "button", class: n.id === sel.id ? "on" : "", text: String(n.nom).split(" ")[0], onclick: function () { estat.asSel = n.id; dibuixa(r); } });
       })));
       var fs = sel.files;
-      if (!fs.length) { cont.appendChild(el("div", { class: "caixa gris", text: t("asBuit") })); return; }
-      var mesK = fs[0].data.slice(0, 7);
+      // v125: dies de competició sense cap sessió (caps de setmana…): surten al calendari i a la llista, però no compten al %
+      var ambSes = {}; fs.forEach(function (f) { ambSes[f.data] = 1; });
+      var fsTot = fs.concat((sel.comps || []).filter(function (c) { return !ambSes[c.data]; })
+        .map(function (c) { return { data: c.data, grup: c.nom, tipus: "comp", present: false, punt: "", app: "", comp: c.nom, sint: true }; }))
+        .sort(function (a, b) { return b.data.localeCompare(a.data); });
+      if (!fsTot.length) { cont.appendChild(el("div", { class: "caixa gris", text: t("asBuit") })); return; }
+      var mesK = fsTot[0].data.slice(0, 7);
       var delMes = fs.filter(function (f) { return f.data.slice(0, 7) === mesK; });
       function compta(l) { return l.filter(function (f) { return f.present || f.comp; }).length; }
       var tard = fs.filter(function (f) { return f.present && /tard/i.test(f.punt); }).length;
@@ -2693,16 +2699,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         el("div", { class: "conv-h" }, [el("span", { text: t("asTard") }), el("strong", { text: String(tard) })]),
         el("div", { class: "conv-h" }, [el("span", { text: t("asAbans") }), el("strong", { text: String(abans) })])]));
       var mesos = [];
-      fs.forEach(function (f) { var k = f.data.slice(0, 7); if (mesos.indexOf(k) < 0) mesos.push(k); });
+      fsTot.forEach(function (f) { var k = f.data.slice(0, 7); if (mesos.indexOf(k) < 0) mesos.push(k); });
       var vista = estat.asVista || "cal";
       var tog = el("div", { class: "cal-zoom as-tog" }, [["cal", "🗓️ " + t("calendari")], ["llista", "☰ " + t("asLlista")]].map(function (z) {
         return el("button", { type: "button", class: vista === z[0] ? "on" : "", text: z[1], onclick: function () { estat.asVista = z[0]; dibuixa(r); } });
       }));
       cont.appendChild(tog);
-      if (vista === "cal") { calAssist(fs, mesos, sel); cont.appendChild(el("div", { class: "gris", text: t("asTxt") })); return; }
+      if (vista === "cal") { calAssist(fsTot, mesos, sel); cont.appendChild(el("div", { class: "gris", text: t("asTxt") })); return; }
       (mostraTot ? mesos : mesos.slice(0, 2)).forEach(function (mk) {
-        var l = fs.filter(function (f) { return f.data.slice(0, 7) === mk; });
-        var caixa = el("div", { class: "caixa" }, [el("h2", { text: MESOS[estat.idioma][Number(mk.slice(5)) - 1] + " " + mk.slice(0, 4) + " · " + pct(compta(l), l.length) })]);
+        var l = fsTot.filter(function (f) { return f.data.slice(0, 7) === mk; }), lr = l.filter(function (f) { return !f.sint; });
+        var caixa = el("div", { class: "caixa" }, [el("h2", { text: MESOS[estat.idioma][Number(mk.slice(5)) - 1] + " " + mk.slice(0, 4) + " · " + pct(compta(lr), lr.length) })]);
         l.forEach(function (f) {
           var e = estatFila(f);
           caixa.appendChild(el("div", { class: "as-f" }, [
