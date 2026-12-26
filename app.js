@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "127";
+var VERSIO_APP = "128";
 (function () {
   "use strict";
 
@@ -3117,7 +3117,9 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   // Força l'última versió: esborra la còpia guardada i torna a carregar (la sessió es manté)
   function actualitzaApp() {
     pinta(el("div", { class: "carrega", text: t("actualitzant") }));
-    var p1 = ("serviceWorker" in navigator) ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : Promise.resolve();
+    // v128 · Ja NO es dona de baixa el service worker: fer-ho matava la subscripció dels avisos (Firebase: «UNREGISTERED»)
+    // i el mòbil deixava de rebre notificacions fins al cap d'una setmana. Ara només es busca la versió nova del sw.js.
+    var p1 = ("serviceWorker" in navigator) ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.update().catch(function () {}); })); }) : Promise.resolve();
     var p2 = (window.caches && caches.keys) ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
     Promise.all([p1, p2]).catch(function () {}).then(function () { location.reload(); });
   }
@@ -4523,8 +4525,17 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       // Permís ja donat però el mòbil no recorda el token (p. ex. després de sortir): es torna a registrar en silenci
       // v102: si el servidor diu que no té cap mòbil actiu (p. ex. token caducat), se'n fa un de nou encara que sigui recent
       var mort = estat.inici && estat.inici.pushActiu === false && !!llegeix("push");
-      if (!mort && llegeix("push") && Date.now() - Number(llegeix("pushData") || 0) < 7 * 864e5) return;
-      pushToken().then(function (tk) { if (tk) desaPush(tk); }).catch(function () {});   // v111: si és mort, desaPush en demana un de nou
+      var vell = !llegeix("push") || Date.now() - Number(llegeix("pushData") || 0) >= 7 * 864e5;
+      // v128 · Cada vegada que s'obre l'app es mira (sense gastar res) si el mòbil encara té la subscripció als avisos.
+      // Si l'ha perdut (actualització, neteja del navegador…) o el token ha canviat, es torna a registrar en silenci.
+      navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+        if (!mort && !vell && sub) return;
+        return pushToken().then(function (tk) {
+          if (!tk) return;
+          if (!mort && !vell && tk === llegeix("push")) return;
+          return desaPush(tk);   // v111: si és mort, desaPush en demana un de nou
+        });
+      }).catch(function () {});
     } catch (e) {}
   }
   function targetaPush() {
