@@ -4530,7 +4530,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       // Si l'ha perdut (actualització, neteja del navegador…) o el token ha canviat, es torna a registrar en silenci.
       navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
         if (!mort && !vell && sub) return;
-        return pushToken().then(function (tk) {
+        // v128 · si el servidor diu que el mòbil és mort, es demana directament un token NOU (el guardat ja no serveix)
+        return (mort ? pushTokenNou() : pushToken()).then(function (tk) {
           if (!tk) return;
           if (!mort && !vell && tk === llegeix("push")) return;
           return desaPush(tk);   // v111: si és mort, desaPush en demana un de nou
