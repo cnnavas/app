@@ -735,3 +735,16 @@ a.caixa.xx strong{font-size:1.05rem}
 
 /* v122 · dia de competició */
 .as-cp{background:#12304a;color:#8cc8ff}.cal-gdia.as-cp{background:#12304a;color:#8cc8ff}.as-q.as-cp{background:#3b82c4}
+
+/* v129 · 💧 braçades */
+.brac-pill{position:relative;min-height:40px;padding:0 12px 0 8px;border-radius:999px;border:2px solid #F1C332;background:#111;color:#F1C332;font-weight:800;font-size:14px;display:flex;align-items:center;gap:4px;white-space:nowrap;align-self:center;font-variant-numeric:tabular-nums}
+.brac-pill .gota{width:24px;height:24px;object-fit:contain;display:block}
+.brac-mes{position:absolute;right:6px;top:-6px;color:#F1C332;font-weight:900;font-size:15px;pointer-events:none;animation:bracPuja 1.8s ease-out forwards}
+@keyframes bracPuja{0%{opacity:0;transform:translateY(8px)}15%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.brac-mes{animation:none;opacity:1}}
+.brac-gran{text-align:center;padding:18px 12px;border-radius:18px;background:#111;color:#fff;border:2px solid #F1C332;margin:6px 0 14px}
+.brac-gran .gota{width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 6px}.brac-gran .num{font-size:44px;font-weight:900;color:#F1C332;line-height:1.1;font-variant-numeric:tabular-nums}.brac-gran .lbl{font-weight:700;margin-bottom:8px}
+.brac-gran .gris{color:#D6D6D6}
+.brac-fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)}
+.brac-fila .d{flex:none;min-width:44px;color:#888;font-size:13px}.brac-fila .t{flex:1;min-width:0}.brac-fila .t small{display:block;color:#888;font-size:12px}
+.brac-fila b{flex:none;color:#C99A00;font-variant-numeric:tabular-nums}.brac-fila b.neg{color:#C0392B}
