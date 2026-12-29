@@ -748,3 +748,4 @@ a.caixa.xx strong{font-size:1.05rem}
 .brac-fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)}
 .brac-fila .d{flex:none;min-width:44px;color:#888;font-size:13px}.brac-fila .t{flex:1;min-width:0}.brac-fila .t small{display:block;color:#888;font-size:12px}
 .brac-fila b{flex:none;color:#C99A00;font-variant-numeric:tabular-nums}.brac-fila b.neg{color:#C0392B}
+.brac-sec{margin:16px 0 2px;font-size:15px;color:#F1C332}

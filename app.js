@@ -3391,7 +3391,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         cont.appendChild(h);
       }
       var g = el("div", { class: "pf-sec" }, [el("h2", { text: t("brCom") })]);
-      (r.regles || []).forEach(function (x) { g.appendChild(el("div", { class: "brac-fila" }, [el("span", { class: "d", "aria-hidden": "true", text: x[0] }), el("span", { class: "t" }, [document.createTextNode(x[1]), el("small", { text: x[3] })]), el("b", { text: "+" + x[2] })])); });
+      (r.regles || []).forEach(function (x) {
+        if (x.length === 1) { g.appendChild(el("h3", { class: "brac-sec", text: x[0] })); return; }   // títol d'apartat
+        g.appendChild(el("div", { class: "brac-fila" }, [el("span", { class: "d", "aria-hidden": "true", text: x[0] }), el("span", { class: "t" }, [document.createTextNode(x[1]), el("small", { text: x[3] })]), el("b", { text: /^\d/.test(x[2]) ? "+" + x[2] : x[2] })]));
+      });
       cont.appendChild(g);
       cont.appendChild(el("div", { class: "caixa gris", text: t("brBotiga") }));
       var bt = document.getElementById("bt-brac"); if (bt) { var n = bt.querySelector(".n"); if (n) n.textContent = r.guanya ? bracNum(r.saldo) : "…"; }
