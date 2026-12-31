@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "129";
+var VERSIO_APP = "130";
 (function () {
   "use strict";
 
@@ -3334,11 +3334,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   Object.assign(T.ca, { brTit: "Les meves braçades", brSaldo: "braçades", brCaduca: "Caduquen el {d}", brHist: "Què he guanyat", brCom: "Com en guanyo més",
     brBuit: "Encara no n'has guanyat cap. Entra cada dia a l'app i respon el wellness!", brProva: "🧪 Mode prova: només ho veus tu. La resta de l'equip encara no veu les braçades.",
     brAparador: "🔜 Pròximament! Aviat començaràs a guanyar braçades i les podràs canviar per material de la botiga.", brValor: "300 braçades = 1 € de material de la botiga",
-    brBotiga: "🛍️ Canviar-les a la botiga i els bons de descompte: aviat.", brAcc: "Acció", brBr: "Braçades", brTop: "Topall", brMenu: "Les meves braçades" });
+    brBotiga: "🛍️ Canviar-les a la botiga i els bons de descompte: aviat.", brCondTit: "Condicions d'ús", brCondIntro: "Abans de començar, llegeix com funcionen les Braçades. Són un gest del club per premiar que facis servir l'app i participis en la vida del club.", brAccepto: "He llegit i accepto les condicions d'ús", brTutor: "Nom i cognoms del pare, mare o tutor/a", brTutorAcc: "Com a pare, mare o tutor/a, accepto les condicions en nom del/la menor", brComenca: "Acceptar i començar", brNou: "Nou!", brVeureCond: "Veure les condicions d'ús", brErrTutor: "Escriu el nom del tutor/a i marca la casella.", brAcc: "Acció", brBr: "Braçades", brTop: "Topall", brMenu: "Les meves braçades" });
   Object.assign(T.es, { brTit: "Mis braçades", brSaldo: "braçades", brCaduca: "Caducan el {d}", brHist: "Qué he ganado", brCom: "Cómo gano más",
     brBuit: "Todavía no has ganado ninguna. ¡Entra cada día en la app y responde el wellness!", brProva: "🧪 Modo prueba: solo lo ves tú. El resto del equipo todavía no ve las braçades.",
     brAparador: "🔜 ¡Próximamente! Pronto empezarás a ganar braçades y las podrás cambiar por material de la tienda.", brValor: "300 braçades = 1 € de material de la tienda",
-    brBotiga: "🛍️ Canjearlas en la tienda y los vales de descuento: pronto.", brAcc: "Acción", brBr: "Braçades", brTop: "Tope", brMenu: "Mis braçades" });
+    brBotiga: "🛍️ Canjearlas en la tienda y los vales de descuento: pronto.", brCondTit: "Condiciones de uso", brCondIntro: "Antes de empezar, lee cómo funcionan las Braçades. Son un gesto del club para premiar que uses la app y participes en la vida del club.", brAccepto: "He leído y acepto las condiciones de uso", brTutor: "Nombre y apellidos del padre, madre o tutor/a", brTutorAcc: "Como padre, madre o tutor/a, acepto las condiciones en nombre del/la menor", brComenca: "Aceptar y empezar", brNou: "¡Nuevo!", brVeureCond: "Ver las condiciones de uso", brErrTutor: "Escribe el nombre del tutor/a y marca la casilla.", brAcc: "Acción", brBr: "Braçades", brTop: "Tope", brMenu: "Mis braçades" });
   function bracClau() { return "brac_" + String(estat.token || "").slice(0, 10); }
   function bracDades() { try { return JSON.parse(llegeix(bracClau()) || "null"); } catch (e) { return null; } }
   function bracNum(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -3346,7 +3346,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     var b = bracDades();
     if (!b || !b.veu || estat.veureCom) return null;
     return el("button", { type: "button", class: "brac-pill", id: "bt-brac", "aria-label": t("brTit") + (b.guanya ? ": " + bracNum(b.saldo) : ""), onclick: pantallaBracades },
-      [el("img", { class: "gota", src: "bracada-96.png", alt: "" }), el("span", { class: "n", text: b.guanya ? bracNum(b.saldo) : "…" })]);
+      [el("img", { class: "gota", src: "bracada-96.png", alt: "" }), el("span", { class: "n", text: b.cal ? t("brNou") : (b.guanya ? bracNum(b.saldo) : "…") })]);
   }
   function bracAnima(nou) {
     var bt = document.getElementById("bt-brac"); if (!bt) return;
@@ -3361,14 +3361,48 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       crida("bracades", { token: estat.token }).then(function (r) {
         if (!r || !r.ok) { estat.bracFet = false; return; }
         var abans = bracDades();
-        escriu(bracClau(), r.veu ? JSON.stringify({ veu: true, guanya: !!r.guanya, saldo: r.saldo || 0, mode: r.mode }) : null);
+        escriu(bracClau(), r.veu ? JSON.stringify({ veu: true, guanya: !!r.guanya, cal: !!r.cal, saldo: r.saldo || 0, mode: r.mode }) : null);
         var bt = document.getElementById("bt-brac");
         if (!r.veu) { if (bt && bt.parentNode) bt.parentNode.removeChild(bt); return; }
         if (!bt) { var cb = document.querySelector(".cap-bt"), nb = bracPill(); if (cb && nb) cb.insertBefore(nb, cb.lastChild); bt = document.getElementById("bt-brac"); }
-        else { var n = bt.querySelector(".n"); if (n) n.textContent = r.guanya ? bracNum(r.saldo) : "…"; }
+        else { var n = bt.querySelector(".n"); if (n) n.textContent = r.cal ? t("brNou") : (r.guanya ? bracNum(r.saldo) : "…"); }
         if (r.nou && r.nou.length) bracAnima(r.nou);
       });
     }, 1200);
+  }
+  function bracLlistaCond(cond) {
+    return el("ol", { class: "brac-cond" }, (cond || []).map(function (c) { return el("li", {}, [el("b", { text: c[0] + ". " }), document.createTextNode(c[1])]); }));
+  }
+  function bracVeuCond(cond) {
+    var c = el("div", { class: "brac" }, [bracLlistaCond(cond)]);
+    pantallaSimple(t("brCondTit"), [c]);
+  }
+  function bracCondicions(cont, r) {
+    cont.appendChild(el("div", { class: "brac-gran" }, [el("img", { class: "gota", src: "bracada.png", alt: "" }), el("div", { class: "lbl", text: t("brCondTit") })]));
+    cont.appendChild(el("p", { text: t("brCondIntro") }));
+    cont.appendChild(bracLlistaCond(r.condicions));
+    var chk = el("input", { type: "checkbox", id: "brAcc" }), nomT = null, chkT = null;
+    cont.appendChild(el("label", { class: "brac-chk", "for": "brAcc" }, [chk, el("span", { text: t("brAccepto") })]));
+    if (r.tutelat) {
+      nomT = el("input", { type: "text", id: "brTutNom", autocomplete: "name", maxlength: "80" });
+      chkT = el("input", { type: "checkbox", id: "brTutAcc" });
+      cont.appendChild(el("label", { class: "brac-camp", "for": "brTutNom" }, [el("span", { text: t("brTutor") }), nomT]));
+      cont.appendChild(el("label", { class: "brac-chk", "for": "brTutAcc" }, [chkT, el("span", { text: t("brTutorAcc") })]));
+    }
+    var err = el("div", { class: "caixa avis", role: "alert" });
+    var bt = el("button", { type: "button", class: "btn", text: t("brComenca"), disabled: true });
+    function valida() { bt.disabled = !chk.checked || (r.tutelat && (!chkT.checked || nomT.value.trim().length < 5)); }
+    chk.onchange = valida; if (chkT) { chkT.onchange = valida; nomT.oninput = valida; }
+    bt.onclick = function () {
+      bt.disabled = true; bt.textContent = t("carregant");
+      crida("bracades", { token: estat.token, hist: true, accepta: true, tutorNom: nomT ? nomT.value.trim() : "", tutorAccepta: chkT ? chkT.checked : false }).then(function (x) {
+        if (!x.ok) { err.textContent = x.error === "tutor" ? t("brErrTutor") : terr(x.error); if (!err.parentNode) cont.insertBefore(err, bt); bt.disabled = false; bt.textContent = t("brComenca"); return; }
+        escriu(bracClau(), JSON.stringify({ veu: true, guanya: !!x.guanya, cal: !!x.cal, saldo: x.saldo || 0, mode: x.mode }));
+        estat.bracFet = false; pantallaBracades();
+        setTimeout(function () { if (x.nou && x.nou.length) bracAnima(x.nou); }, 600);
+      });
+    };
+    cont.appendChild(bt);
   }
   function pantallaBracades() {
     var cont = el("div", { class: "brac" }, [el("div", { class: "carrega", text: t("carregant") })]);
@@ -3377,7 +3411,8 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       cont.textContent = "";
       if (!r.ok) { cont.appendChild(el("div", { class: "caixa gris", text: terr(r.error) })); return; }
       if (!r.veu) { cont.appendChild(el("div", { class: "caixa gris", text: t("brAparador") })); return; }
-      escriu(bracClau(), JSON.stringify({ veu: true, guanya: !!r.guanya, saldo: r.saldo || 0, mode: r.mode }));
+      if (r.cal) { bracCondicions(cont, r); return; }   // v130 · primer cal acceptar les condicions
+      escriu(bracClau(), JSON.stringify({ veu: true, guanya: !!r.guanya, cal: !!r.cal, saldo: r.saldo || 0, mode: r.mode }));
       if (r.prova) cont.appendChild(el("div", { class: "caixa avis", text: t("brProva") }));
       if (!r.guanya) cont.appendChild(el("div", { class: "caixa avis", text: t("brAparador") }));
       if (r.guanya) cont.appendChild(el("div", { class: "brac-gran" }, [
@@ -3397,6 +3432,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       });
       cont.appendChild(g);
       cont.appendChild(el("div", { class: "caixa gris", text: t("brBotiga") }));
+      if (r.condicions) cont.appendChild(el("button", { type: "button", class: "btn2", text: t("brVeureCond"), onclick: function () { bracVeuCond(r.condicions); } }));
       var bt = document.getElementById("bt-brac"); if (bt) { var n = bt.querySelector(".n"); if (n) n.textContent = r.guanya ? bracNum(r.saldo) : "…"; }
     });
   }
