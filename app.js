@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "130";
+var VERSIO_APP = "131";
 (function () {
   "use strict";
 
@@ -3334,11 +3334,11 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
   Object.assign(T.ca, { brTit: "Les meves braçades", brSaldo: "braçades", brCaduca: "Caduquen el {d}", brHist: "Què he guanyat", brCom: "Com en guanyo més",
     brBuit: "Encara no n'has guanyat cap. Entra cada dia a l'app i respon el wellness!", brProva: "🧪 Mode prova: només ho veus tu. La resta de l'equip encara no veu les braçades.",
     brAparador: "🔜 Pròximament! Aviat començaràs a guanyar braçades i les podràs canviar per material de la botiga.", brValor: "300 braçades = 1 € de material de la botiga",
-    brBotiga: "🛍️ Canviar-les a la botiga i els bons de descompte: aviat.", brCondTit: "Condicions d'ús", brCondIntro: "Abans de començar, llegeix com funcionen les Braçades. Són un gest del club per premiar que facis servir l'app i participis en la vida del club.", brAccepto: "He llegit i accepto les condicions d'ús", brTutor: "Nom i cognoms del pare, mare o tutor/a", brTutorAcc: "Com a pare, mare o tutor/a, accepto les condicions en nom del/la menor", brComenca: "Acceptar i començar", brNou: "Nou!", brVeureCond: "Veure les condicions d'ús", brErrTutor: "Escriu el nom del tutor/a i marca la casella.", brAcc: "Acció", brBr: "Braçades", brTop: "Topall", brMenu: "Les meves braçades" });
+    brBotiga: "🛍️ Canviar-les a la botiga i els bons de descompte: aviat.", brBotBt: "🛍️ Què puc canviar a la botiga?", brBotTxt: "A la botiga cada article té el seu preu en braçades. Es canvia sempre l'article sencer (sense pagar res) o un bo de descompte. Les braçades no es poden combinar amb diners.", brCondTit: "Condicions d'ús", brCondIntro: "Abans de començar, llegeix com funcionen les Braçades. Són un gest del club per premiar que facis servir l'app i participis en la vida del club.", brAccepto: "He llegit i accepto les condicions d'ús", brTutor: "Nom i cognoms del pare, mare o tutor/a", brTutorAcc: "Com a pare, mare o tutor/a, accepto les condicions en nom del/la menor", brComenca: "Acceptar i començar", brNou: "Nou!", brVeureCond: "Veure les condicions d'ús", brErrTutor: "Escriu el nom del tutor/a i marca la casella.", brAcc: "Acció", brBr: "Braçades", brTop: "Topall", brMenu: "Les meves braçades" });
   Object.assign(T.es, { brTit: "Mis braçades", brSaldo: "braçades", brCaduca: "Caducan el {d}", brHist: "Qué he ganado", brCom: "Cómo gano más",
     brBuit: "Todavía no has ganado ninguna. ¡Entra cada día en la app y responde el wellness!", brProva: "🧪 Modo prueba: solo lo ves tú. El resto del equipo todavía no ve las braçades.",
     brAparador: "🔜 ¡Próximamente! Pronto empezarás a ganar braçades y las podrás cambiar por material de la tienda.", brValor: "300 braçades = 1 € de material de la tienda",
-    brBotiga: "🛍️ Canjearlas en la tienda y los vales de descuento: pronto.", brCondTit: "Condiciones de uso", brCondIntro: "Antes de empezar, lee cómo funcionan las Braçades. Son un gesto del club para premiar que uses la app y participes en la vida del club.", brAccepto: "He leído y acepto las condiciones de uso", brTutor: "Nombre y apellidos del padre, madre o tutor/a", brTutorAcc: "Como padre, madre o tutor/a, acepto las condiciones en nombre del/la menor", brComenca: "Aceptar y empezar", brNou: "¡Nuevo!", brVeureCond: "Ver las condiciones de uso", brErrTutor: "Escribe el nombre del tutor/a y marca la casilla.", brAcc: "Acción", brBr: "Braçades", brTop: "Tope", brMenu: "Mis braçades" });
+    brBotiga: "🛍️ Canjearlas en la tienda y los vales de descuento: pronto.", brBotBt: "🛍️ ¿Qué puedo canjear en la tienda?", brBotTxt: "En la tienda cada artículo tiene su precio en braçades. Se canjea siempre el artículo entero (sin pagar nada) o un vale de descuento. Las braçades no se pueden combinar con dinero.", brCondTit: "Condiciones de uso", brCondIntro: "Antes de empezar, lee cómo funcionan las Braçades. Son un gesto del club para premiar que uses la app y participes en la vida del club.", brAccepto: "He leído y acepto las condiciones de uso", brTutor: "Nombre y apellidos del padre, madre o tutor/a", brTutorAcc: "Como padre, madre o tutor/a, acepto las condiciones en nombre del/la menor", brComenca: "Aceptar y empezar", brNou: "¡Nuevo!", brVeureCond: "Ver las condiciones de uso", brErrTutor: "Escribe el nombre del tutor/a y marca la casilla.", brAcc: "Acción", brBr: "Braçades", brTop: "Tope", brMenu: "Mis braçades" });
   function bracClau() { return "brac_" + String(estat.token || "").slice(0, 10); }
   function bracDades() { try { return JSON.parse(llegeix(bracClau()) || "null"); } catch (e) { return null; } }
   function bracNum(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -3431,7 +3431,10 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         g.appendChild(el("div", { class: "brac-fila" }, [el("span", { class: "d", "aria-hidden": "true", text: x[0] }), el("span", { class: "t" }, [document.createTextNode(x[1]), el("small", { text: x[3] })]), el("b", { text: /^\d/.test(x[2]) ? "+" + x[2] : x[2] })]));
       });
       cont.appendChild(g);
-      cont.appendChild(el("div", { class: "caixa gris", text: t("brBotiga") }));
+      if (r.botiga) {   // v131 · enllaç a la botiga amb un passi signat (caduca sol)
+        cont.appendChild(el("div", { class: "pf-sec" }, [el("p", { class: "gris", text: t("brBotTxt") }),
+          el("a", { href: r.botiga, target: "_blank", rel: "noopener noreferrer", class: "btn", text: t("brBotBt") })]));
+      } else cont.appendChild(el("div", { class: "caixa gris", text: t("brBotiga") }));
       if (r.condicions) cont.appendChild(el("button", { type: "button", class: "btn2", text: t("brVeureCond"), onclick: function () { bracVeuCond(r.condicions); } }));
       var bt = document.getElementById("bt-brac"); if (bt) { var n = bt.querySelector(".n"); if (n) n.textContent = r.guanya ? bracNum(r.saldo) : "…"; }
     });
