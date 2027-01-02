@@ -1,7 +1,7 @@
 /* CNN App · client (pas 2.3)
  * Cap dada privada es desa al mòbil: només el testimoni de sessió i l'última pantalla d'inici.
  * Tot el text es pinta amb textContent (mai innerHTML) per evitar injeccions. */
-var VERSIO_APP = "131";
+var VERSIO_APP = "132";
 (function () {
   "use strict";
 
@@ -3360,6 +3360,16 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
     setTimeout(function () {
       crida("bracades", { token: estat.token }).then(function (r) {
         if (!r || !r.ok) { estat.bracFet = false; return; }
+        bracResposta(r);
+      });
+    }, 1200);
+  }
+  // v132 · entrar a Navàs Swim Pro des de l'app: 5 braçades, 1 cop al dia (ho controla el servidor)
+  function bracSwimPro() {
+    if (!estat.token || estat.veureCom) return;
+    crida("bracades", { token: estat.token, swimpro: true }).then(function (r) { if (r && r.ok) bracResposta(r); });
+  }
+  function bracResposta(r) {
         var abans = bracDades();
         escriu(bracClau(), r.veu ? JSON.stringify({ veu: true, guanya: !!r.guanya, cal: !!r.cal, saldo: r.saldo || 0, mode: r.mode }) : null);
         var bt = document.getElementById("bt-brac");
@@ -3367,8 +3377,6 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
         if (!bt) { var cb = document.querySelector(".cap-bt"), nb = bracPill(); if (cb && nb) cb.insertBefore(nb, cb.lastChild); bt = document.getElementById("bt-brac"); }
         else { var n = bt.querySelector(".n"); if (n) n.textContent = r.cal ? t("brNou") : (r.guanya ? bracNum(r.saldo) : "…"); }
         if (r.nou && r.nou.length) bracAnima(r.nou);
-      });
-    }, 1200);
   }
   function bracLlistaCond(cond) {
     return el("ol", { class: "brac-cond" }, (cond || []).map(function (c) { return el("li", {}, [el("b", { text: c[0] + ". " }), document.createTextNode(c[1])]); }));
@@ -4168,7 +4176,7 @@ comEtDiemEq: "Es el nombre que verán tus compañeros en el apartado Equipo (má
       llanc ? el("div", { class: "jd-nou", text: t("jdNou") }) : null,
       el("h2", { text: "🏊 " + t("jdTit") }),
       el("div", { text: t(complet ? "jdTxt2" : "jdTxt") }),
-      el("a", { href: complet || JOC_DEMO, target: "_blank", rel: "noopener", class: "btn", text: "▶ " + t(complet ? "jdBt2" : "jdBt") }),
+      el("a", { href: complet || JOC_DEMO, target: "_blank", rel: "noopener", class: "btn", text: "▶ " + t(complet ? "jdBt2" : "jdBt"), onclick: function () { bracSwimPro(); } }),
       llanc ? el("button", { type: "button", class: "btn3", text: t("jdAmaga"), onclick: function () { escriu("jdVist", "1"); pantallaApp(); } }) : null]);
   }
   // v126 · el tràiler va a sota de tot de la pantalla del joc, plegat
